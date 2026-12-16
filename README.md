@@ -1,0 +1,22 @@
+# weekly-games
+
+数分で遊び切れる短編ブラウザゲームを週1本ペースで作るアーカイブ。
+
+## 収録タイトル
+
+- **Week 01**: [AM 2:14 のコインランドリー](./week01-laundromat/) — 深夜の無人コインランドリーからの短編脱出ゲーム（3〜5分）
+
+## ローカル確認
+
+```bash
+python -m http.server 8765
+```
+
+- 通常プレイ: `http://localhost:8765/week01-laundromat/`
+- 開発モード（ピン設置・テスト機能・サウンド試聴）: `http://localhost:8765/week01-laundromat/?dev=1`
+
+## デプロイ（Cloudflare Pages）
+
+```bash
+npx wrangler pages deploy . --project-name=weekly-games --branch=main
+```
