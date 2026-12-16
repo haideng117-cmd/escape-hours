@@ -15,8 +15,11 @@ python -m http.server 8765
 - 通常プレイ: `http://localhost:8765/week01-laundromat/`
 - 開発モード（ピン設置・テスト機能・サウンド試聴）: `http://localhost:8765/week01-laundromat/?dev=1`
 
-## デプロイ（Cloudflare Pages）
+## デプロイ（Cloudflare Workers / Pages）
+
+- 公開URL: https://weekly-games.ellan-hub.workers.dev/
+- Week 01 直リンク: https://weekly-games.ellan-hub.workers.dev/week01-laundromat/
 
 ```bash
-npx wrangler pages deploy . --project-name=weekly-games --branch=main
+npx wrangler deploy
 ```
