@@ -13,5 +13,6 @@ node_modules
 .assetsignore
 wrangler.jsonc
 README.md
+PLAYBOOK.md
 .DS_Store
 .npmrc
