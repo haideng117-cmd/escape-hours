@@ -72,7 +72,7 @@
 
 ## 5. 技術スタック・公開フロー（無料・最速・週1量産構成）
 
-- **ファイル構成**: ビルド不要の純粋な HTML / CSS / JS。モノレポ `weekly-games/` に `week01-...`, `week02-...` を並べ、ルート `index.html` をアーカイブポータルにする。
+- **ファイル構成・命名規則**: ビルド不要の純粋な HTML / CSS / JS。モノレポ `weekly-games/` 配下に **`week01` 等の連番は使わず、作品の時刻を24時間4桁表記（`HHMM`）にしたディレクトリ**（例: `0214/`、`2348/`）で管理し、ルート `index.html` から一覧リンクする。
 - **ソース管理**: GitHub（`haideng117-cmd/weekly-games`）
 - **ホスティング**: Cloudflare Workers Static Assets / Pages
   - URL: https://weekly-games.ellan-hub.workers.dev/
