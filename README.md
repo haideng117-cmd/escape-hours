@@ -1,4 +1,4 @@
-# weekly-games
+# escape-hours (ESCAPE HOURS)
 
 数分で遊び切れる短編ブラウザゲームを、**時刻（24時間4桁表記 `HHMM`）**で管理・公開するアーカイブ。
 
@@ -25,11 +25,11 @@ python -m http.server 8765
 
 ## デプロイ（Cloudflare Workers / Pages）
 
-- 公開URL: https://weekly-games.ellan-hub.workers.dev/
-- 16:45（理科準備室）: https://weekly-games.ellan-hub.workers.dev/1645/
-- 05:32（映写室）: https://weekly-games.ellan-hub.workers.dev/0532/
-- 23:48（暗室）: https://weekly-games.ellan-hub.workers.dev/2348/
-- 02:14（コインランドリー）: https://weekly-games.ellan-hub.workers.dev/0214/
+- 公開URL: https://escape-hours.ellan-hub.workers.dev/
+- 16:45（理科準備室）: https://escape-hours.ellan-hub.workers.dev/1645/
+- 05:32（映写室）: https://escape-hours.ellan-hub.workers.dev/0532/
+- 23:48（暗室）: https://escape-hours.ellan-hub.workers.dev/2348/
+- 02:14（コインランドリー）: https://escape-hours.ellan-hub.workers.dev/0214/
 
 ```bash
 npx wrangler deploy

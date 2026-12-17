@@ -1276,7 +1276,7 @@
   });
 
   btnShare.addEventListener("click", () => {
-    const txt = `「AM 5:32 の映写室」を脱出しました！\nTIME ${formatTime(state.elapsedSec)} / HINT ${state.hintsUsed}\nhttps://weekly-games.ellan-hub.workers.dev/0532/`;
+    const txt = `「AM 5:32 の映写室」を脱出しました！\nTIME ${formatTime(state.elapsedSec)} / HINT ${state.hintsUsed}\nhttps://escape-hours.ellan-hub.workers.dev/0532/`;
     navigator.clipboard.writeText(txt).then(() => {
       const fb = document.getElementById("share-feedback");
       if (fb) fb.textContent = "結果をコピーしました";
