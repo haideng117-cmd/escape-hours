@@ -114,7 +114,7 @@
     "assets/zoom-microscope-slide.jpg",
     "assets/eyepiece-micrometer.jpg",
     "assets/memo-revealed.jpg",
-    "assets/zoom-safe-closed.jpg",
+    "assets/zoom-safe-keypad.jpg",
     "assets/zoom-safe-open.jpg",
     "assets/zoom-safe-empty.jpg",
     "assets/zoom-blackboard.jpg",
@@ -396,6 +396,7 @@
 
   function closeZoom() {
     if (revealTimer) { clearTimeout(revealTimer); revealTimer = null; }
+    if (typeof detachSafeKeydown === "function") detachSafeKeydown();
     if (!activeZoom) return;
     activeZoom = null;
     stageZoom.classList.add("hidden");
@@ -906,9 +907,9 @@
     feedback();
   }
 
-  // 7. 鍵保管庫（6桁キーパッド → 物理「廊下側の鍵」取得）
+  // 7. 鍵保管庫（全画面マクロキーパッド → 解錠で扉オープン → 物理「廊下側の鍵」取得）
   function safeImgSrc() {
-    if (!state.safeUnlocked) return "assets/zoom-safe-closed.jpg";
+    if (!state.safeUnlocked) return "assets/zoom-safe-keypad.jpg";
     if (!state.keyTaken) return "assets/zoom-safe-open.jpg";
     return "assets/zoom-safe-empty.jpg";
   }
@@ -917,12 +918,21 @@
     const lcd = document.getElementById("safe-lcd");
     if (!lcd) return;
     lcd.classList.toggle("is-error", isErr);
-    lcd.textContent = isErr ? "ERR" : state.safeInput.padEnd(6, "·");
+    lcd.textContent = isErr ? "ERROR" : state.safeInput.padEnd(6, "·");
+  }
+
+  let safeKeydownHandler = null;
+  function detachSafeKeydown() {
+    if (safeKeydownHandler) {
+      window.removeEventListener("keydown", safeKeydownHandler);
+      safeKeydownHandler = null;
+    }
   }
 
   function openSafeZoom() {
+    detachSafeKeydown();
     warmImages([
-      "assets/zoom-safe-closed.jpg",
+      "assets/zoom-safe-keypad.jpg",
       "assets/zoom-safe-open.jpg",
       "assets/zoom-safe-empty.jpg"
     ]);
@@ -960,24 +970,21 @@
 
     openZoom("safe", `
       <div class="zoom-photo-box">
-        <img id="img-zoom-safe" class="zoom-photo-img" src="assets/zoom-safe-closed.jpg" alt="鍵保管庫" draggable="false" />
+        <img id="img-zoom-safe" class="zoom-photo-img" src="assets/zoom-safe-keypad.jpg" alt="鍵保管庫キーパッド" draggable="false" />
         <div id="safe-lcd" class="safe-lcd">${state.safeInput.padEnd(6, "·")}</div>
         <div class="safe-key-grid">${btnsHtml}</div>
         <button id="safe-handle-hit" class="zoom-hit" type="button" data-dev-label="金庫ハンドル"
-          style="left:68%; top:43%; width:12%; height:29%;" aria-label="ハンドルを回して解錠"></button>
-        <div class="safe-assist-bar">
-          <button id="safe-clr-btn" class="safe-mini-btn" type="button">CLR</button>
-          <button id="safe-ok-btn" class="safe-mini-btn ok" type="button">解錠（ハンドル）</button>
-        </div>
+          style="left:70%; top:30%; width:27%; height:68%;" aria-label="ハンドルを回して解錠"></button>
       </div>
     `);
 
     const submitSafe = () => {
       if (state.safeInput === SAFE_CODE) {
+        detachSafeKeydown();
         Sound.unlock();
         state.safeUnlocked = true;
         saveState();
-        openSafeZoom(); // 開扉状態へ切り替え
+        openSafeZoom();
       } else {
         Sound.error();
         state.safeInput = "";
@@ -995,25 +1002,46 @@
       saveState();
     };
 
+    const pushDigit = (d) => {
+      if (state.safeInput.length < 6) {
+        Sound.keypadBeep();
+        state.safeInput += d;
+        syncSafeLcd(false);
+        saveState();
+      }
+    };
+
     stageZoomContent.querySelectorAll(".safe-key-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const k = btn.dataset.key;
         if (k === "CLR") { clearSafe(); return; }
         if (k === "OK") { submitSafe(); return; }
-        if (state.safeInput.length < 6) {
-          Sound.keypadBeep();
-          state.safeInput += k;
-          syncSafeLcd(false);
-          saveState();
-        }
+        pushDigit(k);
       });
     });
 
     document.getElementById("safe-handle-hit").addEventListener("click", submitSafe);
-    document.getElementById("safe-ok-btn").addEventListener("click", submitSafe);
-    document.getElementById("safe-clr-btn").addEventListener("click", clearSafe);
 
-    setMessage("頑丈な鋼鉄製の鍵保管庫。6桁の暗証番号を入れてハンドルを回す仕組みだ。");
+    safeKeydownHandler = (ev) => {
+      if (activeZoom !== "safe" || state.safeUnlocked || !modalBackdrop.classList.contains("hidden")) return;
+      if (ev.key >= "0" && ev.key <= "9") {
+        pushDigit(ev.key);
+      } else if (ev.key === "Backspace") {
+        if (state.safeInput.length) {
+          Sound.keypadBeep();
+          state.safeInput = state.safeInput.slice(0, -1);
+          syncSafeLcd(false);
+          saveState();
+        }
+      } else if (ev.key === "Escape" || ev.key === "c" || ev.key === "C") {
+        clearSafe();
+      } else if (ev.key === "Enter" || ev.key === "#") {
+        submitSafe();
+      }
+    };
+    window.addEventListener("keydown", safeKeydownHandler);
+
+    setMessage("鍵保管庫のキーパッド。6桁を入力して「#」または右のハンドルを押そう。");
   }
 
   // 8. ダミー拡大：黒板・ゴミ箱

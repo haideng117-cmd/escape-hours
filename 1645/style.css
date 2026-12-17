@@ -323,40 +323,40 @@ html, body {
   cursor: pointer;
 }
 
-/* ========== 鍵保管庫キーパッド（s1645_zoom_safe_closed 厳密整合） ========== */
+/* ========== 鍵保管庫キーパッド（zoom-safe-keypad.jpg 全画面マクロ厳密整合） ========== */
 .safe-lcd {
   position: absolute;
-  left: 53.5%;
-  top: 39.2%;
-  width: 12.1%;
-  height: 6.2%;
+  left: 22.8%;
+  top: 20.0%;
+  width: 33.6%;
+  height: 13.8%;
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: var(--font-mono);
-  font-size: clamp(0.68rem, 2.2vw, 0.94rem);
-  letter-spacing: 0.1em;
+  font-size: clamp(1.25rem, 4.4vw, 1.9rem);
+  letter-spacing: 0.22em;
   color: #a7f3d0;
-  text-shadow: 0 0 6px rgba(110, 231, 183, 0.5);
+  text-shadow: 0 0 10px rgba(110, 231, 183, 0.55);
   pointer-events: none;
   z-index: 9;
 }
 
 .safe-lcd.is-error {
   color: #fca5a5;
-  text-shadow: 0 0 6px rgba(248, 113, 113, 0.6);
+  text-shadow: 0 0 10px rgba(248, 113, 113, 0.65);
 }
 
 .safe-key-grid {
   position: absolute;
-  left: 55.0%;
-  top: 48.0%;
-  width: 9.2%;
-  height: 11.4%;
+  left: 25.9%;
+  top: 47.0%;
+  width: 26.0%;
+  height: 33.4%;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   grid-template-rows: repeat(4, 1fr);
-  gap: 3px;
+  gap: 8% 7%;
   z-index: 10;
 }
 
@@ -365,40 +365,10 @@ html, body {
   border: none;
   background: transparent;
   cursor: pointer;
-  border-radius: 2px;
+  border-radius: 4px;
 }
 
 .safe-key-btn:active { background: rgba(229, 163, 78, 0.28); }
-
-/* 操作しやすい補助入力バー（金庫下部・スマホ誤タップ防止） */
-.safe-assist-bar {
-  position: absolute;
-  left: 12%;
-  right: 12%;
-  bottom: 2.8%;
-  z-index: 15;
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-}
-
-.safe-mini-btn {
-  appearance: none;
-  border: 1px solid rgba(255, 240, 220, 0.24);
-  background: rgba(18, 14, 11, 0.88);
-  color: #f0e8dc;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  padding: 6px 14px;
-  border-radius: 3px;
-  cursor: pointer;
-}
-
-.safe-mini-btn.ok {
-  border-color: var(--accent-sun);
-  color: #fde68a;
-}
 
 /* ========== ナビ・メッセージ・インベントリ ========== */
 .nav-arrow {
