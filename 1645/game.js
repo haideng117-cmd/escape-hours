@@ -47,14 +47,14 @@
       inspectable: true,
       openOnFirstClick: true,
       inspectDocImg: "assets/memo-revealed.jpg",
-      desc: "アルコールランプの熱で茶色く浮かび上がった先生の控え。質量・体積・顕微鏡目盛の順で6桁になるようだ。",
+      desc: "アルコールランプの熱で焦げ茶色の図と文字が浮かび上がった。",
       img: "assets/item-paper-revealed.jpg"
     },
     metalBlock: {
       id: "metalBlock",
       name: "金属片",
       inspectable: true,
-      desc: "密度測定実験に使うずっしりした銀色の円柱金属片。刻印などはない。",
+      desc: "密度測定実験に使うずっしりした銀色の円柱金属片。沈めやすいよう細い糸が結んである。",
       img: "assets/item-metal-block.jpg"
     },
     slide: {
@@ -190,6 +190,7 @@
   let timerInterval = null;
   let activeZoom = null;
   let revealTimer = null;
+  let safeErrorTimer = null;
 
   const titleScreen = document.getElementById("title-screen");
   const gameScreen = document.getElementById("game-screen");
@@ -271,6 +272,19 @@
       state.elapsedSec += 1;
       timerEl.textContent = formatTime(state.elapsedSec);
     }, 1000);
+  }
+
+  function stopTimer() {
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+  }
+
+  function refreshContinueBtn() {
+    const saved = loadSavedState();
+    const show = Boolean(saved && !saved.cleared && (saved.elapsedSec > 0 || saved.inventory.length > 0));
+    btnContinue.classList.toggle("hidden", !show);
   }
 
   function syncWideScenes() {
@@ -396,6 +410,7 @@
 
   function closeZoom() {
     if (revealTimer) { clearTimeout(revealTimer); revealTimer = null; }
+    if (safeErrorTimer) { clearTimeout(safeErrorTimer); safeErrorTimer = null; }
     if (typeof detachSafeKeydown === "function") detachSafeKeydown();
     if (!activeZoom) return;
     activeZoom = null;
@@ -613,11 +628,9 @@
 
   function syncBalanceUi() {
     const img = document.getElementById("img-zoom-balance");
-    const totalEl = document.getElementById("balance-total");
     const statusEl = document.getElementById("balance-status");
     const total = currentWeightsSum();
     if (img) img.src = balanceImgSrc();
-    if (totalEl) totalEl.textContent = `${total} g`;
     if (statusEl) {
       if (!state.balanceHasMetal) statusEl.textContent = "左皿：空";
       else if (total === TARGET_MASS) statusEl.textContent = "針：中央（釣り合い）";
@@ -650,7 +663,7 @@
         <div class="weights-bar" data-dev-label="分銅セット">
           <div class="weights-head">
             <span id="balance-status"></span>
-            <span>右皿分銅: <strong id="balance-total" class="weights-total">0 g</strong></span>
+            <span>右皿に載せる分銅</span>
           </div>
           <div class="weights-grid">${weightsHtml}</div>
         </div>
@@ -664,10 +677,10 @@
           removeItem("metalBlock");
           state.balanceHasMetal = true;
           syncBalanceUi();
-          setMessage("左皿に「金属片」を載せた。右皿に分銅を載せて釣り合う質量を測ろう。");
+          setMessage("左皿に「金属片」を載せた。右皿に分銅を載せてみよう。");
         } else {
           Sound.tap();
-          setMessage("上皿天秤の左皿は空だ。重さを測りたいものを選んで載せよう。");
+          setMessage("上皿天秤の左皿は空だ。");
         }
       } else {
         Sound.pickup();
@@ -691,14 +704,14 @@
         const total = currentWeightsSum();
         syncBalanceUi();
         if (!state.balanceHasMetal) {
-          setMessage(`右皿の分銅を合計 ${total}g にした。先に左皿へ測りたいものを載せよう。`);
+          setMessage("右皿の分銅を入れ替えた。左皿にはまだ何も載っていない。");
         } else if (total === TARGET_MASS) {
           state.massMeasured = true;
-          setMessage(`分銅合計 ${total}g で針がぴったり中央で釣り合った！ 金属片の質量は「63g」だ。（左皿をクリックして回収できる）`);
+          setMessage("針がぴったり中央で釣り合った！ 右皿に載せた分銅の合計を確かめよう。（左皿をクリックで回収）");
         } else if (total < TARGET_MASS) {
-          setMessage(`右皿 ${total}g。まだ左の金属片の方が重い。`);
+          setMessage("まだ左の金属片の方が重いようだ。");
         } else {
-          setMessage(`右皿 ${total}g。右の分銅の方が重すぎる。`);
+          setMessage("右の分銅の方が重すぎるようだ。");
         }
         saveState();
       });
@@ -706,7 +719,7 @@
 
     syncBalanceUi();
     setMessage(state.balanceHasMetal
-      ? "左皿に金属片が載っている。右皿の分銅を組み合わせて針を中央に合わせよう。"
+      ? "左皿に金属片が載っている。右皿の分銅を組み合わせて釣り合わせよう。"
       : "真鍮製の上皿天秤。左皿に物を載せ、下の分銅セットで質量を測れる。");
   }
 
@@ -743,7 +756,7 @@
         Sound.pour();
         state.cylinderState = "50";
         syncCylinderUi();
-        setMessage("メスシリンダーに蛇口から水を注いだ。水面がちょうど「50mL」の目盛りに合っている。");
+        setMessage("メスシリンダーに蛇口から水を注いだ。目盛りを確かめておこう。");
         saveState();
       } else {
         Sound.tap();
@@ -762,28 +775,28 @@
           removeItem("metalBlock");
           state.cylinderState = "71";
           syncCylinderUi();
-          setMessage("金属片を静かに沈めると、水面が 50mL から「71mL」まで上がった！（クリックすると取り出せる）");
+          setMessage("糸を持って金属片を静かに沈めると、水面が上がった。（クリックで糸を引いて取り出せる）");
           saveState();
         } else {
           Sound.tap();
-          setMessage("50mLまで水が入っている。体積を測りたいものを沈めてみよう。");
+          setMessage("水が入っている。目盛りをよく見ておこう。");
         }
       } else if (state.cylinderState === "71") {
         Sound.pickup();
         state.cylinderState = "50";
         addItem("metalBlock");
         syncCylinderUi();
-        setMessage("メスシリンダーから「金属片」を取り出した。水面は再び 50mL に戻った。");
+        setMessage("糸を引いて「金属片」を取り出した。水面は元の高さに戻った。");
         saveState();
       }
     });
 
     if (state.cylinderState === "71") {
-      setMessage("金属片が沈んでおり、水面は「71mL」を指している（元は50mL）。");
+      setMessage("金属片が底に沈んでいる。増えた水面の目盛りを読み取ろう。");
     } else if (state.cylinderState === "50") {
-      setMessage("メスシリンダーに「50mL」ちょうどまで水が入っている。");
+      setMessage("メスシリンダーに水が入っている。現在の目盛りを覚えておこう。");
     } else {
-      setMessage("空の100mLメスシリンダーと実験流しの蛇口。クリックして水を注げる。");
+      setMessage("空の100mLメスシリンダーと実験流しの蛇口。");
     }
   }
 
@@ -841,13 +854,11 @@
   function syncEyepieceUi() {
     const img = document.getElementById("img-eyepiece");
     const slider = document.getElementById("micro-focus-slider");
-    const read = document.getElementById("micro-focus-read");
     if (img) {
       const dist = Math.abs(state.microFocus - MICRO_FOCUS_TARGET);
       const blur = dist <= MICRO_FOCUS_TOLERANCE ? 0 : Math.min(11, (dist - MICRO_FOCUS_TOLERANCE) * 0.24);
       img.style.setProperty("--micro-blur", `${blur.toFixed(2)}px`);
     }
-    if (read) read.textContent = String(state.microFocus);
     if (slider && Number(slider.value) !== state.microFocus) slider.value = String(state.microFocus);
   }
 
@@ -858,7 +869,7 @@
           <div class="eyepiece-dark"></div>
         </div>
       `);
-      setMessage("反射鏡に光が届いておらず、視野が真っ暗だ。窓の暗幕を開けて西日を取り込もう。");
+      setMessage("反射鏡に光が届いておらず、視野が真っ暗だ。");
       return;
     }
     if (!state.slideMounted) {
@@ -879,7 +890,6 @@
           <button id="micro-dec" class="micro-step-btn" type="button" aria-label="ピントを下げる">−</button>
           <input id="micro-focus-slider" class="micro-slider" type="range" min="0" max="100" value="${state.microFocus}" aria-label="顕微鏡ピント調整" />
           <button id="micro-inc" class="micro-step-btn" type="button" aria-label="ピントを上げる">+</button>
-          <span id="micro-focus-read" class="micro-label">${state.microFocus}</span>
         </div>
       </div>
     `);
@@ -892,9 +902,9 @@
 
     const feedback = () => {
       if (isMicroFocusSharp()) {
-        setMessage("ピントが鮮明に合った！ 接眼ミクロメーターの 0 からちょうど「48」の位置まで標本が伸びている。");
+        setMessage("ピントが鮮明に合った！ 接眼ミクロメーターの目盛りと標本がはっきり見える。");
       } else {
-        setMessage("西日で視野は明るいが、ピントがボケて目盛りが読めない。下のねじで合わせよう。");
+        setMessage("西日で視野は明るいが、ピントがぼやけて目盛りが読めない。");
       }
     };
 
@@ -978,7 +988,12 @@
       </div>
     `);
 
+    const clearSafeErr = () => {
+      if (safeErrorTimer) { clearTimeout(safeErrorTimer); safeErrorTimer = null; }
+    };
+
     const submitSafe = () => {
+      clearSafeErr();
       if (state.safeInput === SAFE_CODE) {
         detachSafeKeydown();
         Sound.unlock();
@@ -990,12 +1005,16 @@
         state.safeInput = "";
         syncSafeLcd(true);
         setMessage("電子音が鳴り、ハンドルが動かない。6桁の番号が違うようだ。");
-        setTimeout(() => syncSafeLcd(false), 700);
+        safeErrorTimer = setTimeout(() => {
+          safeErrorTimer = null;
+          syncSafeLcd(false);
+        }, 700);
         saveState();
       }
     };
 
     const clearSafe = () => {
+      clearSafeErr();
       Sound.keypadBeep();
       state.safeInput = "";
       syncSafeLcd(false);
@@ -1003,6 +1022,7 @@
     };
 
     const pushDigit = (d) => {
+      clearSafeErr();
       if (state.safeInput.length < 6) {
         Sound.keypadBeep();
         state.safeInput += d;
@@ -1066,6 +1086,7 @@
   // クリア処理
   function triggerClear() {
     state.cleared = true;
+    stopTimer();
     saveStateNow();
     closeZoom();
     Sound.updateEnvironment({ room: state.room, curtainOpen: state.curtainOpen, cleared: true });
@@ -1192,6 +1213,9 @@
     document.getElementById("menu-title").addEventListener("click", () => {
       closeModal();
       closeZoom();
+      stopTimer();
+      saveStateNow();
+      refreshContinueBtn();
       showScreen(titleScreen);
     });
     document.getElementById("menu-reset").addEventListener("click", () => {
@@ -1268,6 +1292,8 @@
       const items = [
         ["暗幕を開ける", () => { state.curtainOpen = true; updateRoomView(); }],
         ["全アイテム付与", () => {
+          state.balanceHasMetal = false;
+          if (state.cylinderState === "71") state.cylinderState = "50";
           ["matchbox", "paperRevealed", "metalBlock", "slide"].forEach((id) => addItem(id));
           state.matchTaken = state.metalTaken = state.paperTaken = state.slideTaken = state.paperRevealed = true;
         }],

@@ -362,15 +362,15 @@ html, body {
 /* ========== 覗き窓（映写スクリーン光学投影 & 実機操作パネル） ========== */
 .port-screen-clip {
   position: absolute;
-  /* Measured exact cinema screen bounds in zoom-port-bright.jpg */
-  left: 49.31%;
-  top: 20.95%;
-  width: 31.60%;
-  height: 25.23%;
+  /* Exact cinema screen bounds in zoom-port-dark.jpg (avoids upper black valance) */
+  left: 49.2%;
+  top: 24.4%;
+  width: 31.8%;
+  height: 21.8%;
   overflow: hidden;
   z-index: 5;
   pointer-events: none;
-  transform: perspective(600px) rotateY(-4deg) skewY(0.8deg);
+  clip-path: polygon(0% 2.5%, 100% 0%, 99% 100%, 0% 98.5%);
 }
 
 .port-screen-aperture {
@@ -393,6 +393,13 @@ html, body {
   right: 0%;
 }
 
+/* Unloaded projector xenon blank beam */
+.port-screen-blank {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(252, 248, 236, 0.94) 0%, rgba(226, 220, 204, 0.82) 72%, rgba(190, 184, 168, 0.65) 100%);
+}
+
 .port-proj-stack {
   position: absolute;
   inset: 0;
@@ -404,7 +411,7 @@ html, body {
   will-change: transform, filter;
 }
 
-/* 2-tile vertical strip separated by authentic black 35mm frame-line bar */
+/* 3-frame vertical loop separated by authentic black 35mm frame-line bars (no void on negative framing!) */
 .port-proj-frame {
   width: 100%;
   height: 100%;
@@ -415,6 +422,10 @@ html, body {
   background-repeat: no-repeat;
 }
 
+.port-proj-stack.is-tail .port-proj-frame {
+  background-image: url("assets/proj-screen-end.jpg");
+}
+
 .port-proj-frameline {
   width: 100%;
   height: 10%;
@@ -422,21 +433,33 @@ html, body {
   background: #050506;
 }
 
-/* Physical booth port controls mounted cleanly onto the dark steel window sill */
+/* 2-row responsive booth port controls (roomy sliders & 32px+ touch buttons on mobile) */
 .port-controls {
   position: absolute;
-  left: 3%;
-  right: 3%;
-  bottom: 2.5%;
+  left: 2.5%;
+  right: 2.5%;
+  bottom: 2%;
   z-index: 15;
-  display: grid;
-  grid-template-columns: auto 1fr 1fr;
-  gap: 8px;
-  align-items: center;
-  background: rgba(12, 13, 17, 0.86);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: rgba(12, 13, 17, 0.88);
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 4px;
   padding: 7px 10px;
+}
+
+.port-controls-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.port-controls-knobs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
 }
 
 .port-lens-btn {
@@ -445,9 +468,9 @@ html, body {
   background: #1b1d24;
   color: #eae6df;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   letter-spacing: 0.08em;
-  padding: 7px 10px;
+  padding: 6px 12px;
   border-radius: 3px;
   cursor: pointer;
   white-space: nowrap;
@@ -471,7 +494,7 @@ html, body {
   justify-content: space-between;
   align-items: center;
   font-family: var(--font-mono);
-  font-size: 0.63rem;
+  font-size: 0.64rem;
   letter-spacing: 0.08em;
   color: var(--text-secondary);
 }
@@ -479,19 +502,19 @@ html, body {
 .port-knob-row {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
 }
 
 .port-step-btn {
   appearance: none;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   background: #1a1c22;
   color: #eae6df;
-  width: 24px;
-  height: 24px;
+  width: 32px;
+  height: 32px;
   border-radius: 3px;
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.88rem;
   cursor: pointer;
   flex-shrink: 0;
   display: flex;
@@ -499,7 +522,7 @@ html, body {
   justify-content: center;
 }
 
-.port-step-btn:hover { background: #292c36; border-color: rgba(255, 255, 255, 0.45); }
+.port-step-btn:hover { background: #292c36; border-color: rgba(255, 255, 255, 0.48); }
 
 .port-slider {
   width: 100%;

@@ -47,16 +47,16 @@
     },
     reelTail: {
       id: "reelTail",
-      name: "テストフィルム(未巻戻)",
+      name: "テストフィルム",
       inspectable: true,
-      desc: "「TEST」とテープが貼られた35mmリール。上映後の巻き終わり状態（テールアウト）で先端が外に出ている。",
+      desc: "「TEST」とテープが貼られた35mmフィルムリール。外側の先端が少し緩んで飛び出している。",
       img: "assets/item-reel-tail.jpg"
     },
     reelRewound: {
       id: "reelRewound",
-      name: "テストフィルム(巻戻済)",
+      name: "テストフィルム（頭出し済）",
       inspectable: true,
-      desc: "巻戻し機で頭出し（ヘッドアウト）まで綺麗に巻き戻した35mmテストリール。",
+      desc: "巻戻し機で頭出しまで綺麗に巻き直した35mmテストリール。",
       img: "assets/item-reel-rewound.jpg"
     }
   };
@@ -87,6 +87,7 @@
     "assets/zoom-port-bright.jpg",
     "assets/zoom-port-dark.jpg",
     "assets/proj-screen-chart.jpg",
+    "assets/proj-screen-end.jpg",
     "assets/zoom-cans.jpg",
     "assets/zoom-cans-open.jpg",
     "assets/zoom-cans-empty.jpg",
@@ -169,6 +170,8 @@
   let state = createInitialState();
   let timerInterval = null;
   let activeZoom = null;
+  let keypadErrorTimer = null;
+  let keypadKeydownHandler = null;
 
   // DOM 参照
   const titleScreen = document.getElementById("title-screen");
@@ -260,6 +263,19 @@
       state.elapsedSec += 1;
       timerEl.textContent = formatTime(state.elapsedSec);
     }, 1000);
+  }
+
+  function stopTimer() {
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+  }
+
+  function refreshContinueBtn() {
+    const saved = loadSavedState();
+    const show = Boolean(saved && !saved.cleared && (saved.elapsedSec > 0 || saved.inventory.length > 0));
+    btnContinue.classList.toggle("hidden", !show);
   }
 
   function syncAudioEnv() {
@@ -387,7 +403,16 @@
     updateRoomView();
   }
 
+  function detachKeypadKeydown() {
+    if (keypadKeydownHandler) {
+      window.removeEventListener("keydown", keypadKeydownHandler);
+      keypadKeydownHandler = null;
+    }
+  }
+
   function closeZoom() {
+    if (keypadErrorTimer) { clearTimeout(keypadErrorTimer); keypadErrorTimer = null; }
+    detachKeypadKeydown();
     if (!activeZoom) return;
     activeZoom = null;
     stageZoom.classList.add("hidden");
@@ -502,8 +527,7 @@
     warmImages([
       "assets/zoom-fusebox-ibi.jpg", "assets/zoom-fusebox-iei.jpg",
       "assets/zoom-fusebox-ibe.jpg", "assets/zoom-fusebox-iee.jpg",
-      "assets/zoom-fusebox-iie.jpg", "assets/zoom-fusebox-iib.jpg",
-      "assets/zoom-fusebox-ebi.jpg", "assets/zoom-fusebox-eei.jpg"
+      "assets/zoom-fusebox-iie.jpg"
     ]);
     openZoom("fusebox", `
       <div class="zoom-photo-box">
@@ -517,28 +541,10 @@
       </div>
     `);
 
-    // 作業灯 5A スロット
+    // 作業灯 5A スロット（抜去不可：定格も異なり手元が暗くなる）
     document.getElementById("fb-slot-light").addEventListener("click", () => {
-      if (state.fuseLight) {
-        Sound.pickup();
-        state.fuseLight = null;
-        addItem("fuse5a");
-        syncFuseboxUi();
-        setMessage("「作業灯 5A」のヒューズを抜いた。室内が少し薄暗くなった。");
-      } else if (state.selectedItem === "fuse5a") {
-        Sound.breaker();
-        removeItem("fuse5a");
-        state.fuseLight = "5a";
-        syncFuseboxUi();
-        setMessage("「作業灯 5A」のヒューズを戻した。");
-      } else if (state.selectedItem === "fuse15a") {
-        Sound.error();
-        setMessage("5Aの回路に15Aヒューズを入れるのは危険だ。元の定格どおりにしよう。");
-      } else {
-        Sound.tap();
-        setMessage("「作業灯 5A」のホルダーが空になっている。");
-      }
-      saveState();
+      Sound.tap();
+      setMessage("「作業灯 5A」のヒューズは正常に点いている。抜くと手元が見えなくなるし、定格も5Aだ。");
     });
 
     // 映写機 15A スロット
@@ -546,18 +552,18 @@
       if (state.fuseProj === "blown") {
         if (state.swProj) {
           Sound.error();
-          setMessage("安全のため「映写電源」スイッチをOFFにしてから触ろう。");
+          setMessage("映写電源が入ったままでは危ない。");
           return;
         }
         Sound.pickup();
         state.fuseProj = null;
         addItem("fuseBlown");
         syncFuseboxUi();
-        setMessage("黒く焦げて切れた「15Aヒューズ」をホルダーから外した。");
+        setMessage("黒く焦げて切れた15Aヒューズを外した。");
       } else if (state.fuseProj === "15a") {
         if (state.swProj) {
           Sound.error();
-          setMessage("通電中のヒューズは抜けない。先に「映写電源」スイッチをOFFにしよう。");
+          setMessage("通電中のヒューズには触れない。");
           return;
         }
         Sound.pickup();
@@ -566,10 +572,9 @@
         syncFuseboxUi();
         setMessage("「映写機 15A」から15Aヒューズを抜いた。");
       } else {
-        // 空スロットへ挿入
         if (state.swProj) {
           Sound.error();
-          setMessage("安全のため「映写電源」スイッチをOFFにしてからヒューズを入れよう。");
+          setMessage("通電中のホルダーには差し込めない。");
           return;
         }
         if (state.selectedItem === "fuse15a") {
@@ -577,16 +582,13 @@
           removeItem("fuse15a");
           state.fuseProj = "15a";
           syncFuseboxUi();
-          setMessage("正常な「15Aヒューズ」を「映写機 15A」のホルダーへしっかり差し込んだ！");
-        } else if (state.selectedItem === "fuse5a") {
-          Sound.trip();
-          setMessage("「5Aヒューズ」は定格不足だ。映写機には「15A」のヒューズが必要だ。");
+          setMessage("「15Aヒューズ」を「映写機 15A」のホルダーへ差し込んだ。");
         } else if (state.selectedItem === "fuseBlown") {
           Sound.error();
           setMessage("切れたヒューズを戻しても通電しない。");
         } else {
           Sound.tap();
-          setMessage("「映写機 15A」のホルダーが空だ。同じ15A定格の正常なヒューズが欲しい。");
+          setMessage("「映写機 15A」のホルダーが空になっている。");
         }
       }
       saveState();
@@ -597,25 +599,19 @@
       if (state.fuseHvac === "15a") {
         if (state.swHvac) {
           Sound.error();
-          setMessage("空調が動いたまま（通電中）では危険で抜けない。先にスイッチ盤で「空調」をOFFにしよう。");
+          setMessage("空調が通電中で危なく、そのままでは抜けない。");
           return;
         }
         Sound.pickup();
         state.fuseHvac = null;
         addItem("fuse15a");
         syncFuseboxUi();
-        setMessage("「空調 15A」から正常な「15Aヒューズ」を抜き取った！");
-      } else if (state.fuseHvac === "blown") {
-        Sound.pickup();
-        state.fuseHvac = null;
-        addItem("fuseBlown");
-        syncFuseboxUi();
-        setMessage("切れたヒューズを取り外した。");
+        setMessage("「空調 15A」から正常な「15Aヒューズ」を抜き取った。");
       } else {
         if (state.selectedItem === "fuse15a") {
           if (state.swHvac) {
             Sound.error();
-            setMessage("先に「空調」スイッチをOFFにしてから戻そう。");
+            setMessage("通電中のホルダーには差し込めない。");
             return;
           }
           Sound.breaker();
@@ -623,12 +619,6 @@
           state.fuseHvac = "15a";
           syncFuseboxUi();
           setMessage("「15Aヒューズ」を空調スロットへ戻した。");
-        } else if (state.selectedItem === "fuseBlown") {
-          Sound.tap();
-          removeItem("fuseBlown");
-          state.fuseHvac = "blown";
-          syncFuseboxUi();
-          setMessage("切れたヒューズを空きホルダーへ仮置きした。");
         } else {
           Sound.tap();
           setMessage("「空調 15A」のホルダーは空だ。");
@@ -691,7 +681,7 @@
         state.testReelTaken = true;
         addItem("reelTail");
         syncCansUi();
-        setMessage("「テストフィルム(未巻戻)」を手に入れた。前回の試写後、巻き戻さずに仕舞われたようだ。");
+        setMessage("アルミ缶の中から「テストフィルム」を手に入れた。");
       } else {
         Sound.tap();
         setMessage("「TEST」のアルミ缶は空だ。");
@@ -731,29 +721,29 @@
           removeItem("reelTail");
           state.rewinderState = "tail";
           syncRewinderUi();
-          setMessage("未巻戻しのテストフィルムを右軸にセットし、先端を左の空リールへ通した。クランクを回して巻き戻そう。");
+          setMessage("テストフィルムを右軸にセットし、先端を左の空リールへ通した。");
         } else if (state.selectedItem === "reelRewound") {
           Sound.tap();
-          setMessage("このフィルムはすでに頭出しまで綺麗に巻き戻してある。");
+          setMessage("このフィルムはすでに頭出しまで綺麗に巻き直してある。");
         } else {
           Sound.tap();
-          setMessage("手回し式の35mmフィルム巻戻し機。未巻戻しのリールをセットして巻き戻せる。");
+          setMessage("作業台に固定された手回し式の35mmフィルム巻戻し機だ。");
         }
       } else if (state.rewinderState === "tail") {
         Sound.ratchet();
         state.rewinderState = "half";
-        setMessage("左のクランクを勢いよく回した——フィルムが半分ほど左リールへ巻き取られていく。もうひと回しだ。");
+        setMessage("クランクを回した——フィルムが勢いよく左リールへ巻き取られていく。もう少しだ。");
       } else if (state.rewinderState === "half") {
         Sound.ratchet();
         state.rewinderState = "done";
         syncRewinderUi();
-        setMessage("最後まで巻き戻し完了！ テストフィルムが左リールに綺麗に収まった。クリックして外そう。");
+        setMessage("最後まで巻き戻しが終わった。左リールに綺麗に収まっている。");
       } else if (state.rewinderState === "done") {
         Sound.pickup();
         state.rewinderState = "empty";
         addItem("reelRewound");
         syncRewinderUi();
-        setMessage("「テストフィルム(巻戻済)」を回収した。これで映写機へ正しい向きで装填できる。");
+        setMessage("「テストフィルム（頭出し済）」を回収した。");
       }
       saveState();
     });
@@ -802,33 +792,38 @@
           state.projectorReel = "rewound";
           syncProjectorUi();
           setMessage(isProjectorPowered()
-            ? "巻き戻し済みのテストフィルムを装填した。キセノン光が覗き窓の向こうのスクリーンへ伸びている！"
-            : "巻き戻し済みのテストフィルムを上下のリール軸へ装填した。あとは映写電源を入れれば映写できる。");
+            ? "頭出し済みのテストフィルムを装填した。キセノン光が映写窓へ伸びている。"
+            : "頭出し済みのテストフィルムを上下のリール軸へ装填した。");
         } else if (state.selectedItem === "reelTail") {
           Sound.boxOpen();
           removeItem("reelTail");
           state.projectorReel = "tail";
           syncProjectorUi();
-          setMessage("未巻戻しのままテストフィルムを装填した……巻き終わり状態なので上下逆さまに映るかもしれない。");
+          setMessage(isProjectorPowered()
+            ? "テストフィルムを装填した。キセノン光が映写窓へ伸びている。"
+            : "テストフィルムを上下のリール軸へ装填した。");
         } else {
           Sound.tap();
           setMessage(isProjectorPowered()
-            ? "キセノン灯は点灯しているが、上下のリール軸にフィルムが装填されていない。"
+            ? "キセノン灯は点灯しているが、リール軸にフィルムが装填されていない。"
             : "35mm映写機。上下のリール軸が空で、ランプも消えている。");
         }
       } else {
-        // 装填済みのフィルムを外す（未巻戻し装填時のリカバリ保証）
         if (state.projectorReel === "tail") {
           Sound.pickup();
           state.projectorReel = null;
           addItem("reelTail");
           syncProjectorUi();
-          setMessage("未巻戻しのテストフィルムを映写機から外した。先に巻戻し台で巻き戻そう。");
+          setMessage("テストフィルムを映写機から外した。");
+        } else if (!isProjectorPowered()) {
+          Sound.pickup();
+          state.projectorReel = null;
+          addItem("reelRewound");
+          syncProjectorUi();
+          setMessage("テストフィルム（頭出し済）を映写機から外した。");
         } else {
           Sound.tap();
-          setMessage(isProjectorPowered()
-            ? "テストフィルムを正常に映写中だ。右の覗き窓からスクリーンを確認してみよう。"
-            : "巻き戻し済みのテストフィルムが装填されている。スイッチ盤で「映写電源」を入れよう。");
+          setMessage("映写機が稼働中だ。右の覗き窓からスクリーンが見える。");
         }
       }
       saveState();
@@ -843,49 +838,49 @@
     }
   }
 
-  // 6. 覗き窓（光学スクリーン投影＋物理レンズ切替・ピント・コマ位置ミニゲーム）
+  // 6. 覗き窓（光学スクリーン投影＋実機レンズ切替・ピント・コマ位置調整）
   function syncPortProjection() {
     const bgImg = document.getElementById("img-zoom-port");
     const clip = document.getElementById("port-screen-clip");
     const aperture = document.getElementById("port-screen-aperture");
+    const blankBeam = document.getElementById("port-screen-blank");
     const stack = document.getElementById("port-proj-stack");
     const lensBtn = document.getElementById("port-lens-btn");
-    const focusRead = document.getElementById("port-focus-read");
-    const frameRead = document.getElementById("port-frame-read");
     const focusSlider = document.getElementById("port-focus-slider");
     const frameSlider = document.getElementById("port-frame-slider");
 
     if (bgImg) {
       bgImg.src = state.swHouse ? "assets/zoom-port-bright.jpg" : "assets/zoom-port-dark.jpg";
     }
-    const projecting = Boolean(state.projectorReel && isProjectorPowered());
+    const powered = isProjectorPowered();
+    const hasFilm = Boolean(state.projectorReel);
     if (clip) {
-      clip.classList.toggle("hidden", !projecting);
+      clip.classList.toggle("hidden", !powered);
       clip.style.opacity = state.swHouse ? "0.14" : "0.96";
     }
     if (aperture) {
       aperture.classList.toggle("mode-flat", state.lensMode === "flat");
       aperture.classList.toggle("mode-scope", state.lensMode === "scope");
     }
+    if (blankBeam) {
+      blankBeam.classList.toggle("hidden", hasFilm);
+    }
     if (stack) {
+      stack.classList.toggle("hidden", !hasFilm);
+      stack.classList.toggle("is-tail", state.projectorReel === "tail");
       const focusDist = Math.abs(state.focusVal - FOCUS_TARGET);
       const blurPx = focusDist <= FOCUS_TOLERANCE ? 0 : Math.min(8.5, (focusDist - FOCUS_TOLERANCE) * 0.2);
       stack.style.setProperty("--proj-blur", `${blurPx.toFixed(2)}px`);
 
-      // コマずれ（垂直オフセット -50..50 → フレームとフレームの間の黒いコマ線が中央を横切る）
-      // framingVal = 0 で 1 枚目が完全中央合わせ（translateY(0%)）
-      // framingVal = +38 などで上へズレて下フレームとの境界黒線が中央を貫通
+      // 3フレーム構成（中央フレームが -110%）なので framingVal が負値でも上側に黒空白が出ない
       const offsetPct = state.framingVal * 1.1;
       const scaleX = state.lensMode === "flat" ? 0.68 : 1.0;
-      const upsideDown = state.projectorReel === "tail" ? " rotate(180deg)" : "";
-      stack.style.transform = `translateY(${-offsetPct}%) scaleX(${scaleX})${upsideDown}`;
+      stack.style.transform = `translateY(${(-110 - offsetPct).toFixed(1)}%) scaleX(${scaleX})`;
     }
     if (lensBtn) {
       lensBtn.textContent = state.lensMode === "scope" ? "LENS: SCOPE 2.39" : "LENS: FLAT 1.85";
       lensBtn.classList.toggle("is-scope", state.lensMode === "scope");
     }
-    if (focusRead) focusRead.textContent = String(state.focusVal);
-    if (frameRead) frameRead.textContent = (state.framingVal > 0 ? `+${state.framingVal}` : String(state.framingVal));
     if (focusSlider && Number(focusSlider.value) !== state.focusVal) focusSlider.value = String(state.focusVal);
     if (frameSlider && Number(frameSlider.value) !== state.framingVal) frameSlider.value = String(state.framingVal);
   }
@@ -897,40 +892,43 @@
         : "真っ暗な客席と、無地のスクリーンが静かに広がっている。";
     }
     if (!state.projectorReel) {
-      return "映写機の光だけが白い四角をスクリーンに映している。フィルムが入っていない。";
+      return "映写機の白い光だけがスクリーンに四角く当たっている。フィルムは入っていない。";
     }
     if (state.swHouse) {
       return "客席照明が点いているせいで、スクリーンの映像が白飛びしてほとんど見えない。";
     }
     if (state.projectorReel === "tail") {
-      return "映像が上下逆さまに映っている！ フィルムが巻き終わり状態のまま装填されたようだ。";
+      return "スクリーンに「END」の文字だけが映っている。フィルムは巻き終わりの状態だったようだ。";
     }
     const sharp = isFocusSharp();
     const framed = isFramingAligned();
     const wide = state.lensMode === "scope";
     if (sharp && framed && wide) {
-      return "ピント・コマ位置・シネマスコープ画角すべてが完璧に決まり、スクリーンの6桁が鮮明に読める！";
+      return "ピント・コマ位置・ワイド画角すべてが鮮明に合っている。";
     }
     if (!wide) {
-      return "「FLAT 1.85」レンズのせいで映像が縦長に潰れ、左右の端もマスクで切れている。";
+      return "映像が縦に詰まり、左右の端も枠外に切れている。";
     }
     if (!framed && !sharp) {
-      return "ワイド画角になったが、ピントが甘く、黒いコマ線も画面の中央を横切って上下に分断されている。";
+      return "映像がぼやけており、黒いコマ線も画面の中央を横切っている。";
     }
     if (!sharp) {
-      return "コマ位置は合っているが、ピントがボケて数字が判別できない。";
+      return "ピントが合っておらず、映像がぼやけている。";
     }
-    return "ピントは鮮明だが、黒いコマ線が中央を横切って数字が上下に分断されている。";
+    return "黒いコマ線が画面の中央を横切って上下に分断されている。";
   }
 
   function openPortZoom() {
-    warmImages(["assets/zoom-port-bright.jpg", "assets/zoom-port-dark.jpg", "assets/proj-screen-chart.jpg"]);
+    warmImages(["assets/zoom-port-bright.jpg", "assets/zoom-port-dark.jpg", "assets/proj-screen-chart.jpg", "assets/proj-screen-end.jpg"]);
     openZoom("port", `
       <div class="zoom-photo-box">
         <img id="img-zoom-port" class="zoom-photo-img" src="${state.swHouse ? "assets/zoom-port-bright.jpg" : "assets/zoom-port-dark.jpg"}" alt="覗き窓" draggable="false" />
         <div id="port-screen-clip" class="port-screen-clip hidden">
           <div id="port-screen-aperture" class="port-screen-aperture">
+            <div id="port-screen-blank" class="port-screen-blank hidden"></div>
             <div id="port-proj-stack" class="port-proj-stack">
+              <div class="port-proj-frame"></div>
+              <div class="port-proj-frameline"></div>
               <div class="port-proj-frame"></div>
               <div class="port-proj-frameline"></div>
               <div class="port-proj-frame"></div>
@@ -938,21 +936,25 @@
           </div>
         </div>
         <div class="port-controls" data-dev-label="映写調整ノブ">
-          <button id="port-lens-btn" class="port-lens-btn" type="button">LENS: FLAT 1.85</button>
-          <div class="port-knob-group">
-            <div class="port-knob-head"><span>FOCUS</span><span id="port-focus-read">${state.focusVal}</span></div>
-            <div class="port-knob-row">
-              <button id="focus-dec" class="port-step-btn" type="button" aria-label="ピントを下げる">−</button>
-              <input id="port-focus-slider" class="port-slider" type="range" min="0" max="100" value="${state.focusVal}" aria-label="ピント調整" />
-              <button id="focus-inc" class="port-step-btn" type="button" aria-label="ピントを上げる">+</button>
-            </div>
+          <div class="port-controls-top">
+            <button id="port-lens-btn" class="port-lens-btn" type="button">LENS: FLAT 1.85</button>
           </div>
-          <div class="port-knob-group">
-            <div class="port-knob-head"><span>FRAMING</span><span id="port-frame-read">${state.framingVal}</span></div>
-            <div class="port-knob-row">
-              <button id="frame-dec" class="port-step-btn" type="button" aria-label="コマ位置を下げる">−</button>
-              <input id="port-frame-slider" class="port-slider" type="range" min="-50" max="50" value="${state.framingVal}" aria-label="コマ位置調整" />
-              <button id="frame-inc" class="port-step-btn" type="button" aria-label="コマ位置を上げる">+</button>
+          <div class="port-controls-knobs">
+            <div class="port-knob-group">
+              <div class="port-knob-head"><span>FOCUS</span></div>
+              <div class="port-knob-row">
+                <button id="focus-dec" class="port-step-btn" type="button" aria-label="ピントを下げる">−</button>
+                <input id="port-focus-slider" class="port-slider" type="range" min="0" max="100" value="${state.focusVal}" aria-label="ピント調整" />
+                <button id="focus-inc" class="port-step-btn" type="button" aria-label="ピントを上げる">+</button>
+              </div>
+            </div>
+            <div class="port-knob-group">
+              <div class="port-knob-head"><span>FRAMING</span></div>
+              <div class="port-knob-row">
+                <button id="frame-dec" class="port-step-btn" type="button" aria-label="コマ位置を下げる">−</button>
+                <input id="port-frame-slider" class="port-slider" type="range" min="-50" max="50" value="${state.framingVal}" aria-label="コマ位置調整" />
+                <button id="frame-inc" class="port-step-btn" type="button" aria-label="コマ位置を上げる">+</button>
+              </div>
             </div>
           </div>
         </div>
@@ -986,10 +988,10 @@
       setMessage(portFeedbackMessage());
     });
     document.getElementById("focus-dec").addEventListener("click", () => {
-      Sound.dial(); setFocus(state.focusVal - 6); setMessage(portFeedbackMessage());
+      Sound.dial(); setFocus(state.focusVal - 5); setMessage(portFeedbackMessage());
     });
     document.getElementById("focus-inc").addEventListener("click", () => {
-      Sound.dial(); setFocus(state.focusVal + 6); setMessage(portFeedbackMessage());
+      Sound.dial(); setFocus(state.focusVal + 5); setMessage(portFeedbackMessage());
     });
 
     document.getElementById("port-frame-slider").addEventListener("input", (e) => {
@@ -1000,10 +1002,10 @@
       setMessage(portFeedbackMessage());
     });
     document.getElementById("frame-dec").addEventListener("click", () => {
-      Sound.dial(); setFrame(state.framingVal - 6); setMessage(portFeedbackMessage());
+      Sound.dial(); setFrame(state.framingVal - 5); setMessage(portFeedbackMessage());
     });
     document.getElementById("frame-inc").addEventListener("click", () => {
-      Sound.dial(); setFrame(state.framingVal + 6); setMessage(portFeedbackMessage());
+      Sound.dial(); setFrame(state.framingVal + 5); setMessage(portFeedbackMessage());
     });
 
     syncPortProjection();
@@ -1033,6 +1035,7 @@
   }
 
   function openKeypadZoom() {
+    detachKeypadKeydown();
     warmImages(["assets/zoom-keypad.jpg"]);
     const keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "CLR", "0", "OK"];
     const btnsHtml = keys.map((k) =>
@@ -1047,38 +1050,61 @@
       </div>
     `);
 
+    const clearErr = () => {
+      if (keypadErrorTimer) { clearTimeout(keypadErrorTimer); keypadErrorTimer = null; }
+    };
+    const clearInput = () => {
+      clearErr();
+      Sound.keypadBeep();
+      state.keypadInput = "";
+      syncKeypadLcd(false);
+      saveState();
+    };
+    const pushDigit = (d) => {
+      clearErr();
+      if (state.keypadInput.length < 6) {
+        Sound.keypadBeep();
+        state.keypadInput += d;
+        syncKeypadLcd(false);
+        saveState();
+      }
+    };
+    const submitInput = () => {
+      clearErr();
+      if (state.keypadInput === ANSWER_CODE) {
+        Sound.unlock();
+        triggerClear();
+      } else {
+        Sound.error();
+        state.keypadInput = "";
+        syncKeypadLcd(true);
+        setMessage("赤いランプが点滅した。暗証番号が違うようだ。");
+        keypadErrorTimer = setTimeout(() => {
+          keypadErrorTimer = null;
+          syncKeypadLcd(false);
+        }, 700);
+      }
+      saveState();
+    };
+
     stageZoomContent.querySelectorAll(".keypad-hit-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const k = btn.dataset.key;
-        if (k === "CLR") {
-          Sound.keypadBeep();
-          state.keypadInput = "";
-          syncKeypadLcd(false);
-          saveState();
-          return;
-        }
-        if (k === "OK") {
-          if (state.keypadInput === ANSWER_CODE) {
-            Sound.unlock();
-            triggerClear();
-          } else {
-            Sound.error();
-            state.keypadInput = "";
-            syncKeypadLcd(true);
-            setMessage("赤いランプが点滅した。暗証番号が違うようだ。");
-            setTimeout(() => syncKeypadLcd(false), 700);
-          }
-          saveState();
-          return;
-        }
-        if (state.keypadInput.length < 6) {
-          Sound.keypadBeep();
-          state.keypadInput += k;
-          syncKeypadLcd(false);
-          saveState();
-        }
+        if (k === "CLR") { clearInput(); return; }
+        if (k === "OK") { submitInput(); return; }
+        pushDigit(k);
       });
     });
+
+    keypadKeydownHandler = (ev) => {
+      if (activeZoom !== "keypad" || !modalBackdrop.classList.contains("hidden")) return;
+      if (ev.key >= "0" && ev.key <= "9") pushDigit(ev.key);
+      else if (ev.key === "Backspace" && state.keypadInput.length) {
+        clearErr(); Sound.keypadBeep(); state.keypadInput = state.keypadInput.slice(0, -1); syncKeypadLcd(false); saveState();
+      } else if (ev.key === "Escape" || ev.key === "c" || ev.key === "C") clearInput();
+      else if (ev.key === "Enter" || ev.key === "#") submitInput();
+    };
+    window.addEventListener("keydown", keypadKeydownHandler);
 
     setMessage("電磁ロックのキーパッド。6桁の番号を入力して右下の「#」で確定するようだ。");
   }
@@ -1086,6 +1112,7 @@
   // クリア処理
   function triggerClear() {
     state.cleared = true;
+    stopTimer();
     saveStateNow();
     closeZoom();
     syncAudioEnv();
@@ -1191,6 +1218,9 @@
     document.getElementById("menu-title").addEventListener("click", () => {
       closeModal();
       closeZoom();
+      stopTimer();
+      saveStateNow();
+      refreshContinueBtn();
       showScreen(titleScreen);
     });
     document.getElementById("menu-reset").addEventListener("click", () => {
