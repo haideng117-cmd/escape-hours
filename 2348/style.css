@@ -17,6 +17,10 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+button, .hotspot, .zoom-hit {
+  touch-action: manipulation;
+}
+
 html, body {
   margin: 0;
   padding: 0;
@@ -273,15 +277,14 @@ html, body {
   width: 34px;
   height: 54px;
   border: none;
-  background: rgba(12, 11, 12, 0.34);
-  color: rgba(255, 255, 255, 0.78);
+  background: rgba(12, 11, 12, 0.56);
+  color: rgba(255, 255, 255, 0.84);
   font-size: 1.55rem;
   font-weight: 300;
   line-height: 1;
   cursor: pointer;
   z-index: 5;
-  transition: background 0.15s ease, color 0.15s ease;
-  backdrop-filter: blur(4px);
+  transition: background 0.12s ease, color 0.12s ease;
 }
 
 .nav-arrow:hover {
@@ -302,8 +305,7 @@ html, body {
   z-index: 5;
   padding: 4px 8px;
   border-radius: 999px;
-  background: rgba(12, 11, 12, 0.36);
-  backdrop-filter: blur(4px);
+  background: rgba(12, 11, 12, 0.55);
 }
 
 .room-dots .dot {
@@ -337,8 +339,8 @@ html, body {
   left: 10px;
   z-index: 16;
   appearance: none;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(12, 11, 12, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(12, 11, 12, 0.82);
   color: #f3f4f6;
   font-size: 0.76rem;
   font-family: var(--font-sans);
@@ -346,8 +348,7 @@ html, body {
   padding: 6px 12px;
   border-radius: 4px;
   cursor: pointer;
-  backdrop-filter: blur(6px);
-  transition: background 0.15s ease, border-color 0.15s ease;
+  transition: background 0.12s ease, border-color 0.12s ease;
 }
 
 .zoom-back-btn:hover {

@@ -1,18 +1,16 @@
-// Lyria 4 BGM ＋ 本物の生録音MP3（効果音＆環境音）オーディオエンジン
+// Lyria 4 BGM ＋ 実録音MP3（Web Audio AudioBuffer ゼロ遅延SE＆環境音） — 02:14 コインランドリー
 const Sound = (() => {
   let muted = false;
   let started = false;
   let soloAmbient = null; // null | "rain" | "washer" | "none"
   let lastEnv = { room: 0, washersOn: true, uvOn: false, lightOn: true, cleared: false };
 
-  // ループ再生トラック（BGM / 本物の雨音 / 本物の洗濯機音）
   const loops = {
-    bgm: { src: "assets/bgm.mp3", audio: null, timer: null },
-    rain: { src: "assets/se/rain.mp3", audio: null, timer: null },
+    bgm:    { src: "assets/bgm.mp3", audio: null, timer: null },
+    rain:   { src: "assets/se/rain.mp3", audio: null, timer: null },
     washer: { src: "assets/se/washer_loop.mp3", audio: null, timer: null }
   };
 
-  // 単発SE（すべて実録音・高品質MP3）
   const SE_MAP = {
     tap:         { src: "assets/se/tap.mp3",          vol: 0.35 },
     move:        { src: "assets/se/tap.mp3",          vol: 0.16 },
@@ -30,15 +28,48 @@ const Sound = (() => {
     clear:       { src: "assets/se/door_open.mp3",    vol: 0.78 }
   };
 
-  // 事前ロード用キャッシュ（連打時は cloneNode で途切れなく重ね鳴らし）
-  const seTemplates = {};
+  let audioCtx = null;
+  const decodedBySrc = new Map();
+  const pendingBySrc = new Map();
+
+  function getAudioContext() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === "suspended") {
+      audioCtx.resume().catch(() => {});
+    }
+    return audioCtx;
+  }
+
+  function decodeSeSrc(src) {
+    if (decodedBySrc.has(src)) return Promise.resolve(decodedBySrc.get(src));
+    if (pendingBySrc.has(src)) return pendingBySrc.get(src);
+    const ctx = getAudioContext();
+    if (!ctx) return Promise.resolve(null);
+    const p = fetch(src)
+      .then((res) => (res.ok ? res.arrayBuffer() : null))
+      .then((arr) => (arr ? ctx.decodeAudioData(arr) : null))
+      .then((buf) => {
+        if (buf) decodedBySrc.set(src, buf);
+        pendingBySrc.delete(src);
+        return buf;
+      })
+      .catch(() => {
+        pendingBySrc.delete(src);
+        return null;
+      });
+    pendingBySrc.set(src, p);
+    return p;
+  }
+
+  let sePreloaded = false;
   function preloadSe() {
-    Object.entries(SE_MAP).forEach(([key, def]) => {
-      if (seTemplates[key]) return;
-      const a = new Audio(def.src);
-      a.preload = "auto";
-      seTemplates[key] = a;
-    });
+    if (sePreloaded) return;
+    sePreloaded = true;
+    const uniqueSrcs = new Set(Object.values(SE_MAP).map((d) => d.src));
+    uniqueSrcs.forEach((src) => { decodeSeSrc(src); });
   }
 
   function ensureLoop(key) {
@@ -47,13 +78,13 @@ const Sound = (() => {
       const a = new Audio(slot.src);
       a.loop = true;
       a.volume = 0;
-      a.preload = "auto";
+      a.preload = "none";
       slot.audio = a;
     }
     return slot;
   }
 
-  function fadeLoop(key, targetVol, durationMs = 450) {
+  function fadeLoop(key, targetVol, durationMs = 420) {
     const slot = ensureLoop(key);
     const audio = slot.audio;
     const dest = muted ? 0 : Math.max(0, Math.min(1, targetVol));
@@ -83,7 +114,6 @@ const Sound = (() => {
   function applyAmbientLevels() {
     if (!started && soloAmbient === null) return;
 
-    // サウンド試聴モードの単体環境音
     if (soloAmbient !== null) {
       fadeLoop("rain", soloAmbient === "rain" ? 0.52 : 0, 220);
       fadeLoop("washer", soloAmbient === "washer" ? 0.45 : 0, 220);
@@ -94,51 +124,66 @@ const Sound = (() => {
     const isUvOnly = !lightOn && uvOn;
     const isBlackout = !lightOn && !uvOn;
 
-    // Lyria BGM
     const bgmVol = cleared ? 0.52 : (isBlackout ? 0.16 : (isUvOnly ? 0.34 : 0.46));
-    fadeLoop("bgm", bgmVol, 500);
+    fadeLoop("bgm", bgmVol, 450);
 
-    // 本物の雨音（出入口 room=2 やクリア時に少し広がる）
     const rainVol = cleared ? 0.42 : (room === 2 ? 0.24 : 0.11);
-    fadeLoop("rain", rainVol, 450);
+    fadeLoop("rain", rainVol, 400);
 
-    // 本物の洗濯機動作音（洗濯機ブレーカーON時のみ！OFFでピタッと止まる）
     const washerVol = !washersOn || cleared
       ? 0
       : (room === 0 ? 0.26 : 0.09);
-    fadeLoop("washer", washerVol, 320);
+    fadeLoop("washer", washerVol, 300);
   }
 
   function playSe(key) {
     if (muted) return;
     const def = SE_MAP[key];
     if (!def) return;
-    preloadSe();
-    const base = seTemplates[key];
-    const node = base ? base.cloneNode(true) : new Audio(def.src);
-    node.volume = def.vol;
-    node.play().catch(() => {});
+    const ctx = getAudioContext();
+    if (!ctx) return;
+
+    const buf = decodedBySrc.get(def.src);
+    if (buf) {
+      const srcNode = ctx.createBufferSource();
+      const gain = ctx.createGain();
+      srcNode.buffer = buf;
+      gain.gain.value = def.vol;
+      srcNode.connect(gain);
+      gain.connect(ctx.destination);
+      srcNode.start(0);
+      return;
+    }
+
+    decodeSeSrc(def.src).then((readyBuf) => {
+      if (!readyBuf || muted) return;
+      const srcNode = ctx.createBufferSource();
+      const gain = ctx.createGain();
+      srcNode.buffer = readyBuf;
+      gain.gain.value = def.vol;
+      srcNode.connect(gain);
+      gain.connect(ctx.destination);
+      srcNode.start(0);
+    });
   }
 
   return {
-    isMuted() {
-      return muted;
-    },
+    isMuted() { return muted; },
     getDebugStatus() {
       return {
         bgmPlaying: Boolean(loops.bgm.audio && !loops.bgm.audio.paused),
         muted,
-        soloAmbient
+        soloAmbient,
+        decodedCount: decodedBySrc.size
       };
     },
-    pauseGameBgm() {
-      fadeLoop("bgm", 0, 180);
-    },
+    pauseGameBgm() { fadeLoop("bgm", 0, 180); },
     setSoloAmbient(mode) {
-      soloAmbient = mode; // null | "rain" | "washer" | "none"
+      soloAmbient = mode;
       applyAmbientLevels();
     },
     startExperience() {
+      getAudioContext();
       preloadSe();
       started = true;
       soloAmbient = null;

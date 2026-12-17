@@ -1,4 +1,4 @@
-// Lyria 4 BGM ＋ 実録音MP3（効果音＆環境音）オーディオエンジン — Week 02 暗室
+// Lyria 4 BGM ＋ 実録音MP3（Web Audio AudioBuffer ゼロ遅延SE＆環境音） — 23:48 暗室
 const Sound = (() => {
   let muted = false;
   let started = false;
@@ -29,14 +29,49 @@ const Sound = (() => {
     clear:      { src: "assets/se/door_open.mp3",   vol: 0.78 }
   };
 
-  const seTemplates = {};
+  // Web Audio API で実録音MP3を一度だけメモリ展開（HTTP 206再通信＆遅延ゼロ）
+  let audioCtx = null;
+  const decodedBySrc = new Map();
+  const pendingBySrc = new Map();
+
+  function getAudioContext() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === "suspended") {
+      audioCtx.resume().catch(() => {});
+    }
+    return audioCtx;
+  }
+
+  function decodeSeSrc(src) {
+    if (decodedBySrc.has(src)) return Promise.resolve(decodedBySrc.get(src));
+    if (pendingBySrc.has(src)) return pendingBySrc.get(src);
+    const ctx = getAudioContext();
+    if (!ctx) return Promise.resolve(null);
+    const p = fetch(src)
+      .then((res) => (res.ok ? res.arrayBuffer() : null))
+      .then((arr) => (arr ? ctx.decodeAudioData(arr) : null))
+      .then((buf) => {
+        if (buf) decodedBySrc.set(src, buf);
+        pendingBySrc.delete(src);
+        return buf;
+      })
+      .catch(() => {
+        pendingBySrc.delete(src);
+        return null;
+      });
+    pendingBySrc.set(src, p);
+    return p;
+  }
+
+  let sePreloaded = false;
   function preloadSe() {
-    Object.entries(SE_MAP).forEach(([key, def]) => {
-      if (seTemplates[key]) return;
-      const a = new Audio(def.src);
-      a.preload = "auto";
-      seTemplates[key] = a;
-    });
+    if (sePreloaded) return;
+    sePreloaded = true;
+    const uniqueSrcs = new Set(Object.values(SE_MAP).map((d) => d.src));
+    uniqueSrcs.forEach((src) => { decodeSeSrc(src); });
   }
 
   function ensureLoop(key) {
@@ -45,13 +80,13 @@ const Sound = (() => {
       const a = new Audio(slot.src);
       a.loop = true;
       a.volume = 0;
-      a.preload = "auto";
+      a.preload = "none";
       slot.audio = a;
     }
     return slot;
   }
 
-  function fadeLoop(key, targetVol, durationMs = 450) {
+  function fadeLoop(key, targetVol, durationMs = 420) {
     const slot = ensureLoop(key);
     const audio = slot.audio;
     const dest = muted ? 0 : Math.max(0, Math.min(1, targetVol));
@@ -91,43 +126,61 @@ const Sound = (() => {
     const isBlackout = !whiteLight && !safeLight;
 
     const bgmVol = cleared ? 0.50 : (isBlackout ? 0.16 : (isSafelightOnly ? 0.36 : 0.44));
-    fadeLoop("bgm", bgmVol, 500);
+    fadeLoop("bgm", bgmVol, 450);
 
-    // シンク側（room=0）で水滴音が少し近づき、他視点では控えめに響く
     const dripVol = cleared ? 0 : (room === 0 ? 0.22 : 0.07);
-    fadeLoop("drip", dripVol, 420);
+    fadeLoop("drip", dripVol, 380);
   }
 
   function playSe(key) {
     if (muted) return;
     const def = SE_MAP[key];
     if (!def) return;
-    preloadSe();
-    const base = seTemplates[key];
-    const node = base ? base.cloneNode(true) : new Audio(def.src);
-    node.volume = def.vol;
-    node.play().catch(() => {});
+    const ctx = getAudioContext();
+    if (!ctx) return;
+
+    const buf = decodedBySrc.get(def.src);
+    if (buf) {
+      const srcNode = ctx.createBufferSource();
+      const gain = ctx.createGain();
+      srcNode.buffer = buf;
+      gain.gain.value = def.vol;
+      srcNode.connect(gain);
+      gain.connect(ctx.destination);
+      srcNode.start(0);
+      return;
+    }
+
+    // 初回デコード完了前なら即デコードして鳴らす（1回限り）
+    decodeSeSrc(def.src).then((readyBuf) => {
+      if (!readyBuf || muted) return;
+      const srcNode = ctx.createBufferSource();
+      const gain = ctx.createGain();
+      srcNode.buffer = readyBuf;
+      gain.gain.value = def.vol;
+      srcNode.connect(gain);
+      gain.connect(ctx.destination);
+      srcNode.start(0);
+    });
   }
 
   return {
-    isMuted() {
-      return muted;
-    },
+    isMuted() { return muted; },
     getDebugStatus() {
       return {
         bgmPlaying: Boolean(loops.bgm.audio && !loops.bgm.audio.paused),
         muted,
-        soloAmbient
+        soloAmbient,
+        decodedCount: decodedBySrc.size
       };
     },
-    pauseGameBgm() {
-      fadeLoop("bgm", 0, 180);
-    },
+    pauseGameBgm() { fadeLoop("bgm", 0, 180); },
     setSoloAmbient(mode) {
-      soloAmbient = mode; // null | "drip" | "none"
+      soloAmbient = mode;
       applyAmbientLevels();
     },
     startExperience() {
+      getAudioContext();
       preloadSe();
       started = true;
       soloAmbient = null;

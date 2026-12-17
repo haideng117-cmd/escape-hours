@@ -17,6 +17,10 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+button, .hotspot, .zoom-hit {
+  touch-action: manipulation;
+}
+
 html, body {
   margin: 0;
   padding: 0;
@@ -780,8 +784,7 @@ html, body {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(6, 8, 11, 0.82);
-  backdrop-filter: blur(5px);
+  background: rgba(6, 8, 11, 0.88);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -1339,7 +1342,6 @@ html, body {
   padding: 5px 11px;
   border-radius: 3px;
   cursor: pointer;
-  backdrop-filter: blur(6px);
   transition: background 0.14s ease, border-color 0.14s ease;
 }
 

@@ -57,11 +57,25 @@
     }
   };
 
-  const PRELOAD_IMAGES = [
+  const IMAGE_CACHE = new Map();
+  function warmImages(urls) {
+    urls.forEach((src) => {
+      if (IMAGE_CACHE.has(src)) return;
+      const img = new Image();
+      img.decoding = "async";
+      img.src = src;
+      IMAGE_CACHE.set(src, img);
+    });
+  }
+
+  const TIER1_IMAGES = [
     "assets/scene-front.jpg",
     "assets/scene-right.jpg",
+    "assets/scene-left.jpg"
+  ];
+
+  const PRELOAD_IMAGES = [
     "assets/scene-right-nocoin.jpg",
-    "assets/scene-left.jpg",
     "assets/clock-face.jpg",
     "assets/panel-closed.jpg",
     "assets/panel-bg.jpg",
@@ -77,11 +91,19 @@
     "assets/item-key.jpg"
   ];
 
+  let bgPreloadStarted = false;
   function preloadAssets() {
-    PRELOAD_IMAGES.forEach((src) => {
-      const img = new Image();
-      img.src = src;
-    });
+    warmImages(TIER1_IMAGES);
+    if (bgPreloadStarted) return;
+    bgPreloadStarted = true;
+    let idx = 0;
+    function nextBatch() {
+      if (idx >= PRELOAD_IMAGES.length) return;
+      warmImages(PRELOAD_IMAGES.slice(idx, idx + 3));
+      idx += 3;
+      setTimeout(nextBatch, 110);
+    }
+    setTimeout(nextBatch, 250);
   }
 
   function createInitialState() {
@@ -719,6 +741,24 @@
       `
     );
 
+    function syncPowerPanelUi() {
+      const wrap = stageZoomContentEl.querySelector(".panel-art-wrap");
+      if (wrap) wrap.className = `panel-art-wrap ${getZoomTintClass()}`;
+      const mainBtn = document.getElementById("br-main");
+      if (mainBtn) {
+        const mc = state.mainTripped ? "is-trip" : (state.mainBreakerOn ? "is-on" : "is-off");
+        mainBtn.className = `mccb-switch ${mc}`;
+      }
+      const tripFlag = stageZoomContentEl.querySelector(".elb-trip-flag");
+      if (tripFlag) tripFlag.classList.toggle("tripped", state.mainTripped);
+      const bLight = document.getElementById("br-light");
+      if (bLight) bLight.className = `mini-switch ${state.brLight ? "is-on" : "is-off"}`;
+      const bWash = document.getElementById("br-washers");
+      if (bWash) bWash.className = `mini-switch ${state.brWashers ? "is-on" : "is-off"}`;
+      const bUv = document.getElementById("br-uv");
+      if (bUv) bUv.className = `mini-switch ${state.brUv ? "is-on" : "is-off"}`;
+    }
+
     document.getElementById("br-test").addEventListener("click", () => {
       if (!state.mainBreakerOn) {
         Sound.tap();
@@ -728,13 +768,12 @@
       state.mainTripped = true;
       Sound.breakerTrip();
       setMessage("バチンッ。テストボタンで主幹ELBが遮断した。");
+      syncPowerPanelUi();
       render();
-      openPowerPanelModal();
     });
 
     document.getElementById("br-main").addEventListener("click", () => {
       if (state.mainTripped) {
-        // 本物のブレーカー準拠：トリップ中間位置からはまず「切(OFF)」にリセットするか、そのまま負荷OKなら投入
         state.mainBreakerOn = true;
         const tripped = evaluateBreakers();
         if (!tripped) {
@@ -764,8 +803,8 @@
         state.mainTripped = false;
         setMessage("ガチャン。主幹ブレーカーを切った。");
       }
+      syncPowerPanelUi();
       render();
-      openPowerPanelModal();
     });
 
     function toggleBranch(key, label) {
@@ -780,8 +819,8 @@
           setMessage(`ガチャン。「${label}」を${state[key] ? "入" : "切"}にした。`);
         }
       }
+      syncPowerPanelUi();
       render();
-      openPowerPanelModal();
     }
 
     document.getElementById("br-light").addEventListener("click", () => toggleBranch("brLight", "店内照明"));

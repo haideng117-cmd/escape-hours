@@ -6,8 +6,8 @@
   const FILMBOX_CODE = [4, 8, 3]; // ゴミ箱の廃棄メモ（赤塗りつぶし）を安全灯で見ると 483 が現れる
   const TIMER_OPTIONS = [2, 4, 8, 16];
   const CORRECT_EXPOSE_SEC = 8;
-  const FOCUS_TARGET = 68;     // 光学ピントのスイートスポット（0..100）
-  const FOCUS_TOLERANCE = 7;   // ±7 以内なら鮮明に焼き付く
+  const FOCUS_TARGET = 68;
+  const FOCUS_TOLERANCE = 7;
   // 裏焼き（左右反転）写真上の3×3経路 1→4→5→9→6→3 を左右反転 → 実キーパッド 365741
   const ANSWER_CODE = "365741";
   const NAIVE_UNMIRRORED_CODE = "145963";
@@ -107,53 +107,68 @@
     }
   };
 
-  const PRELOAD_IMAGES = [
+  // 段階的プリロード（起動時の回線飽和を防ぎつつ、ズーム直前の兄弟差分は即デコードして0ms切替）
+  const IMAGE_CACHE = new Map();
+  function warmImages(urls) {
+    urls.forEach((src) => {
+      if (IMAGE_CACHE.has(src)) return;
+      const img = new Image();
+      img.decoding = "async";
+      img.src = src;
+      IMAGE_CACHE.set(src, img);
+    });
+  }
+
+  const TIER1_IMAGES = [
     "assets/scene-sink.jpg?v=5",
-    "assets/scene-sink-nobottle.jpg?v=5",
-    "assets/scene-sink-filled.jpg?v=5",
     "assets/scene-enlarger.jpg?v=5",
-    "assets/scene-enlarger-open.jpg?v=5",
-    "assets/scene-door.jpg",
-    "assets/scene-door-nobeaker.jpg",
+    "assets/scene-door.jpg"
+  ];
+
+  const TIER2_IMAGES = [
+    "assets/zoom-switches-10.jpg?v=4",
+    "assets/zoom-switches-01.jpg?v=4",
+    "assets/zoom-switches-00.jpg?v=4",
+    "assets/zoom-switches-11.jpg?v=4",
+    "assets/zoom-bottles.jpg?v=5",
+    "assets/zoom-bottles-taken.jpg?v=5",
+    "assets/zoom-drying.jpg?v=5",
     "assets/zoom-trays.jpg",
     "assets/zoom-trays-half.jpg",
     "assets/zoom-trays-faucet.jpg",
     "assets/zoom-trays-full.jpg",
+    "assets/zoom-stool.jpg?v=5",
+    "assets/zoom-memo-white.jpg",
+    "assets/zoom-memo-safe.jpg",
+    "assets/zoom-filmbox-closed.jpg?v=5",
+    "assets/zoom-filmbox-open.jpg?v=5",
+    "assets/zoom-filmbox-empty.jpg?v=5",
+    "assets/zoom-rack.jpg",
+    "assets/zoom-rack-taken.jpg",
+    "assets/zoom-paperbox.jpg",
+    "assets/zoom-paperbox-open.jpg",
+    "assets/zoom-enlarger.jpg",
+    "assets/zoom-enlarger-neg.jpg",
+    "assets/zoom-enlarger-ready.jpg",
+    "assets/zoom-enlarger-exposing-sharp.jpg",
+    "assets/zoom-enlarger-exposing-blur.jpg",
+    "assets/zoom-easel-focus.jpg",
+    "assets/focus-negative-proj.jpg",
+    "assets/zoom-timer-2s.jpg",
+    "assets/zoom-timer-4s.jpg",
+    "assets/zoom-timer-8s.jpg",
+    "assets/zoom-timer-16s.jpg",
     "assets/zoom-trays-dev.jpg",
     "assets/zoom-trays-dev-white.jpg",
     "assets/zoom-trays-dev-black.jpg",
     "assets/zoom-trays-stop.jpg",
     "assets/zoom-trays-fix.jpg",
-    "assets/zoom-bottles.jpg?v=5",
-    "assets/zoom-bottles-taken.jpg?v=5",
-    "assets/zoom-drying.jpg?v=5",
-    "assets/zoom-drain.jpg",
-    "assets/zoom-enlarger.jpg",
-    "assets/zoom-enlarger-neg.jpg",
-    "assets/zoom-enlarger-ready.jpg",
-    "assets/zoom-enlarger-exposing-blur.jpg",
-    "assets/zoom-enlarger-exposing-sharp.jpg",
-    "assets/zoom-timer-2s.jpg",
-    "assets/zoom-timer-4s.jpg",
-    "assets/zoom-timer-8s.jpg",
-    "assets/zoom-timer-16s.jpg",
-    "assets/zoom-easel-focus.jpg",
-    "assets/focus-negative-proj.jpg",
-    "assets/zoom-paperbox.jpg",
-    "assets/zoom-paperbox-open.jpg",
-    "assets/zoom-filmbox-closed.jpg?v=5",
-    "assets/zoom-filmbox-open.jpg?v=5",
-    "assets/zoom-filmbox-empty.jpg?v=5",
-    "assets/zoom-stool.jpg?v=5",
-    "assets/zoom-memo-white.jpg",
-    "assets/zoom-memo-safe.jpg",
-    "assets/zoom-switches-10.jpg?v=4",
-    "assets/zoom-switches-01.jpg?v=4",
-    "assets/zoom-switches-11.jpg?v=4",
-    "assets/zoom-switches-00.jpg?v=4",
     "assets/zoom-keypad.jpg",
-    "assets/zoom-rack.jpg",
-    "assets/zoom-rack-taken.jpg",
+    "assets/zoom-drain.jpg",
+    "assets/scene-sink-nobottle.jpg?v=5",
+    "assets/scene-sink-filled.jpg?v=5",
+    "assets/scene-enlarger-open.jpg?v=5",
+    "assets/scene-door-nobeaker.jpg",
     "assets/developed-photo-sharp.jpg",
     "assets/developed-photo-blur.jpg",
     "assets/item-fixer.jpg",
@@ -164,11 +179,18 @@
     "assets/item-photo.jpg"
   ];
 
-  function preloadAssets() {
-    PRELOAD_IMAGES.forEach((src) => {
-      const img = new Image();
-      img.src = src;
-    });
+  let bgPreloadStarted = false;
+  function startPolitePreload() {
+    if (bgPreloadStarted) return;
+    bgPreloadStarted = true;
+    let idx = 0;
+    function nextBatch() {
+      if (idx >= TIER2_IMAGES.length) return;
+      warmImages(TIER2_IMAGES.slice(idx, idx + 3));
+      idx += 3;
+      setTimeout(nextBatch, 110);
+    }
+    setTimeout(nextBatch, 120);
   }
 
   function createInitialState() {
@@ -187,7 +209,7 @@
       gotNegative: false,
       paperboxOpen: false,
       negativeLoaded: false,
-      focusVal: 18, // 0..100（初期はピンボケ。FOCUS_TARGET=68 付近でくっきり合致）
+      focusVal: 18,
       easelPaper: null, // null | "raw" | "exposed"
       timerSec: 2,
       exposedSec: null,
@@ -203,9 +225,13 @@
   let activeZoom = null;
   let dialPanelOpen = false;
   let enlargerAnimMode = null; // null | "exposing-blur" | "exposing-sharp"
+  let enlargerAnimTimer = null;
   let trayAnimImg = null;
+  let trayAnimTimer = null;
+  let trayAnimBlocking = false; // faucet注水のみ一瞬ロック、現像プレビューは即次クリック可能
   let keypadBuffer = "";
   let soundTestOpen = false;
+  let saveTimer = null;
 
   // DOM
   const titleScreen = document.getElementById("title-screen");
@@ -240,21 +266,10 @@
   const shareFeedbackEl = document.getElementById("share-feedback");
 
   // ========== 状態ヘルパー ==========
-  function isSafelightOnly() {
-    return !state.whiteLight && state.safeLight;
-  }
-
-  function isBlackout() {
-    return !state.whiteLight && !state.safeLight;
-  }
-
-  function isFixerReady() {
-    return state.tray3FixerPoured && state.tray3WaterPoured;
-  }
-
-  function isInFocus() {
-    return Math.abs(state.focusVal - FOCUS_TARGET) <= FOCUS_TOLERANCE;
-  }
+  function isSafelightOnly() { return !state.whiteLight && state.safeLight; }
+  function isBlackout() { return !state.whiteLight && !state.safeLight; }
+  function isFixerReady() { return state.tray3FixerPoured && state.tray3WaterPoured; }
+  function isInFocus() { return Math.abs(state.focusVal - FOCUS_TARGET) <= FOCUS_TOLERANCE; }
 
   function getZoomTintClass() {
     if (isBlackout()) return "zoom-blackout";
@@ -262,12 +277,21 @@
     return "";
   }
 
-  // ========== セーブ＆ロード ==========
-  function saveState() {
+  // ========== セーブ＆ロード（デバウンスで連打・ドラッグ時のI/O遅延ゼロ） ==========
+  function saveStateNow() {
     if (state.cleared) return;
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch (_) {}
+  }
+
+  function saveState() {
+    if (state.cleared) return;
+    if (saveTimer) clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      saveTimer = null;
+      saveStateNow();
+    }, 220);
   }
 
   function loadSavedState() {
@@ -283,12 +307,16 @@
   }
 
   function clearSave() {
+    if (saveTimer) {
+      clearTimeout(saveTimer);
+      saveTimer = null;
+    }
     try {
       localStorage.removeItem(STORAGE_KEY);
     } catch (_) {}
   }
 
-  // ========== メッセージ＆アイテム ==========
+  // ========== メッセージ＆アイテム（スロット位置維持 replaceItem） ==========
   function setMessage(text) {
     messageTextEl.textContent = text;
   }
@@ -306,6 +334,22 @@
   function removeItem(id) {
     state.inventory = state.inventory.filter((x) => x !== id);
     if (state.selectedItem === id) state.selectedItem = null;
+  }
+
+  function replaceItem(oldId, newId) {
+    const idx = state.inventory.indexOf(oldId);
+    if (idx >= 0) {
+      if (state.inventory.includes(newId)) {
+        state.inventory.splice(idx, 1);
+      } else {
+        state.inventory[idx] = newId;
+      }
+    } else {
+      addItem(newId);
+    }
+    if (state.selectedItem === oldId) {
+      state.selectedItem = newId;
+    }
   }
 
   function hasUnfixedPaperInInventory() {
@@ -353,7 +397,6 @@
     roomIndexEl.textContent = String(state.room + 1).padStart(2, "0");
     roomNameEl.textContent = ROOM_NAMES[state.room];
 
-    // 3視点すべての引き画像を実差分アートで同期
     if (isFixerReady()) {
       swapImgIfNeeded(sceneSinkImg, "assets/scene-sink-filled.jpg?v=5");
     } else if (state.gotFixer) {
@@ -372,7 +415,6 @@
       state.gotBeaker ? "assets/scene-door-nobeaker.jpg" : "assets/scene-door.jpg"
     );
 
-    // 照明モード反映
     const safeOnly = isSafelightOnly();
     const dark = isBlackout();
     const bothOn = state.whiteLight && state.safeLight;
@@ -455,7 +497,7 @@
     }
   }
 
-  // ========== モーダル＆ステージ内シームレス拡大（階層戻る対応） ==========
+  // ========== モーダル＆ステージ内シームレス拡大 ==========
   function openModal(title, html) {
     modalTitle.textContent = title;
     modalBody.innerHTML = html;
@@ -471,17 +513,19 @@
     }
   }
 
-  modalClose.addEventListener("click", () => {
-    Sound.tap();
-    closeModal();
+  modalClose.addEventListener("click", () => { Sound.tap(); closeModal(); });
+  modalBackdrop.addEventListener("click", (e) => {
+    if (e.target === modalBackdrop) { Sound.tap(); closeModal(); }
   });
 
-  modalBackdrop.addEventListener("click", (e) => {
-    if (e.target === modalBackdrop) {
-      Sound.tap();
-      closeModal();
+  function clearTrayPreview() {
+    if (trayAnimTimer) {
+      clearTimeout(trayAnimTimer);
+      trayAnimTimer = null;
     }
-  });
+    trayAnimImg = null;
+    trayAnimBlocking = false;
+  }
 
   function openZoom(id, html) {
     activeZoom = id;
@@ -492,8 +536,8 @@
   }
 
   function closeZoom() {
-    if (enlargerAnimMode || trayAnimImg) return;
-    // 子ズーム（タイマー・ピント・ゴミ箱メモ）からは親ズームへ自然に戻る
+    if (enlargerAnimMode || trayAnimBlocking) return;
+    clearTrayPreview();
     if (activeZoom === "timer" || activeZoom === "focus") {
       openEnlargerZoom();
       return;
@@ -511,20 +555,18 @@
   }
 
   function forceCloseAllZoom() {
+    if (enlargerAnimTimer) { clearTimeout(enlargerAnimTimer); enlargerAnimTimer = null; }
+    clearTrayPreview();
     activeZoom = null;
     dialPanelOpen = false;
     enlargerAnimMode = null;
-    trayAnimImg = null;
     stageZoomEl.classList.add("hidden");
     stageZoomContentEl.innerHTML = "";
     btnPrev.classList.remove("hidden");
     btnNext.classList.remove("hidden");
   }
 
-  btnZoomBack.addEventListener("click", () => {
-    Sound.tap();
-    closeZoom();
-  });
+  btnZoomBack.addEventListener("click", () => { Sound.tap(); closeZoom(); });
 
   function refreshActiveZoom() {
     if (!activeZoom) return;
@@ -591,7 +633,7 @@
     );
   }
 
-  // ========== 拡大1：現像トレイ＆蛇口（HTMLチップ廃止・全差分アート） ==========
+  // ========== 拡大1：現像トレイ＆蛇口（インプレース画像切替＆非ブロッキング） ==========
   function getTraysBaseImg() {
     if (trayAnimImg) return trayAnimImg;
     if (isFixerReady()) return "assets/zoom-trays-full.jpg";
@@ -599,26 +641,42 @@
     return "assets/zoom-trays.jpg";
   }
 
-  function flashTrayDiff(imgPath, durationMs, onDone) {
+  function syncTraysImg() {
+    const img = document.getElementById("zoom-trays-img");
+    if (img) swapImgIfNeeded(img, getTraysBaseImg());
+  }
+
+  function flashTrayDiff(imgPath, durationMs, blocking, onDone) {
+    clearTrayPreview();
     trayAnimImg = imgPath;
-    if (activeZoom === "trays") openTraysZoom();
-    setTimeout(() => {
+    trayAnimBlocking = blocking;
+    syncTraysImg();
+    trayAnimTimer = setTimeout(() => {
+      trayAnimTimer = null;
       trayAnimImg = null;
+      trayAnimBlocking = false;
       if (onDone) onDone();
-      if (activeZoom === "trays") openTraysZoom();
+      if (activeZoom === "trays") syncTraysImg();
     }, durationMs);
   }
 
   function openTraysZoom() {
+    warmImages([
+      "assets/zoom-trays-half.jpg",
+      "assets/zoom-trays-faucet.jpg",
+      "assets/zoom-trays-full.jpg",
+      "assets/zoom-trays-dev.jpg",
+      "assets/zoom-trays-dev-white.jpg",
+      "assets/zoom-trays-dev-black.jpg",
+      "assets/zoom-trays-stop.jpg",
+      "assets/zoom-trays-fix.jpg"
+    ]);
     const tint = getZoomTintClass();
-    const imgSrc = getTraysBaseImg();
-
     openZoom(
       "trays",
       `
       <div class="zoom-scene-box ${tint}">
-        <img src="${imgSrc}" alt="3連現像トレイと蛇口" class="zoom-scene-img" draggable="false" />
-
+        <img id="zoom-trays-img" src="${getTraysBaseImg()}" alt="3連現像トレイと蛇口" class="zoom-scene-img" draggable="false" />
         <button id="hit-faucet" class="zoom-hit" type="button" data-dev-id="Z-F0" data-dev-label="蛇口" style="left:39%; top:0%; width:22%; height:26%;" aria-label="シンクの蛇口"></button>
         <button id="hit-tray-1" class="zoom-hit" type="button" data-dev-id="Z-T1" data-dev-label="現像バット" style="left:2.5%; top:32%; width:32.5%; height:38.5%;" aria-label="現像液バット"></button>
         <button id="hit-tray-2" class="zoom-hit" type="button" data-dev-id="Z-T2" data-dev-label="停止バット" style="left:35.5%; top:32%; width:29%; height:38.5%;" aria-label="停止液バット"></button>
@@ -627,23 +685,17 @@
       `
     );
 
-    // 蛇口（計量カップに水を汲む）
+    // 蛇口（計量カップに水を汲む：750ms注水演出、スロット位置維持で水入りカップへ）
     document.getElementById("hit-faucet").addEventListener("click", () => {
-      if (trayAnimImg) return;
-      if (isBlackout()) {
-        Sound.tap();
-        setMessage("暗くて蛇口がよく見えない。");
-        return;
-      }
+      if (trayAnimBlocking) return;
+      if (isBlackout()) { Sound.tap(); setMessage("暗くて蛇口がよく見えない。"); return; }
       if (state.selectedItem === "beakerEmpty") {
         Sound.pour();
+        replaceItem("beakerEmpty", "beakerWater");
+        state.selectedItem = "beakerWater";
         setMessage("蛇口をひねり、計量カップに水を汲んだ。");
-        flashTrayDiff("assets/zoom-trays-faucet.jpg", 1250, () => {
-          removeItem("beakerEmpty");
-          addItem("beakerWater");
-          state.selectedItem = "beakerWater";
-          render();
-        });
+        render();
+        flashTrayDiff("assets/zoom-trays-faucet.jpg", 750, false);
       } else if (state.selectedItem === "beakerWater") {
         Sound.tap();
         setMessage("計量カップにはもう水が入っている。");
@@ -653,14 +705,10 @@
       }
     });
 
-    // Tray 1: 現像
+    // Tray 1: 現像（非ブロッキング：すぐ次バットへ進める！）
     document.getElementById("hit-tray-1").addEventListener("click", () => {
-      if (trayAnimImg) return;
-      if (isBlackout()) {
-        Sound.tap();
-        setMessage("暗くてバットの中がよく見えない。");
-        return;
-      }
+      if (trayAnimBlocking) return;
+      if (isBlackout()) { Sound.tap(); setMessage("暗くてバットの中がよく見えない。"); return; }
       if (state.selectedItem === "paperExposed") {
         Sound.splash();
         const sec = state.exposedSec;
@@ -670,21 +718,20 @@
           state.exposedFocused = false;
           setMessage(`現像液に浸したが、露光時間（${sec}秒）が短すぎて真っ白なままだ。別の印画紙でやり直そう。`);
           render();
-          flashTrayDiff("assets/zoom-trays-dev-white.jpg", 1300);
+          flashTrayDiff("assets/zoom-trays-dev-white.jpg", 950, false);
         } else if (sec > CORRECT_EXPOSE_SEC) {
           removeItem("paperExposed");
           state.exposedSec = null;
           state.exposedFocused = false;
           setMessage(`現像液に浸したが、露光時間（${sec}秒）が長すぎて真っ黒に潰れてしまった。別の印画紙でやり直そう。`);
           render();
-          flashTrayDiff("assets/zoom-trays-dev-black.jpg", 1300);
+          flashTrayDiff("assets/zoom-trays-dev-black.jpg", 950, false);
         } else {
-          removeItem("paperExposed");
-          addItem("paperDeveloping");
+          replaceItem("paperExposed", "paperDeveloping");
           state.selectedItem = "paperDeveloping";
           setMessage("現像液に浸した。液面の下でモノクロの像がゆっくり浮かび上がってきた。");
           render();
-          flashTrayDiff("assets/zoom-trays-dev.jpg", 1200);
+          flashTrayDiff("assets/zoom-trays-dev.jpg", 850, false);
         }
       } else if (state.selectedItem === "paperRaw") {
         Sound.tap();
@@ -700,20 +747,15 @@
 
     // Tray 2: 停止
     document.getElementById("hit-tray-2").addEventListener("click", () => {
-      if (trayAnimImg) return;
-      if (isBlackout()) {
-        Sound.tap();
-        setMessage("暗くてバットの中がよく見えない。");
-        return;
-      }
+      if (trayAnimBlocking) return;
+      if (isBlackout()) { Sound.tap(); setMessage("暗くてバットの中がよく見えない。"); return; }
       if (state.selectedItem === "paperDeveloping") {
         Sound.splash();
-        removeItem("paperDeveloping");
-        addItem("paperStopped");
+        replaceItem("paperDeveloping", "paperStopped");
         state.selectedItem = "paperStopped";
         setMessage("停止液に浸し、現像の進行を止めた。");
         render();
-        flashTrayDiff("assets/zoom-trays-stop.jpg", 1100);
+        flashTrayDiff("assets/zoom-trays-stop.jpg", 800, false);
       } else if (state.selectedItem === "paperExposed") {
         Sound.tap();
         setMessage("先に左のバット（現像液）へ浸さないと像が浮かばない。");
@@ -726,18 +768,15 @@
       }
     });
 
-    // Tray 3: 定着（1:1 希釈調合 → 定着処理）
+    // Tray 3: 定着
     document.getElementById("hit-tray-3").addEventListener("click", () => {
-      if (trayAnimImg) return;
-      if (isBlackout()) {
-        Sound.tap();
-        setMessage("暗くてバットの中がよく見えない。");
-        return;
-      }
+      if (trayAnimBlocking) return;
+      if (isBlackout()) { Sound.tap(); setMessage("暗くてバットの中がよく見えない。"); return; }
 
       if (!isFixerReady()) {
         if (state.selectedItem === "fixer" && !state.tray3FixerPoured) {
           Sound.pour();
+          clearTrayPreview();
           removeItem("fixer");
           state.tray3FixerPoured = true;
           setMessage(
@@ -746,11 +785,12 @@
               : "定着原液を注いだ。濃縮液のため、同量の水で1:1に薄める必要がある。"
           );
           render();
-          openTraysZoom();
+          syncTraysImg();
           return;
         }
         if (state.selectedItem === "beakerWater" && !state.tray3WaterPoured) {
           Sound.pour();
+          clearTrayPreview();
           removeItem("beakerWater");
           state.tray3WaterPoured = true;
           setMessage(
@@ -759,7 +799,7 @@
               : "右のバットに水を注いだ。あとは同量の定着原液を加えよう。"
           );
           render();
-          openTraysZoom();
+          syncTraysImg();
           return;
         }
         Sound.tap();
@@ -776,25 +816,23 @@
       if (state.selectedItem === "paperStopped") {
         Sound.splash();
         const wasFocused = state.exposedFocused;
-        removeItem("paperStopped");
         state.exposedSec = null;
         state.exposedFocused = false;
 
         if (wasFocused) {
           removeItem("photoBlur");
-          addItem("photo");
+          replaceItem("paperStopped", "photo");
           state.photoDeveloped = true;
           state.selectedItem = null;
           setMessage("定着液に浸した。「現像済みの写真」が完成した。アイテム欄をタップして確認できる。");
         } else {
-          addItem("photoBlur");
+          replaceItem("paperStopped", "photoBlur");
           state.selectedItem = null;
           setMessage("定着液に浸したが、ピントが合っていなかったようだ。「ピンボケの写真」ができた。");
         }
         render();
-        flashTrayDiff("assets/zoom-trays-fix.jpg", 1200, () => {
-          Sound.pickup();
-        });
+        setTimeout(() => Sound.pickup(), 180);
+        flashTrayDiff("assets/zoom-trays-fix.jpg", 850, false);
       } else if (state.selectedItem === "paperDeveloping") {
         Sound.tap();
         setMessage("定着の前に、中央のバット（停止液）へ通したほうがいい。");
@@ -808,20 +846,17 @@
     });
   }
 
-  // ========== 拡大2：薬品棚（描き込みラベル版・HTML文字ゼロ） ==========
+  // ========== 拡大2：薬品棚（インプレース更新） ==========
   function openBottlesZoom() {
+    warmImages(["assets/zoom-bottles-taken.jpg?v=5"]);
     const tint = getZoomTintClass();
     const imgSrc = state.gotFixer ? "assets/zoom-bottles-taken.jpg?v=5" : "assets/zoom-bottles.jpg?v=5";
     openZoom(
       "bottles",
       `
       <div class="zoom-scene-box ${tint}">
-        <img src="${imgSrc}" alt="薬品棚の遮光瓶" class="zoom-scene-img" draggable="false" />
-        ${
-          !state.gotFixer
-            ? `<button id="hit-bottle-fixer" class="zoom-hit" type="button" data-dev-id="Z-B3" data-dev-label="定着原液ボトル" style="left:62%; top:21%; width:20%; height:50%;" aria-label="定着原液の瓶を取る"></button>`
-            : ""
-        }
+        <img id="zoom-bottles-img" src="${imgSrc}" alt="薬品棚の遮光瓶" class="zoom-scene-img" draggable="false" />
+        <button id="hit-bottle-fixer" class="zoom-hit ${state.gotFixer ? "hidden" : ""}" type="button" data-dev-id="Z-B3" data-dev-label="定着原液ボトル" style="left:62%; top:21%; width:20%; height:50%;" aria-label="定着原液の瓶を取る"></button>
         <button id="hit-bottle-dev" class="zoom-hit" type="button" style="left:18%; top:21%; width:19%; height:50%;" aria-label="現像液の瓶"></button>
         <button id="hit-bottle-stop" class="zoom-hit" type="button" style="left:41%; top:21%; width:19%; height:50%;" aria-label="停止液の瓶"></button>
       </div>
@@ -837,30 +872,25 @@
       setMessage("停止液の瓶。バットにはもう十分入っている。");
     });
     const fixerBtn = document.getElementById("hit-bottle-fixer");
-    if (fixerBtn) {
-      fixerBtn.addEventListener("click", () => {
-        if (isBlackout()) {
-          Sound.tap();
-          setMessage("暗くてラベルがよく見えない。");
-          return;
-        }
-        Sound.pickup();
-        state.gotFixer = true;
-        addItem("fixer");
-        state.selectedItem = "fixer";
-        setMessage("「定着原液（1:1）」の瓶を取った。水で1:1に薄めて使うタイプだ。");
-        render();
-        openBottlesZoom();
-      });
-    }
+    fixerBtn.addEventListener("click", () => {
+      if (isBlackout()) { Sound.tap(); setMessage("暗くてラベルがよく見えない。"); return; }
+      Sound.pickup();
+      state.gotFixer = true;
+      addItem("fixer");
+      state.selectedItem = "fixer";
+      setMessage("「定着原液（1:1）」の瓶を取った。水で1:1に薄めて使うタイプだ。");
+      swapImgIfNeeded(document.getElementById("zoom-bottles-img"), "assets/zoom-bottles-taken.jpg?v=5");
+      fixerBtn.classList.add("hidden");
+      render();
+    });
   }
 
-  // ========== 拡大3：乾燥ライン（描き込み鉛筆表記・HTML文字ゼロ） ==========
+  // ========== 拡大3：乾燥ライン ==========
   function openDryingZoom() {
     openSimpleZoom("drying", "assets/zoom-drying.jpg?v=5", "乾燥中のテストストリップとモノクロ写真");
   }
 
-  // ========== 拡大4：引き伸ばし機（人工UIボタン全廃・純実物クリックのみ） ==========
+  // ========== 拡大4：引き伸ばし機（インプレース画像切替） ==========
   function getEnlargerImg() {
     if (enlargerAnimMode === "exposing-sharp") return "assets/zoom-enlarger-exposing-sharp.jpg";
     if (enlargerAnimMode === "exposing-blur") return "assets/zoom-enlarger-exposing-blur.jpg";
@@ -869,40 +899,44 @@
     return "assets/zoom-enlarger.jpg";
   }
 
+  function syncEnlargerUi() {
+    const box = document.getElementById("zoom-enlarger-box");
+    const img = document.getElementById("zoom-enlarger-img");
+    if (box) box.className = `zoom-scene-box ${enlargerAnimMode ? "" : getZoomTintClass()}`;
+    if (img) swapImgIfNeeded(img, getEnlargerImg());
+  }
+
   function openEnlargerZoom() {
-    const tint = getZoomTintClass();
-    const imgSrc = getEnlargerImg();
-    const boxTint = enlargerAnimMode ? "" : tint;
+    warmImages([
+      "assets/zoom-enlarger-neg.jpg",
+      "assets/zoom-enlarger-ready.jpg",
+      "assets/zoom-enlarger-exposing-sharp.jpg",
+      "assets/zoom-enlarger-exposing-blur.jpg",
+      "assets/zoom-easel-focus.jpg",
+      "assets/focus-negative-proj.jpg",
+      "assets/zoom-timer-2s.jpg",
+      "assets/zoom-timer-4s.jpg",
+      "assets/zoom-timer-8s.jpg",
+      "assets/zoom-timer-16s.jpg"
+    ]);
+    const boxTint = enlargerAnimMode ? "" : getZoomTintClass();
 
     openZoom(
       "enlarger",
       `
-      <div class="zoom-scene-box ${boxTint}">
-        <img src="${imgSrc}" alt="引き伸ばし機と露光タイマー" class="zoom-scene-img" draggable="false" />
-
-        <!-- ネガキャリア挿入口 -->
+      <div id="zoom-enlarger-box" class="zoom-scene-box ${boxTint}">
+        <img id="zoom-enlarger-img" src="${getEnlargerImg()}" alt="引き伸ばし機と露光タイマー" class="zoom-scene-img" draggable="false" />
         <button id="hit-neg-slot" class="zoom-hit" type="button" data-dev-id="Z-E1" data-dev-label="ネガ挿入口" style="left:40%; top:29%; width:17%; height:7.5%;" aria-label="ネガキャリア挿入口"></button>
-
-        <!-- 蛇腹のフォーカスノブ（クリックでピント調整ミニゲームへ） -->
         <button id="hit-focus-knob" class="zoom-hit" type="button" data-dev-id="Z-E4" data-dev-label="フォーカスノブ" style="left:50.5%; top:38.5%; width:8%; height:10%;" aria-label="フォーカスノブでピントを合わせる"></button>
-
-        <!-- イーゼル（印画紙セット・回収） -->
         <button id="hit-easel" class="zoom-hit" type="button" data-dev-id="Z-E2" data-dev-label="イーゼル" style="left:31%; top:73%; width:32.5%; height:13%;" aria-label="イーゼル"></button>
-
-        <!-- 右の露光タイマー本体（クリックでタイマー専用アップへ） -->
         <button id="hit-timer-box" class="zoom-hit" type="button" data-dev-id="Z-E3" data-dev-label="露光タイマー" style="left:65%; top:65.5%; width:17.5%; height:19.5%;" aria-label="露光タイマーを拡大する"></button>
       </div>
       `
     );
 
-    // ネガ挿入口
     document.getElementById("hit-neg-slot").addEventListener("click", () => {
       if (enlargerAnimMode) return;
-      if (isBlackout()) {
-        Sound.tap();
-        setMessage("暗くて手元が見えない。");
-        return;
-      }
+      if (isBlackout()) { Sound.tap(); setMessage("暗くて手元が見えない。"); return; }
       if (state.negativeLoaded) {
         Sound.tap();
         setMessage("ネガキャリアがセットされている。");
@@ -911,22 +945,17 @@
         removeItem("negative");
         state.negativeLoaded = true;
         setMessage("引き伸ばし機にネガフィルムをセットした。");
+        syncEnlargerUi();
         render();
-        openEnlargerZoom();
       } else {
         Sound.tap();
         setMessage("ネガキャリアの挿入口が空いている。");
       }
     });
 
-    // フォーカスノブ → ピント調整ミニゲームへ
     document.getElementById("hit-focus-knob").addEventListener("click", () => {
       if (enlargerAnimMode) return;
-      if (isBlackout()) {
-        Sound.tap();
-        setMessage("暗くてノブが見えない。");
-        return;
-      }
+      if (isBlackout()) { Sound.tap(); setMessage("暗くてノブが見えない。"); return; }
       if (!state.negativeLoaded) {
         Sound.tap();
         setMessage("ネガフィルムが入っていないため、投影像が見えない。");
@@ -942,30 +971,25 @@
       openFocusZoom();
     });
 
-    // イーゼル
     document.getElementById("hit-easel").addEventListener("click", () => {
       if (enlargerAnimMode) return;
-      if (isBlackout()) {
-        Sound.tap();
-        setMessage("暗くてイーゼルが見えない。");
-        return;
-      }
+      if (isBlackout()) { Sound.tap(); setMessage("暗くてイーゼルが見えない。"); return; }
       if (state.easelPaper === null) {
         if (state.selectedItem === "paperRaw") {
           if (state.whiteLight) {
             Sound.error();
             checkPaperFogging();
             setMessage("白灯の下で出してしまった。印画紙が感光してしまった。");
+            syncEnlargerUi();
             render();
-            openEnlargerZoom();
             return;
           }
           Sound.paper();
           removeItem("paperRaw");
           state.easelPaper = "raw";
           setMessage("イーゼルに未露光の印画紙をセットした。");
+          syncEnlargerUi();
           render();
-          openEnlargerZoom();
         } else {
           Sound.tap();
           setMessage("イーゼルの上には何も置かれていない。");
@@ -979,71 +1003,62 @@
         addItem("paperExposed");
         state.selectedItem = "paperExposed";
         setMessage("露光済みの印画紙を取った。白灯を点ける前に現像シンクへ運ぼう。");
+        syncEnlargerUi();
         render();
-        openEnlargerZoom();
       }
     });
 
-    // 露光タイマー拡大へ
     document.getElementById("hit-timer-box").addEventListener("click", () => {
       if (enlargerAnimMode) return;
-      if (isBlackout()) {
-        Sound.tap();
-        setMessage("暗くてタイマーが見えない。");
-        return;
-      }
+      if (isBlackout()) { Sound.tap(); setMessage("暗くてタイマーが見えない。"); return; }
       Sound.tap();
       setMessage(`露光タイマーだ（現在 ${state.timerSec} 秒）。ダイヤルで時間を合わせ、赤いボタンで露光する。`);
       openTimerZoom();
     });
   }
 
-  // ========== 拡大4-A：露光タイマー専用アップ（4状態ベークライトダイヤル＋物理赤ボタン） ==========
+  // ========== 拡大4-A：露光タイマー専用アップ（インプレース画像切替：0msダイヤル） ==========
   function openTimerZoom() {
+    warmImages([
+      "assets/zoom-timer-2s.jpg",
+      "assets/zoom-timer-4s.jpg",
+      "assets/zoom-timer-8s.jpg",
+      "assets/zoom-timer-16s.jpg"
+    ]);
     const tint = getZoomTintClass();
-    const imgSrc = `assets/zoom-timer-${state.timerSec}s.jpg`;
 
     openZoom(
       "timer",
       `
       <div class="zoom-scene-box ${tint}">
-        <img src="${imgSrc}" alt="露光タイマー" class="zoom-scene-img" draggable="false" />
-
-        <!-- 実物の赤い露光ボタン（左下） -->
+        <img id="zoom-timer-img" src="assets/zoom-timer-${state.timerSec}s.jpg" alt="露光タイマー" class="zoom-scene-img" draggable="false" />
         <button id="hit-timer-red-btn" class="zoom-hit" type="button" data-dev-id="Z-TM1" data-dev-label="赤い露光ボタン" style="left:26%; top:60%; width:12%; height:16%;" aria-label="露光スタートボタン"></button>
-
-        <!-- 各目盛り直接クリック領域（2s / 4s / 8s / 16s） -->
         <button class="zoom-hit" type="button" data-set-sec="2" style="left:48%; top:52%; width:9%; height:9%;" aria-label="2秒に合わせる"></button>
         <button class="zoom-hit" type="button" data-set-sec="4" style="left:50%; top:37%; width:9%; height:9%;" aria-label="4秒に合わせる"></button>
         <button class="zoom-hit" type="button" data-set-sec="8" style="left:69%; top:37%; width:9%; height:9%;" aria-label="8秒に合わせる"></button>
         <button class="zoom-hit" type="button" data-set-sec="16" style="left:71%; top:52%; width:10%; height:9%;" aria-label="16秒に合わせる"></button>
-
-        <!-- 中央ベークライトダイヤル本体（クリックで次段階へ回転） -->
         <button id="hit-timer-knob" class="zoom-hit" type="button" data-dev-id="Z-TM2" data-dev-label="時間ダイヤル" style="left:57%; top:43%; width:13%; height:18%;" aria-label="時間ダイヤルを回す"></button>
       </div>
       `
     );
 
+    const timerImg = document.getElementById("zoom-timer-img");
+    function setTimerSec(sec) {
+      if (state.timerSec === sec) return;
+      Sound.dial();
+      state.timerSec = sec;
+      swapImgIfNeeded(timerImg, `assets/zoom-timer-${state.timerSec}s.jpg`);
+      setMessage(`露光タイマーを ${state.timerSec} 秒に合わせた。`);
+      saveState();
+    }
+
     stageZoomContentEl.querySelectorAll("[data-set-sec]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const sec = Number(btn.dataset.setSec);
-        if (state.timerSec !== sec) {
-          Sound.dial();
-          state.timerSec = sec;
-          setMessage(`露光タイマーを ${state.timerSec} 秒に合わせた。`);
-          render();
-          openTimerZoom();
-        }
-      });
+      btn.addEventListener("click", () => setTimerSec(Number(btn.dataset.setSec)));
     });
 
     document.getElementById("hit-timer-knob").addEventListener("click", () => {
-      Sound.dial();
       const idx = TIMER_OPTIONS.indexOf(state.timerSec);
-      state.timerSec = TIMER_OPTIONS[(idx + 1) % TIMER_OPTIONS.length];
-      setMessage(`露光タイマーを ${state.timerSec} 秒に合わせた。`);
-      render();
-      openTimerZoom();
+      setTimerSec(TIMER_OPTIONS[(idx + 1) % TIMER_OPTIONS.length]);
     });
 
     document.getElementById("hit-timer-red-btn").addEventListener("click", () => {
@@ -1068,7 +1083,6 @@
         return;
       }
 
-      // 露光実行：引き伸ばし機画面へ戻って実投影ビームを再生！
       const sharp = isInFocus();
       enlargerAnimMode = sharp ? "exposing-sharp" : "exposing-blur";
       Sound.shutter();
@@ -1076,20 +1090,21 @@
       setMessage(`露光中（${state.timerSec}秒）…`);
       openEnlargerZoom();
 
-      setTimeout(() => {
+      enlargerAnimTimer = setTimeout(() => {
+        enlargerAnimTimer = null;
         Sound.shutter();
         enlargerAnimMode = null;
         state.easelPaper = "exposed";
         state.exposedSec = state.timerSec;
         state.exposedFocused = sharp;
         setMessage(`${state.timerSec}秒の露光が終わった。イーゼルから印画紙を取ろう。`);
+        if (activeZoom === "enlarger") syncEnlargerUi();
         render();
-        if (activeZoom === "enlarger") openEnlargerZoom();
-      }, 1450);
+      }, 950);
     });
   }
 
-  // ========== 拡大4-B：ピント調整ミニゲーム（連続光学レンズフォーカス） ==========
+  // ========== 拡大4-B：ピント調整ミニゲーム ==========
   function openFocusZoom() {
     const tint = getZoomTintClass();
     const blurPx = (Math.abs(state.focusVal - FOCUS_TARGET) * 0.28).toFixed(2);
@@ -1100,13 +1115,9 @@
       `
       <div class="zoom-scene-box ${tint}">
         <img src="assets/zoom-easel-focus.jpg" alt="イーゼル真上（ピント調整）" class="zoom-scene-img" draggable="false" />
-
-        <!-- イーゼル枠内のリアルタイム白黒反転ネガ投影像 -->
         <div class="focus-proj-window" aria-label="イーゼル上の投影像">
           <img id="focus-proj-img" src="assets/focus-negative-proj.jpg" alt="" class="focus-proj-img" style="--focus-blur:${blurPx}px;" draggable="false" />
         </div>
-
-        <!-- 右側の物理ローレット・フォーカスホイール（ドラッグ／ホイール／微調整対応） -->
         <div class="focus-wheel-dock" id="focus-wheel-dock" data-dev-id="Z-FC1" data-dev-label="フォーカスホイール">
           <button id="btn-focus-up" class="focus-nudge-btn" type="button" aria-label="フォーカスを上げる">▲</button>
           <div id="focus-knurl-track" class="focus-knurl-track" style="--knurl-shift:${state.focusVal * 2}px;">
@@ -1137,7 +1148,6 @@
       saveState();
     }
 
-    // ドラッグ操作（マウス＆スマホタッチ完全対応）
     let dragging = false;
     function setFromPointer(clientY) {
       const rect = track.getBoundingClientRect();
@@ -1158,7 +1168,6 @@
     track.addEventListener("pointerup", () => { dragging = false; });
     track.addEventListener("pointercancel", () => { dragging = false; });
 
-    // マウスホイールでも滑らかに回せる
     document.getElementById("focus-wheel-dock").addEventListener(
       "wheel",
       (e) => {
@@ -1178,8 +1187,9 @@
     });
   }
 
-  // ========== 拡大5：印画紙の遮光箱（閉→開 差分アート） ==========
+  // ========== 拡大5：印画紙の遮光箱（インプレース更新） ==========
   function openPaperboxZoom() {
+    warmImages(["assets/zoom-paperbox-open.jpg"]);
     const tint = getZoomTintClass();
     const imgSrc = state.paperboxOpen ? "assets/zoom-paperbox-open.jpg" : "assets/zoom-paperbox.jpg";
 
@@ -1187,73 +1197,62 @@
       "paperbox",
       `
       <div class="zoom-scene-box ${tint}">
-        <img src="${imgSrc}" alt="印画紙の遮光箱" class="zoom-scene-img" draggable="false" />
-        ${
-          !state.paperboxOpen
-            ? `<button id="hit-paperbox-lid" class="zoom-hit" type="button" data-dev-id="Z-P1" data-dev-label="遮光箱のフタ" style="left:13%; top:34%; width:74%; height:48%;" aria-label="印画紙の遮光箱を開ける"></button>`
-            : `<button id="hit-paperbox-stack" class="zoom-hit" type="button" data-dev-id="Z-P2" data-dev-label="印画紙の束" style="left:20%; top:47%; width:60%; height:26%;" aria-label="印画紙を1枚取る"></button>`
-        }
+        <img id="zoom-paperbox-img" src="${imgSrc}" alt="印画紙の遮光箱" class="zoom-scene-img" draggable="false" />
+        <button id="hit-paperbox-lid" class="zoom-hit ${state.paperboxOpen ? "hidden" : ""}" type="button" data-dev-id="Z-P1" data-dev-label="遮光箱のフタ" style="left:13%; top:34%; width:74%; height:48%;" aria-label="印画紙の遮光箱を開ける"></button>
+        <button id="hit-paperbox-stack" class="zoom-hit ${state.paperboxOpen ? "" : "hidden"}" type="button" data-dev-id="Z-P2" data-dev-label="印画紙の束" style="left:20%; top:47%; width:60%; height:26%;" aria-label="印画紙を1枚取る"></button>
       </div>
       `
     );
 
+    const pbImg = document.getElementById("zoom-paperbox-img");
     const lidBtn = document.getElementById("hit-paperbox-lid");
-    if (lidBtn) {
-      lidBtn.addEventListener("click", () => {
-        if (isBlackout()) {
-          Sound.tap();
-          setMessage("暗くて箱がよく見えない。");
-          return;
-        }
-        if (state.whiteLight) {
-          Sound.error();
-          setMessage("白灯が点いている。今フタを開けると中の印画紙がすべて感光してしまう。");
-          return;
-        }
-        Sound.boxOpen();
-        state.paperboxOpen = true;
-        setMessage("安全灯の下で遮光箱のフタを開けた。未使用の印画紙が入っている。");
-        render();
-        openPaperboxZoom();
-      });
+    const stackBtn = document.getElementById("hit-paperbox-stack");
+
+    function syncPaperbox() {
+      swapImgIfNeeded(pbImg, state.paperboxOpen ? "assets/zoom-paperbox-open.jpg" : "assets/zoom-paperbox.jpg");
+      lidBtn.classList.toggle("hidden", state.paperboxOpen);
+      stackBtn.classList.toggle("hidden", !state.paperboxOpen);
     }
 
-    const stackBtn = document.getElementById("hit-paperbox-stack");
-    if (stackBtn) {
-      stackBtn.addEventListener("click", () => {
-        if (isBlackout()) {
-          Sound.tap();
-          setMessage("暗くて手元が見えない。");
-          return;
-        }
-        if (state.whiteLight) {
-          Sound.error();
-          state.paperboxOpen = false;
-          setMessage("白灯が点いている。慌ててフタを閉めた。");
-          render();
-          openPaperboxZoom();
-          return;
-        }
-        if (state.photoDeveloped) {
-          Sound.tap();
-          setMessage("もう鮮明な写真は現像できた。");
-          return;
-        }
-        if (hasUnfixedPaperInInventory() || state.easelPaper !== null) {
-          Sound.tap();
-          setMessage("すでに印画紙を1枚出している。");
-          return;
-        }
-        Sound.paper();
-        addItem("paperRaw");
-        state.selectedItem = "paperRaw";
-        setMessage("「未露光の印画紙」を1枚取り出した。");
+    lidBtn.addEventListener("click", () => {
+      if (isBlackout()) { Sound.tap(); setMessage("暗くて箱がよく見えない。"); return; }
+      if (state.whiteLight) {
+        Sound.error();
+        setMessage("白灯が点いている。今フタを開けると中の印画紙がすべて感光してしまう。");
+        return;
+      }
+      Sound.boxOpen();
+      state.paperboxOpen = true;
+      setMessage("安全灯の下で遮光箱のフタを開けた。未使用の印画紙が入っている。");
+      syncPaperbox();
+      render();
+    });
+
+    stackBtn.addEventListener("click", () => {
+      if (isBlackout()) { Sound.tap(); setMessage("暗くて手元が見えない。"); return; }
+      if (state.whiteLight) {
+        Sound.error();
+        state.paperboxOpen = false;
+        setMessage("白灯が点いている。慌ててフタを閉めた。");
+        syncPaperbox();
         render();
-      });
-    }
+        return;
+      }
+      if (state.photoDeveloped) { Sound.tap(); setMessage("もう鮮明な写真は現像できた。"); return; }
+      if (hasUnfixedPaperInInventory() || state.easelPaper !== null) {
+        Sound.tap();
+        setMessage("すでに印画紙を1枚出している。");
+        return;
+      }
+      Sound.paper();
+      addItem("paperRaw");
+      state.selectedItem = "paperRaw";
+      setMessage("「未露光の印画紙」を1枚取り出した。");
+      render();
+    });
   }
 
-  // ========== 拡大6：フィルム保管箱（タグなしのリアルな無骨スチール箱＋3桁ダイヤル） ==========
+  // ========== 拡大6：フィルム保管箱（インプレースダイヤル更新：連打0ms！） ==========
   function getFilmboxImg() {
     if (!state.filmboxUnlocked) return "assets/zoom-filmbox-closed.jpg?v=5";
     if (!state.gotNegative) return "assets/zoom-filmbox-open.jpg?v=5";
@@ -1261,19 +1260,28 @@
   }
 
   function openFilmboxZoom() {
+    warmImages([
+      "assets/zoom-filmbox-open.jpg?v=5",
+      "assets/zoom-filmbox-empty.jpg?v=5"
+    ]);
     const tint = getZoomTintClass();
-    const imgSrc = getFilmboxImg();
 
-    const dialHtml = dialPanelOpen && !state.filmboxUnlocked
-      ? `
-        <div class="dial-lock-panel" id="dial-lock-panel">
+    openZoom(
+      "filmbox",
+      `
+      <div class="zoom-scene-box ${tint}">
+        <img id="zoom-filmbox-img" src="${getFilmboxImg()}" alt="フィルム保管箱" class="zoom-scene-img" draggable="false" />
+        <button id="hit-padlock" class="zoom-hit ${state.filmboxUnlocked ? "hidden" : ""}" type="button" data-dev-id="Z-F1" data-dev-label="3桁南京錠" style="left:44%; top:41%; width:12%; height:21%;" aria-label="3桁ダイヤル錠を操作する"></button>
+        <button id="hit-filmbox-neg" class="zoom-hit ${(!state.filmboxUnlocked || state.gotNegative) ? "hidden" : ""}" type="button" data-dev-id="Z-F3" data-dev-label="ネガフィルム" style="left:28%; top:38%; width:44%; height:10%;" aria-label="ネガフィルムを取る"></button>
+
+        <div class="dial-lock-panel ${(dialPanelOpen && !state.filmboxUnlocked) ? "" : "hidden"}" id="dial-lock-panel">
           <div class="dial-lock-row">
             ${[0, 1, 2]
               .map(
                 (idx) => `
               <div class="dial-col">
                 <button class="dial-step-btn" type="button" data-dial-idx="${idx}" data-delta="1">▲</button>
-                <div class="dial-wheel">${state.filmboxDial[idx]}</div>
+                <div class="dial-wheel" id="dial-wheel-${idx}">${state.filmboxDial[idx]}</div>
                 <button class="dial-step-btn" type="button" data-dial-idx="${idx}" data-delta="-1">▼</button>
               </div>
             `
@@ -1285,57 +1293,39 @@
             <button id="btn-dial-try" class="minimal-btn primary" type="button">開錠</button>
           </div>
         </div>
-      `
-      : "";
-
-    openZoom(
-      "filmbox",
-      `
-      <div class="zoom-scene-box ${tint}">
-        <img src="${imgSrc}" alt="フィルム保管箱" class="zoom-scene-img" draggable="false" />
-        ${
-          !state.filmboxUnlocked
-            ? `<button id="hit-padlock" class="zoom-hit" type="button" data-dev-id="Z-F1" data-dev-label="3桁南京錠" style="left:44%; top:41%; width:12%; height:21%;" aria-label="3桁ダイヤル錠を操作する"></button>`
-            : !state.gotNegative
-              ? `<button id="hit-filmbox-neg" class="zoom-hit" type="button" data-dev-id="Z-F3" data-dev-label="ネガフィルム" style="left:28%; top:38%; width:44%; height:10%;" aria-label="ネガフィルムを取る"></button>`
-              : ""
-        }
-        ${dialHtml}
       </div>
       `
     );
 
+    const fbImg = document.getElementById("zoom-filmbox-img");
     const padlockBtn = document.getElementById("hit-padlock");
-    if (padlockBtn) {
-      padlockBtn.addEventListener("click", () => {
-        if (isBlackout()) {
-          Sound.tap();
-          setMessage("暗くてダイヤルが見えない。");
-          return;
-        }
-        Sound.tap();
-        dialPanelOpen = true;
-        openFilmboxZoom();
-      });
+    const negBtn = document.getElementById("hit-filmbox-neg");
+    const dialPanel = document.getElementById("dial-lock-panel");
+
+    function syncFilmboxUi() {
+      swapImgIfNeeded(fbImg, getFilmboxImg());
+      padlockBtn.classList.toggle("hidden", state.filmboxUnlocked);
+      negBtn.classList.toggle("hidden", !state.filmboxUnlocked || state.gotNegative);
+      dialPanel.classList.toggle("hidden", !dialPanelOpen || state.filmboxUnlocked);
     }
 
-    const negBtn = document.getElementById("hit-filmbox-neg");
-    if (negBtn) {
-      negBtn.addEventListener("click", () => {
-        if (isBlackout()) {
-          Sound.tap();
-          setMessage("暗くて中がよく見えない。");
-          return;
-        }
-        Sound.pickup();
-        state.gotNegative = true;
-        addItem("negative");
-        state.selectedItem = "negative";
-        setMessage("箱の中からキャリア入りの「ネガフィルム」を取り出した。");
-        render();
-        openFilmboxZoom();
-      });
-    }
+    padlockBtn.addEventListener("click", () => {
+      if (isBlackout()) { Sound.tap(); setMessage("暗くてダイヤルが見えない。"); return; }
+      Sound.tap();
+      dialPanelOpen = true;
+      syncFilmboxUi();
+    });
+
+    negBtn.addEventListener("click", () => {
+      if (isBlackout()) { Sound.tap(); setMessage("暗くて中がよく見えない。"); return; }
+      Sound.pickup();
+      state.gotNegative = true;
+      addItem("negative");
+      state.selectedItem = "negative";
+      setMessage("箱の中からキャリア入りの「ネガフィルム」を取り出した。");
+      syncFilmboxUi();
+      render();
+    });
 
     stageZoomContentEl.querySelectorAll("[data-dial-idx]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1343,40 +1333,37 @@
         const idx = Number(btn.dataset.dialIdx);
         const delta = Number(btn.dataset.delta);
         state.filmboxDial[idx] = (state.filmboxDial[idx] + delta + 10) % 10;
-        openFilmboxZoom();
+        const wheelEl = document.getElementById(`dial-wheel-${idx}`);
+        if (wheelEl) wheelEl.textContent = String(state.filmboxDial[idx]);
+        saveState();
       });
     });
 
-    const btnDialClose = document.getElementById("btn-dial-close");
-    if (btnDialClose) {
-      btnDialClose.addEventListener("click", () => {
-        Sound.tap();
-        dialPanelOpen = false;
-        openFilmboxZoom();
-      });
-    }
+    document.getElementById("btn-dial-close").addEventListener("click", () => {
+      Sound.tap();
+      dialPanelOpen = false;
+      syncFilmboxUi();
+    });
 
-    const btnDialTry = document.getElementById("btn-dial-try");
-    if (btnDialTry) {
-      btnDialTry.addEventListener("click", () => {
-        const matched = FILMBOX_CODE.every((n, i) => state.filmboxDial[i] === n);
-        if (matched) {
-          Sound.unlock();
-          state.filmboxUnlocked = true;
-          dialPanelOpen = false;
-          setMessage("カチャッ。ダイヤル錠が外れ、フィルム保管箱のフタが開いた。");
-          render();
-          openFilmboxZoom();
-        } else {
-          Sound.error();
-          setMessage("番号が違うようだ。びくともしない。");
-        }
-      });
-    }
+    document.getElementById("btn-dial-try").addEventListener("click", () => {
+      const matched = FILMBOX_CODE.every((n, i) => state.filmboxDial[i] === n);
+      if (matched) {
+        Sound.unlock();
+        state.filmboxUnlocked = true;
+        dialPanelOpen = false;
+        setMessage("カチャッ。ダイヤル錠が外れ、フィルム保管箱のフタが開いた。");
+        syncFilmboxUi();
+        render();
+      } else {
+        Sound.error();
+        setMessage("番号が違うようだ。びくともしない。");
+      }
+    });
   }
 
   // ========== 拡大6-B：スツール・ゴミ箱 → 廃棄された赤塗りつぶしメモ ==========
   function openStoolZoom() {
+    warmImages(["assets/zoom-memo-white.jpg", "assets/zoom-memo-safe.jpg"]);
     const tint = getZoomTintClass();
     openZoom(
       "stool",
@@ -1390,10 +1377,7 @@
 
     document.getElementById("hit-trash-memo").addEventListener("click", () => {
       Sound.tap();
-      if (isBlackout()) {
-        setMessage("暗くてゴミ箱の中が見えない。");
-        return;
-      }
+      if (isBlackout()) { setMessage("暗くてゴミ箱の中が見えない。"); return; }
       setMessage(
         isSafelightOnly()
           ? "ゴミ箱の底に捨てられたメモ。安全灯の光で赤マジックの塗りつぶしが透けて消え、「483」と読める。"
@@ -1416,7 +1400,7 @@
     );
   }
 
-  // ========== 拡大7：壁面照明スイッチ盤（金属トグル4状態差分） ==========
+  // ========== 拡大7：壁面照明スイッチ盤（インプレース画像＆色調切替：0ms！） ==========
   function getSwitchesImg() {
     const w = state.whiteLight ? "1" : "0";
     const s = state.safeLight ? "1" : "0";
@@ -1424,18 +1408,29 @@
   }
 
   function openSwitchesZoom() {
-    const tint = getZoomTintClass();
-    const imgSrc = getSwitchesImg();
+    warmImages([
+      "assets/zoom-switches-10.jpg?v=4",
+      "assets/zoom-switches-01.jpg?v=4",
+      "assets/zoom-switches-11.jpg?v=4",
+      "assets/zoom-switches-00.jpg?v=4"
+    ]);
     openZoom(
       "switches",
       `
-      <div class="zoom-scene-box ${tint}">
-        <img src="${imgSrc}" alt="暗室照明スイッチ盤" class="zoom-scene-img" draggable="false" />
+      <div id="zoom-switches-box" class="zoom-scene-box ${getZoomTintClass()}">
+        <img id="zoom-switches-img" src="${getSwitchesImg()}" alt="暗室照明スイッチ盤" class="zoom-scene-img" draggable="false" />
         <button id="sw-white" class="zoom-hit" type="button" data-dev-id="Z-S1" data-dev-label="白灯スイッチ" style="left:36%; top:43%; width:12%; height:22%;" aria-label="白灯スイッチ"></button>
         <button id="sw-safe" class="zoom-hit" type="button" data-dev-id="Z-S2" data-dev-label="安全灯スイッチ" style="left:51.5%; top:43%; width:12%; height:22%;" aria-label="安全灯スイッチ"></button>
       </div>
       `
     );
+
+    const swBox = document.getElementById("zoom-switches-box");
+    const swImg = document.getElementById("zoom-switches-img");
+    function syncSwitchesUi() {
+      swBox.className = `zoom-scene-box ${getZoomTintClass()}`;
+      swapImgIfNeeded(swImg, getSwitchesImg());
+    }
 
     document.getElementById("sw-white").addEventListener("click", () => {
       Sound.switchFlip();
@@ -1453,8 +1448,8 @@
       } else {
         setMessage("パチッ。白灯を消した。室内が真っ暗になった。");
       }
+      syncSwitchesUi();
       render();
-      openSwitchesZoom();
     });
 
     document.getElementById("sw-safe").addEventListener("click", () => {
@@ -1469,46 +1464,38 @@
       } else {
         setMessage("パチッ。安全灯を消した。");
       }
+      syncSwitchesUi();
       render();
-      openSwitchesZoom();
     });
   }
 
-  // ========== 拡大8：備品ラック ==========
+  // ========== 拡大8：備品ラック（インプレース更新） ==========
   function openRackZoom() {
+    warmImages(["assets/zoom-rack-taken.jpg", "assets/scene-door-nobeaker.jpg"]);
     const tint = getZoomTintClass();
     const imgSrc = state.gotBeaker ? "assets/zoom-rack-taken.jpg" : "assets/zoom-rack.jpg";
     openZoom(
       "rack",
       `
       <div class="zoom-scene-box ${tint}">
-        <img src="${imgSrc}" alt="備品ラック" class="zoom-scene-img" draggable="false" />
-        ${
-          !state.gotBeaker
-            ? `<button id="hit-rack-beaker" class="zoom-hit" type="button" data-dev-id="Z-R1" data-dev-label="計量カップ" style="left:39%; top:50%; width:10%; height:14%;" aria-label="計量カップを取る"></button>`
-            : ""
-        }
+        <img id="zoom-rack-img" src="${imgSrc}" alt="備品ラック" class="zoom-scene-img" draggable="false" />
+        <button id="hit-rack-beaker" class="zoom-hit ${state.gotBeaker ? "hidden" : ""}" type="button" data-dev-id="Z-R1" data-dev-label="計量カップ" style="left:39%; top:50%; width:10%; height:14%;" aria-label="計量カップを取る"></button>
       </div>
       `
     );
 
     const beakerBtn = document.getElementById("hit-rack-beaker");
-    if (beakerBtn) {
-      beakerBtn.addEventListener("click", () => {
-        if (isBlackout()) {
-          Sound.tap();
-          setMessage("暗くて棚がよく見えない。");
-          return;
-        }
-        Sound.pickup();
-        state.gotBeaker = true;
-        addItem("beakerEmpty");
-        state.selectedItem = "beakerEmpty";
-        setMessage("ラックの中段から「計量カップ」を取った。");
-        render();
-        openRackZoom();
-      });
-    }
+    beakerBtn.addEventListener("click", () => {
+      if (isBlackout()) { Sound.tap(); setMessage("暗くて棚がよく見えない。"); return; }
+      Sound.pickup();
+      state.gotBeaker = true;
+      addItem("beakerEmpty");
+      state.selectedItem = "beakerEmpty";
+      setMessage("ラックの中段から「計量カップ」を取った。");
+      swapImgIfNeeded(document.getElementById("zoom-rack-img"), "assets/zoom-rack-taken.jpg");
+      beakerBtn.classList.add("hidden");
+      render();
+    });
   }
 
   // ========== 拡大9：6桁解除キーパッド ==========
@@ -1861,10 +1848,7 @@
   });
 
   // ========== メニュー・音・スタート ==========
-  btnHint.addEventListener("click", () => {
-    Sound.tap();
-    openHintModal();
-  });
+  btnHint.addEventListener("click", () => { Sound.tap(); openHintModal(); });
 
   btnSound.addEventListener("click", () => {
     const isMuted = Sound.toggleMute();
@@ -1968,6 +1952,7 @@
     document.getElementById("menu-title").addEventListener("click", () => {
       Sound.tap();
       closeModal();
+      saveStateNow();
       checkContinueButton();
       titleScreen.classList.add("active");
     });
@@ -1986,6 +1971,7 @@
     titleScreen.classList.remove("active");
     clearScreen.classList.remove("active");
     render();
+    startPolitePreload();
   }
 
   function checkContinueButton() {
@@ -2008,6 +1994,7 @@
       titleScreen.classList.remove("active");
       setMessage("つづきから再開した。");
       render();
+      startPolitePreload();
     }
   });
 
@@ -2017,7 +2004,6 @@
     startNewGame();
   });
 
-  // ========== 開発モード連携API ==========
   window.__GAME_DEV__ = {
     available: DEV_MODE_AVAILABLE,
     gameTitle: "PM 11:48 の暗室",
@@ -2067,16 +2053,14 @@
       setMessage("[DEV] 現像済みの写真（裏焼き）を付与。");
       render();
     },
-    openSoundTest() {
-      openSoundTestModal();
-    },
+    openSoundTest() { openSoundTestModal(); },
     showClearScreen() {
       forceCloseAllZoom();
       triggerClear();
     }
   };
 
-  preloadAssets();
+  warmImages(TIER1_IMAGES);
   checkContinueButton();
   render();
 })();
