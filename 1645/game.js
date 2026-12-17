@@ -1,11 +1,11 @@
 (() => {
-  const STORAGE_KEY = "weekly_1645_science_save_v1";
+  const STORAGE_KEY = "weekly_1645_science_save_v2";
   const DEV_MODE_AVAILABLE =
     location.hostname === "localhost" || location.hostname === "127.0.0.1";
 
-  // 質量 63g + 体積 21mL(71-50) + 顕微鏡目盛 48 = 632148
+  // 質量 63g ÷ 体積 21cm³ = 密度 3.0 g/cm³ → 黒板の試料番号「38」 + 顕微鏡目盛「48」 = 3848
   const TARGET_MASS = 63;
-  const SAFE_CODE = "632148";
+  const SAFE_CODE = "3848";
   const MICRO_FOCUS_TARGET = 72;
   const MICRO_FOCUS_TOLERANCE = 6;
   const WEIGHT_VALUES = [50, 20, 10, 5, 2, 1];
@@ -46,7 +46,7 @@
       name: "炙り出したメモ",
       inspectable: true,
       openOnFirstClick: true,
-      inspectDocImg: "assets/memo-revealed.jpg",
+      inspectDocImg: "assets/memo-revealed.jpg?v=2",
       desc: "アルコールランプの熱で焦げ茶色の図と文字が浮かび上がった。",
       img: "assets/item-paper-revealed.jpg"
     },
@@ -109,15 +109,15 @@
     "assets/zoom-balance-right.jpg",
     "assets/zoom-cylinder-empty.jpg",
     "assets/zoom-cylinder-50.jpg",
-    "assets/zoom-cylinder-71.jpg",
+    "assets/zoom-cylinder-71.jpg?v=2",
     "assets/zoom-microscope-empty.jpg",
     "assets/zoom-microscope-slide.jpg",
     "assets/eyepiece-micrometer.jpg",
-    "assets/memo-revealed.jpg",
+    "assets/memo-revealed.jpg?v=2",
     "assets/zoom-safe-keypad.jpg",
     "assets/zoom-safe-open.jpg",
     "assets/zoom-safe-empty.jpg",
-    "assets/zoom-blackboard.jpg",
+    "assets/zoom-blackboard.jpg?v=2",
     "assets/zoom-trash.jpg",
     "assets/item-matchbox.jpg",
     "assets/item-paper-blank.jpg",
@@ -725,7 +725,7 @@
 
   // 5. 流し・100mLメスシリンダー（排水法：50mL → 71mL = Δ21mL）
   function cylinderImgSrc() {
-    if (state.cylinderState === "71") return "assets/zoom-cylinder-71.jpg";
+    if (state.cylinderState === "71") return "assets/zoom-cylinder-71.jpg?v=2";
     if (state.cylinderState === "50") return "assets/zoom-cylinder-50.jpg";
     return "assets/zoom-cylinder-empty.jpg";
   }
@@ -739,7 +739,7 @@
     warmImages([
       "assets/zoom-cylinder-empty.jpg",
       "assets/zoom-cylinder-50.jpg",
-      "assets/zoom-cylinder-71.jpg"
+      "assets/zoom-cylinder-71.jpg?v=2"
     ]);
     openZoom("cylinder", `
       <div class="zoom-photo-box">
@@ -928,7 +928,7 @@
     const lcd = document.getElementById("safe-lcd");
     if (!lcd) return;
     lcd.classList.toggle("is-error", isErr);
-    lcd.textContent = isErr ? "ERROR" : state.safeInput.padEnd(6, "·");
+    lcd.textContent = isErr ? "ERROR" : state.safeInput.padEnd(4, "·");
   }
 
   let safeKeydownHandler = null;
@@ -981,7 +981,7 @@
     openZoom("safe", `
       <div class="zoom-photo-box">
         <img id="img-zoom-safe" class="zoom-photo-img" src="assets/zoom-safe-keypad.jpg" alt="鍵保管庫キーパッド" draggable="false" />
-        <div id="safe-lcd" class="safe-lcd">${state.safeInput.padEnd(6, "·")}</div>
+        <div id="safe-lcd" class="safe-lcd">${state.safeInput.padEnd(4, "·")}</div>
         <div class="safe-key-grid">${btnsHtml}</div>
         <button id="safe-handle-hit" class="zoom-hit" type="button" data-dev-label="金庫ハンドル"
           style="left:70%; top:30%; width:27%; height:68%;" aria-label="ハンドルを回して解錠"></button>
@@ -1004,7 +1004,7 @@
         Sound.error();
         state.safeInput = "";
         syncSafeLcd(true);
-        setMessage("電子音が鳴り、ハンドルが動かない。6桁の番号が違うようだ。");
+        setMessage("電子音が鳴り、ハンドルが動かない。4桁の番号が違うようだ。");
         safeErrorTimer = setTimeout(() => {
           safeErrorTimer = null;
           syncSafeLcd(false);
@@ -1023,7 +1023,7 @@
 
     const pushDigit = (d) => {
       clearSafeErr();
-      if (state.safeInput.length < 6) {
+      if (state.safeInput.length < 4) {
         Sound.keypadBeep();
         state.safeInput += d;
         syncSafeLcd(false);
@@ -1061,17 +1061,17 @@
     };
     window.addEventListener("keydown", safeKeydownHandler);
 
-    setMessage("鍵保管庫のキーパッド。6桁を入力して「#」または右のハンドルを押そう。");
+    setMessage("鍵保管庫のキーパッド。4桁を入力して「#」または右のハンドルを押そう。");
   }
 
-  // 8. ダミー拡大：黒板・ゴミ箱
+  // 8. 黒板（密度表）・ダミー拡大（ゴミ箱）
   function openBlackboardZoom() {
     openZoom("blackboard", `
       <div class="zoom-photo-box">
-        <img class="zoom-photo-img" src="assets/zoom-blackboard.jpg" alt="黒板" draggable="false" />
+        <img class="zoom-photo-img" src="assets/zoom-blackboard.jpg?v=2" alt="黒板" draggable="false" />
       </div>
     `);
-    setMessage("チョークで「5限 2年B組 物質の密度」と書かれている。それ以外に目立ったメモはない。");
+    setMessage("チョークで「物質の密度」の公式と、試料番号ごとの密度表が書かれている。");
   }
 
   function openTrashZoom() {
@@ -1119,7 +1119,7 @@
       return "顕微鏡の接眼レンズを覗き、下のピントねじを動かして目盛り上の標本の長さを読み取ろう。";
     }
     if (!state.safeUnlocked) {
-      return "炙り出したメモの順（質量g → 体積ΔmL → 顕微鏡目盛）で6桁を鍵保管庫に入力し、ハンドルを回そう。";
+      return "質量÷体積で求めた密度を黒板の表で「試料番号（2桁）」に直し、顕微鏡の目盛（2桁）と繋いだ4桁を鍵保管庫へ入力しよう。";
     }
     if (!state.keyTaken) {
       return "開いた鍵保管庫の中から「廊下側の鍵」を取り出そう。";
@@ -1182,6 +1182,10 @@
 
   stageZoomBack.addEventListener("click", () => {
     Sound.tap();
+    if (activeZoom === "lamp" && state.lampState === "lit") {
+      setMessage("火を点けたまま離れるのは危ない。右のガラス蓋を被せて消しておこう。");
+      return;
+    }
     if (activeZoom === "eyepiece") {
       openMicroscopeZoom();
     } else {

@@ -19,7 +19,7 @@ const Sound = (() => {
     breaker:    { src: "assets/se/breaker.mp3",     vol: 0.72 },
     trip:       { src: "assets/se/trip.mp3",        vol: 0.70 },
     dial:       { src: "assets/se/dial.mp3",        vol: 0.56 },
-    ratchet:    { src: "assets/se/timer_tick.mp3",  vol: 0.64 },
+    ratchet:    { src: "assets/se/reel_wind.mp3",   vol: 0.68 },
     unlock:     { src: "assets/se/unlock.mp3",      vol: 0.72 },
     boxOpen:    { src: "assets/se/box_open.mp3",    vol: 0.68 },
     lensShift:  { src: "assets/se/shutter.mp3",     vol: 0.68 },

@@ -5,7 +5,8 @@ const Sound = (() => {
   let lastEnv = { room: 0, curtainOpen: false, cleared: false };
 
   const loops = {
-    bgm: { src: "assets/bgm.mp3", audio: null, timer: null }
+    bgm:       { src: "assets/bgm.mp3",               audio: null, timer: null },
+    courtyard: { src: "assets/se/courtyard_loop.mp3", audio: null, timer: null }
   };
 
   const SE_MAP = {
@@ -14,7 +15,7 @@ const Sound = (() => {
     pickup:     { src: "assets/se/pickup.mp3",       vol: 0.48 },
     drawer:     { src: "assets/se/box_open.mp3",     vol: 0.64 },
     paper:      { src: "assets/se/paper.mp3",        vol: 0.62 },
-    match:      { src: "assets/se/switch_click.mp3", vol: 0.72 },
+    match:      { src: "assets/se/match_strike.mp3", vol: 0.78 },
     weight:     { src: "assets/se/coin_drop.mp3",    vol: 0.60 },
     pour:       { src: "assets/se/pour.mp3",         vol: 0.72 },
     splash:     { src: "assets/se/splash.mp3",       vol: 0.66 },
@@ -112,9 +113,13 @@ const Sound = (() => {
 
   function applyAmbientLevels() {
     if (!started) return;
-    const { curtainOpen, cleared } = lastEnv;
-    const bgmVol = cleared ? 0.50 : (curtainOpen ? 0.45 : 0.36);
+    const { room, curtainOpen, cleared } = lastEnv;
+    const bgmVol = cleared ? 0.50 : (curtainOpen ? 0.44 : 0.36);
     fadeLoop("bgm", bgmVol, 450);
+
+    // 暗幕を開けると遠くの校庭（夕方の部活・環境音）がかすかに届く
+    const courtVol = !curtainOpen ? 0 : (cleared ? 0.24 : (room === 2 ? 0.22 : 0.10));
+    fadeLoop("courtyard", courtVol, 480);
   }
 
   function playSe(key) {
@@ -164,6 +169,7 @@ const Sound = (() => {
       muted = !muted;
       if (muted) {
         fadeLoop("bgm", 0, 180);
+        fadeLoop("courtyard", 0, 180);
       } else {
         applyAmbientLevels();
       }

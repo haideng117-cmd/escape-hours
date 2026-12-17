@@ -86,7 +86,7 @@
     "assets/zoom-projector-lit.jpg",
     "assets/zoom-port-bright.jpg",
     "assets/zoom-port-dark.jpg",
-    "assets/proj-screen-chart.jpg",
+    "assets/proj-screen-chart.jpg?v=2",
     "assets/proj-screen-end.jpg",
     "assets/zoom-cans.jpg",
     "assets/zoom-cans-open.jpg",
@@ -919,7 +919,7 @@
   }
 
   function openPortZoom() {
-    warmImages(["assets/zoom-port-bright.jpg", "assets/zoom-port-dark.jpg", "assets/proj-screen-chart.jpg", "assets/proj-screen-end.jpg"]);
+    warmImages(["assets/zoom-port-bright.jpg", "assets/zoom-port-dark.jpg", "assets/proj-screen-chart.jpg?v=2", "assets/proj-screen-end.jpg"]);
     openZoom("port", `
       <div class="zoom-photo-box">
         <img id="img-zoom-port" class="zoom-photo-img" src="${state.swHouse ? "assets/zoom-port-bright.jpg" : "assets/zoom-port-dark.jpg"}" alt="覗き窓" draggable="false" />
