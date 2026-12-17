@@ -3,8 +3,8 @@
   const DEV_MODE_AVAILABLE =
     location.hostname === "localhost" || location.hostname === "127.0.0.1";
 
-  // 質量 63g ÷ 体積 21cm³ = 密度 3.0 g/cm³ → 黒板の試料番号「38」 + 顕微鏡目盛「48」 = 3848
-  const TARGET_MASS = 63;
+  // 質量 66g (50+10+5+1) ÷ 体積 22cm³ (72-50) = 密度 3.0 g/cm³ → 黒板の試料番号「38」 + 顕微鏡目盛「48」 = 3848
+  const TARGET_MASS = 66;
   const SAFE_CODE = "3848";
   const MICRO_FOCUS_TARGET = 72;
   const MICRO_FOCUS_TOLERANCE = 6;
@@ -17,6 +17,7 @@
     lamp: "アルコールランプ",
     balance: "上皿天秤",
     cylinder: "メスシリンダー",
+    meniscus: "メスシリンダー（水平目盛）",
     drawer: "実験台の引き出し",
     shelf: "標本棚",
     microscope: "光学顕微鏡",
@@ -110,6 +111,8 @@
     "assets/zoom-cylinder-empty.jpg",
     "assets/zoom-cylinder-50.jpg",
     "assets/zoom-cylinder-71.jpg?v=2",
+    "assets/zoom-meniscus-50.jpg",
+    "assets/zoom-meniscus-72.jpg",
     "assets/zoom-microscope-empty.jpg",
     "assets/zoom-microscope-slide.jpg",
     "assets/eyepiece-micrometer.jpg",
@@ -723,9 +726,9 @@
       : "真鍮製の上皿天秤。左皿に物を載せ、下の分銅セットで質量を測れる。");
   }
 
-  // 5. 流し・100mLメスシリンダー（排水法：50mL → 71mL = Δ21mL）
+  // 5. 流し・100mLメスシリンダー（排水法：50mL → 72mL = Δ22cm³、水平マクロ読取対応）
   function cylinderImgSrc() {
-    if (state.cylinderState === "71") return "assets/zoom-cylinder-71.jpg?v=2";
+    if (state.cylinderState === "71" || state.cylinderState === "72") return "assets/zoom-cylinder-71.jpg?v=2";
     if (state.cylinderState === "50") return "assets/zoom-cylinder-50.jpg";
     return "assets/zoom-cylinder-empty.jpg";
   }
@@ -735,19 +738,37 @@
     if (img) img.src = cylinderImgSrc();
   }
 
+  function openMeniscusZoom() {
+    const isSubmerged = state.cylinderState === "71" || state.cylinderState === "72";
+    const src = isSubmerged ? "assets/zoom-meniscus-72.jpg" : "assets/zoom-meniscus-50.jpg";
+    warmImages(["assets/zoom-meniscus-50.jpg", "assets/zoom-meniscus-72.jpg"]);
+    openZoom("meniscus", `
+      <div class="zoom-photo-box">
+        <img class="zoom-photo-img" src="${src}" alt="メスシリンダー水平目盛" draggable="false" />
+      </div>
+    `);
+    setMessage(isSubmerged
+      ? "目の高さまでしゃがみ込み、液面の底の目盛りを水平に覗き込んだ。"
+      : "目の高さまでしゃがみ込み、注いだ水の液面の底を水平に覗き込んだ。");
+  }
+
   function openCylinderZoom() {
     warmImages([
       "assets/zoom-cylinder-empty.jpg",
       "assets/zoom-cylinder-50.jpg",
-      "assets/zoom-cylinder-71.jpg?v=2"
+      "assets/zoom-cylinder-71.jpg?v=2",
+      "assets/zoom-meniscus-50.jpg",
+      "assets/zoom-meniscus-72.jpg"
     ]);
     openZoom("cylinder", `
       <div class="zoom-photo-box">
         <img id="img-zoom-cylinder" class="zoom-photo-img" src="${cylinderImgSrc()}" alt="メスシリンダー" draggable="false" />
         <button id="cyl-faucet" class="zoom-hit" type="button" data-dev-label="蛇口"
           style="left:68%; top:16%; width:30%; height:52%;" aria-label="蛇口から水を注ぐ"></button>
-        <button id="cyl-glass" class="zoom-hit" type="button" data-dev-label="メスシリンダー"
-          style="left:38%; top:8%; width:24%; height:86%;" aria-label="メスシリンダー"></button>
+        <button id="cyl-scale" class="zoom-hit" type="button" data-dev-label="メスシリンダー目盛"
+          style="left:38%; top:10%; width:24%; height:56%;" aria-label="メスシリンダーの目盛りを近づいて見る"></button>
+        <button id="cyl-bottom" class="zoom-hit" type="button" data-dev-label="メスシリンダー下部"
+          style="left:38%; top:66%; width:24%; height:28%;" aria-label="メスシリンダーの下部"></button>
       </div>
     `);
 
@@ -756,7 +777,7 @@
         Sound.pour();
         state.cylinderState = "50";
         syncCylinderUi();
-        setMessage("メスシリンダーに蛇口から水を注いだ。目盛りを確かめておこう。");
+        setMessage("メスシリンダーに蛇口から水を注いだ。目盛りをクリックすると真横から近づいて読める。");
         saveState();
       } else {
         Sound.tap();
@@ -764,37 +785,48 @@
       }
     };
 
-    document.getElementById("cyl-faucet").addEventListener("click", fillWater);
-
-    document.getElementById("cyl-glass").addEventListener("click", () => {
+    const handleLowerOrInspect = (preferPull) => {
       if (state.cylinderState === "empty") {
         fillWater();
-      } else if (state.cylinderState === "50") {
+        return;
+      }
+      if (state.cylinderState === "50") {
         if (state.selectedItem === "metalBlock") {
           Sound.splash();
           removeItem("metalBlock");
-          state.cylinderState = "71";
+          state.cylinderState = "72";
           syncCylinderUi();
-          setMessage("糸を持って金属片を静かに沈めると、水面が上がった。（クリックで糸を引いて取り出せる）");
+          setMessage("糸を持って金属片を静かに沈めると、水面が上がった。目盛りをクリックして真横から読んでみよう。");
           saveState();
         } else {
           Sound.tap();
-          setMessage("水が入っている。目盛りをよく見ておこう。");
+          openMeniscusZoom();
         }
-      } else if (state.cylinderState === "71") {
-        Sound.pickup();
-        state.cylinderState = "50";
-        addItem("metalBlock");
-        syncCylinderUi();
-        setMessage("糸を引いて「金属片」を取り出した。水面は元の高さに戻った。");
-        saveState();
+        return;
       }
-    });
+      if (state.cylinderState === "71" || state.cylinderState === "72") {
+        if (preferPull) {
+          Sound.pickup();
+          state.cylinderState = "50";
+          addItem("metalBlock");
+          syncCylinderUi();
+          setMessage("糸を引いて「金属片」を取り出した。水面は元の高さに戻った。");
+          saveState();
+        } else {
+          Sound.tap();
+          openMeniscusZoom();
+        }
+      }
+    };
 
-    if (state.cylinderState === "71") {
-      setMessage("金属片が底に沈んでいる。増えた水面の目盛りを読み取ろう。");
+    document.getElementById("cyl-faucet").addEventListener("click", fillWater);
+    document.getElementById("cyl-scale").addEventListener("click", () => handleLowerOrInspect(false));
+    document.getElementById("cyl-bottom").addEventListener("click", () => handleLowerOrInspect(true));
+
+    if (state.cylinderState === "71" || state.cylinderState === "72") {
+      setMessage("金属片が底に沈んでいる。目盛りをクリックすると真横から拡大して読める。（下の金属片をクリックで引き上げる）");
     } else if (state.cylinderState === "50") {
-      setMessage("メスシリンダーに水が入っている。現在の目盛りを覚えておこう。");
+      setMessage("メスシリンダーに水が入っている。目盛りをクリックすると真横から拡大して読める。");
     } else {
       setMessage("空の100mLメスシリンダーと実験流しの蛇口。");
     }
@@ -1106,8 +1138,8 @@
     if (!state.massMeasured) {
       return "標本棚の「金属片」を上皿天秤の左皿に載せ、右皿の分銅を組み合わせて釣り合う質量（g）を測ろう。";
     }
-    if (state.cylinderState !== "71" && !state.safeUnlocked) {
-      return "金属片を回収して流しのメスシリンダーへ。水を50mL注いでから金属片を沈め、増えた水量（ΔmL）を確かめよう。";
+    if (state.cylinderState !== "71" && state.cylinderState !== "72" && !state.safeUnlocked) {
+      return "金属片を回収して流しのメスシリンダーへ。水を注いで目盛りを近づいて確認してから金属片を沈め、増えた水量（体積）を確かめよう。";
     }
     if (!state.curtainOpen) {
       return "顕微鏡の反射鏡に光を取り込むため、窓の「暗幕」をクリックして開けてみよう。";
@@ -1188,6 +1220,8 @@
     }
     if (activeZoom === "eyepiece") {
       openMicroscopeZoom();
+    } else if (activeZoom === "meniscus") {
+      openCylinderZoom();
     } else {
       closeZoom();
     }
@@ -1297,7 +1331,7 @@
         ["暗幕を開ける", () => { state.curtainOpen = true; updateRoomView(); }],
         ["全アイテム付与", () => {
           state.balanceHasMetal = false;
-          if (state.cylinderState === "71") state.cylinderState = "50";
+          if (state.cylinderState === "71" || state.cylinderState === "72") state.cylinderState = "50";
           ["matchbox", "paperRevealed", "metalBlock", "slide"].forEach((id) => addItem(id));
           state.matchTaken = state.metalTaken = state.paperTaken = state.slideTaken = state.paperRevealed = true;
         }],
