@@ -4,7 +4,7 @@
 
   const SAVE_KEY = "eh_0805_save_v3";
   const PUBLIC_URL = "https://escape-hours.ellan-hub.workers.dev/0805/";
-  const V = "v=10";
+  const V = "v=11";
 
   const LOCKER_ANSWER = [6, 2, 1]; // 1242 kHz ÷ 2CH
   const COUNTER_ANSWER = [0, 4, 8]; // 96s ÷ 2s
@@ -279,7 +279,7 @@
 
   const checkOscOk = () => state.oscFreq === "1kHz" && state.oscLevel === "0dB" && phaseMatchCount() === 4;
   const checkDeckOk = () => state.oscCalibrated && state.tapeLoaded && state.deckSpeed === "STD" && state.deckPlaying && state.deckCounter.every((v, i) => v === COUNTER_ANSWER[i]);
-  const checkFadersOk = () => state.faders.ch1 === "0" && state.faders.ch2 === "OFF" && state.faders.ch3 === "OFF" && state.faders.master === "-6";
+  const checkFadersOk = () => state.faders.ch1 === "+6" && state.faders.ch2 === "OFF" && state.faders.ch3 === "OFF" && state.faders.master === "-6";
 
   function resolveOscCrtPatch() {
     const m = phaseMatchCount();
@@ -413,7 +413,7 @@
     state.selectedItem = "cassette_tape";
     renderInventory();
     Sound.switchClk();
-    setMessage("六角鉛筆でカセットのたるみを巻き取った！ラベル：『FILLER 08:05 / +6 dB / 4.75 cm/s』");
+    setMessage("六角鉛筆でカセットのたるみを巻き取った！ラベル：『FILLER 08:05 / 4.75 cm/s』");
     scheduleSave();
   }
   function renderInventory() {
@@ -448,7 +448,7 @@
   }
   function inspectItem(id) {
     const desc = id === "cassette_tape" && state.tapeWound
-      ? "たるみを巻き取り済み。『FILLER 08:05 / +6 dB / 4.75 cm/s（STD）』と読める。"
+      ? "たるみを巻き取り済み。『FILLER 08:05 / 4.75 cm/s（STD）』と読める。"
       : ITEMS[id].desc;
     modalTitle.textContent = itemLabel(id);
     modalBody.innerHTML = `<img class="item-inspect-img" src="${itemImg(id)}" alt="${itemLabel(id)}" /><p style="margin:0;">${desc}</p>`;
@@ -514,7 +514,7 @@
     } else if (id === "rules") {
       // 真正面・運用規定プレート（閲覧物：操作箇所 0）
       box.innerHTML = `<img class="zoom-photo-img" src="assets/zoom-rules-plate.jpg?${V}" alt="運用規定" draggable="false" />`;
-      setMessage("運用規定：保管庫＝周波数÷CH数 ／ 基準信号は1kHz・0dBでMONO SUM最大化 ／ OUT=0dB・MASTER=-6・+6禁止。");
+      setMessage("運用規定：保管庫＝周波数÷CH数 ／ 基準信号は1kHz・0dBでMONO SUM最大化 ／ OUT = CH + MASTER = 0dB（MASTER=-6dB固定・空き&MIC=OFF）。");
     } else if (id === "sheet") {
       // 真上フラット正対・番組進行表（操作箇所 最大2 → コーナーブラケット不要、鉛筆は透過パッチ単一フラグ制御）
       warmImages([`assets/zoom-sheet-nopencil.jpg?${V}`, `assets/zoom-sheet-scaled.jpg?${V}`, `assets/parts/sheet-pencil.png?${V}`]);
@@ -574,7 +574,7 @@
         });
         box.appendChild(pb);
       }
-      setMessage("番組進行表。1 COUNT = 2 SEC (4.75 cm/s)。");
+      setMessage("番組進行表。08:05 自動フィラー送出は CH-1 使用 ／ 1 COUNT = 2 SEC (4.75 cm/s)。");
     } else if (id === "shelf_unit") {
       // 整理棚統合アップ（分岐廃止！上段ケーブルも中段保管庫もこの1画面内でそのまま操作・取得可能）
       warmImages([
@@ -753,7 +753,7 @@
           im.src = src();
           syncVisibility();
           if (ch === "ch3") { Sound.error(); errorFx(); setMessage("CH-3 (MIC +48V) に接続。赤警告LEDが点灯——生マイク系統だ！"); }
-          else { Sound.switchClk(); setMessage(ch === "ch1" ? "DECK OUT → CH-1 IN (0dB) に接続。" : "DECK OUT → CH-2 IN (-6dB PAD) に接続。"); }
+          else { Sound.switchClk(); setMessage(ch === "ch1" ? "DECK OUT → CH-1 IN (0dB) に接続。" : "DECK OUT → CH-2 IN (-6dB PAD) に接続。（進行表の 08:05 使用系統を確認しよう）"); }
           evaluateInterlock(true);
           scheduleSave();
         });
@@ -799,7 +799,7 @@
       });
       box.querySelector('[data-p="tape"]').addEventListener("click", () => {
         if (inputLocked) return;
-        if (state.tapeLoaded) { Sound.tap(); setMessage("『FILLER 08:05 / +6dB 4.75』テープが装填されている。"); return; }
+        if (state.tapeLoaded) { Sound.tap(); setMessage("『FILLER 08:05 / 4.75 cm/s』テープが装填されている。"); return; }
         if (!state.inventory.includes("cassette_tape")) { Sound.error(); setMessage("カセットテープを持っていない。保管庫を確認しよう。"); return; }
         if (!state.tapeWound) { Sound.error(); errorFx(); setMessage("テープがたるんで入らない！六角鉛筆で巻き取ろう。"); return; }
         state.tapeLoaded = true;
@@ -1034,7 +1034,12 @@
             state.faders[col.key] = next;
             updateKnob();
             Sound.slide();
-            setMessage(`${col.label}: ${next}（CH-1=${state.faders.ch1} / CH-2=${state.faders.ch2} / CH-3=${state.faders.ch3} / MASTER=${state.faders.master}）`);
+            const ch1N = state.faders.ch1 === "OFF" ? null : Number(state.faders.ch1);
+            const mN = state.faders.master === "OFF" ? null : Number(state.faders.master);
+            const sumNote = (ch1N !== null && mN !== null)
+              ? ` ／ OUT(CH-1+MASTER)=${ch1N + mN > 0 ? "+" : ""}${ch1N + mN}dB`
+              : "";
+            setMessage(`${col.label}: ${next}（CH-1=${state.faders.ch1} / CH-2=${state.faders.ch2} / CH-3=${state.faders.ch3} / MASTER=${state.faders.master}${sumNote}）`);
             evaluateInterlock(true);
             scheduleSave();
           }
@@ -1083,8 +1088,8 @@
     "窓上の局銘板は『1242 kHz / 2CH』。運用規定の式『周波数 ÷ CH数』で保管庫の3桁南京錠（621）を開けよう。",
     "進行表の脇で『六角鉛筆』を取り、保管庫の『たるんだテープ』に組み合わせて巻き取ろう。",
     "校正定規を進行表に重ねて『048』（96s ÷ 2）、下段の基準信号発生器を『1kHz / 0dB / OSC R & LINE L 反転Ø』にしてデッキを通電させよう。",
-    "デッキを『STD・カウンター048・再生』にし、パッチ盤は『CH-1 IN (0dB)』へ結線。",
-    "ミキサーは『CH-1=0, CH-2=OFF, CH-3=OFF, MASTER=-6』（テープ+6 + PAD 0 + CH1 0 + MASTER -6 = 0 dB）。"
+    "デッキを『STD・カウンター048・再生』にし、進行表のとおりパッチ盤は『CH-1 IN (0dB)』へ結線しよう。",
+    "運用規定（OUT = CH + MASTER = 0dB、MASTER = -6dB固定、空き・MIC = OFF）より、ミキサーは『CH-1=+6, CH-2=OFF, CH-3=OFF, MASTER=-6』に合わせよう。"
   ];
   function currentHintIdx() {
     if (!state.lockerUnlocked) return 0;
