@@ -4,6 +4,8 @@
 
 ## 収録タイトル
 
+- **08:05**: [AM 8:05 の放送室](./0805/) — 朝の光がブラインド越しに差す防音スタジオからの短編脱出ゲーム（3〜5分）
+- **14:10**: [PM 2:10 の地下閉架書庫](./1410/) — 移動書架とカード目録に囲まれた大学図書館の地下閉架書庫からの短編脱出ゲーム（3〜5分）
 - **16:45**: [PM 4:45 の理科準備室](./1645/) — 西日の差し込む旧校舎の理科準備室からの短編脱出ゲーム（3〜5分）
 - **05:32**: [AM 5:32 の映写室](./0532/) — 夜明け前の35mm映写室からの短編脱出ゲーム（3〜5分）
 - **23:48**: [PM 11:48 の暗室](./2348/) — 閉館ロックされた貸し暗室からの短編脱出ゲーム（3〜5分）
@@ -26,6 +28,8 @@ python -m http.server 8765
 ## デプロイ（Cloudflare Workers / Pages）
 
 - 公開URL: https://escape-hours.ellan-hub.workers.dev/
+- 08:05（放送室）: https://escape-hours.ellan-hub.workers.dev/0805/
+- 14:10（地下閉架書庫）: https://escape-hours.ellan-hub.workers.dev/1410/
 - 16:45（理科準備室）: https://escape-hours.ellan-hub.workers.dev/1645/
 - 05:32（映写室）: https://escape-hours.ellan-hub.workers.dev/0532/
 - 23:48（暗室）: https://escape-hours.ellan-hub.workers.dev/2348/

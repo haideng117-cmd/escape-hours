@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>AM 8:05 の放送室</title>
+  <meta name="description" content="朝の光がブラインド越しに入る静かな防音ブース。AM 8:05 の自動送出へ切り替え、防音扉から退出する短編脱出ゲーム。" />
+  <meta name="theme-color" content="#0d1014" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ESCAPE HOURS" />
+  <meta property="og:title" content="AM 8:05 の放送室" />
+  <meta property="og:description" content="朝の光が差す静かな防音ブース。短編脱出ゲーム（3〜5分）。" />
+  <meta property="og:url" content="https://escape-hours.ellan-hub.workers.dev/0805/" />
+  <meta property="og:image" content="https://escape-hours.ellan-hub.workers.dev/0805/assets/ogp.jpg?v=10" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AM 8:05 の放送室" />
+  <meta name="twitter:image" content="https://escape-hours.ellan-hub.workers.dev/0805/assets/ogp.jpg?v=10" />
+  <link rel="stylesheet" href="style.css?v=10" />
+</head>
+<body>
+  <div id="app">
+    <!-- タイトル画面 -->
+    <section id="title-screen" class="screen active">
+      <div class="cover-frame">
+        <img class="cover-bg-img" src="assets/title-bg.jpg?v=10" alt="AM 8:05 の放送室" />
+        <div class="cover-vignette"></div>
+        <button id="btn-title-mute" class="title-mute-btn" type="button" aria-label="音声切替">🔊</button>
+        <div class="cover-inner">
+          <p class="cover-meta">08:05 &nbsp;·&nbsp; STUDIO A</p>
+          <h1 class="cover-title">AM 8:05 の放送室</h1>
+          <p class="cover-copy">
+            朝の光がブラインド越しに入る静かな防音ブース。<br />
+            AM 8:05 の自動フィラー送出へ切り替え、<br />
+            MIC ON AIR の電磁インターロックを解除しよう。
+          </p>
+          <div class="cover-actions">
+            <button id="btn-start" class="minimal-btn primary" type="button">はじめる</button>
+            <button id="btn-continue" class="minimal-btn hidden" type="button">つづきから</button>
+          </div>
+          <p class="cover-footnote">3–5 MIN &nbsp;·&nbsp; AUTO SAVE</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- メインゲーム画面 -->
+    <section id="game-screen" class="screen">
+      <header class="hud-header">
+        <span id="room-label" class="room-label">調整卓・ブース窓</span>
+        <div class="hud-right">
+          <span id="timer-display" class="timer-display">00:00</span>
+          <button id="btn-dev" class="icon-btn dev-btn hidden" type="button" title="開発モード">DEV</button>
+          <button id="btn-mute" class="icon-btn" type="button" title="音声切替" aria-label="音声切替">🔊</button>
+          <button id="btn-hint" class="icon-btn" type="button">ヒント</button>
+          <button id="btn-menu" class="icon-btn" type="button" aria-label="メニュー">···</button>
+        </div>
+      </header>
+
+      <main class="stage-wrapper" id="stage-wrapper">
+        <div id="stage" class="stage">
+          <div id="stage-flash" class="stage-flash" aria-hidden="true"></div>
+
+          <!-- Room 0: studio（操作箇所 5 つ → 極細コーナーブラケット明示） -->
+          <div id="scene-studio" class="scene-layer active">
+            <img id="img-scene-studio" class="scene-img" src="assets/scene-studio.jpg?v=10" alt="調整卓・ブース窓" draggable="false" />
+            <button class="hotspot guide-corner" data-action="clock" data-dev-id="S0" data-dev-label="壁時計"
+              style="left:2%; top:7%; width:13%; height:17%;" aria-label="壁掛け時計"></button>
+            <button class="hotspot guide-corner" data-action="callsign" data-dev-id="S1" data-dev-label="局銘板"
+              style="left:16%; top:9%; width:18%; height:10%;" aria-label="局銘板 JO-eh 1242 kHz"></button>
+            <button class="hotspot guide-corner" data-action="onair" data-dev-id="S2" data-dev-label="ON AIR灯"
+              style="left:41%; top:8%; width:18%; height:11%;" aria-label="ON AIR 表示灯"></button>
+            <button class="hotspot guide-corner" data-action="mixer" data-dev-id="S3" data-dev-label="アナログミキサー卓"
+              style="left:31%; top:66%; width:38%; height:24%;" aria-label="アナログミキサー卓"></button>
+            <button class="hotspot guide-corner" data-action="sheet" data-dev-id="S4" data-dev-label="番組進行表・鉛筆"
+              style="left:69%; top:74%; width:26%; height:18%;" aria-label="番組進行表"></button>
+          </div>
+
+          <!-- Room 1: rack（操作箇所 3 つ → 極細コーナーブラケット明示） -->
+          <div id="scene-rack" class="scene-layer">
+            <img id="img-scene-rack" class="scene-img" src="assets/scene-rack.jpg?v=10" alt="機器ラック・デッキ" draggable="false" />
+            <img id="patch-rack-cable" class="scene-patch-rack hidden" src="" alt="" draggable="false" />
+            <button class="hotspot guide-corner" data-action="patch" data-dev-id="R1" data-dev-label="パッチ盤"
+              style="left:29%; top:32%; width:42%; height:15%;" aria-label="オーディオパッチ盤"></button>
+            <button class="hotspot guide-corner" data-action="deck" data-dev-id="R2" data-dev-label="カセットデッキ"
+              style="left:29%; top:50%; width:42%; height:19%;" aria-label="カセットデッキ"></button>
+            <button class="hotspot guide-corner" data-action="osc" data-dev-id="R3" data-dev-label="基準信号ジェネレーター"
+              style="left:29%; top:70%; width:42%; height:22%;" aria-label="基準信号ジェネレーター"></button>
+          </div>
+
+          <!-- Room 2: door（整理棚＋保管庫は単一アップ shelf_unit へ統合・操作箇所 3 つ → 極細コーナーブラケット明示） -->
+          <div id="scene-door" class="scene-layer">
+            <img id="img-scene-door" class="scene-img" src="assets/scene-door-nocable.jpg?v=10" alt="防音扉・整理棚" draggable="false" />
+            <img id="patch-door-cable" class="scene-patch-cable" src="assets/patch-door-cable.png?v=10" alt="" draggable="false" />
+            <button class="hotspot guide-corner" data-action="rules" data-dev-id="D0" data-dev-label="運用規定プレート"
+              style="left:27%; top:21%; width:18%; height:17%;" aria-label="放送室 運用規定プレート"></button>
+            <button class="hotspot guide-corner" data-action="shelf_unit" data-dev-id="D1" data-dev-label="整理棚・保管庫"
+              style="left:11%; top:46%; width:38%; height:29%;" aria-label="整理棚とテープ保管庫"></button>
+            <button class="hotspot guide-corner" data-action="door" data-dev-id="D3" data-dev-label="防音扉・グレモン錠"
+              style="left:57%; top:11%; width:27%; height:79%;" aria-label="防音扉のグレモン錠ハンドル"></button>
+          </div>
+
+          <!-- ステージ内シームレス拡大ビュー（戻る操作はステージ外下部バーに一本化し画像上のCSS重ねゼロ） -->
+          <div id="stage-zoom" class="stage-zoom hidden" aria-hidden="true">
+            <div id="stage-zoom-content" class="stage-zoom-content"></div>
+          </div>
+        </div>
+        <div id="dev-overlay" class="dev-overlay hidden"></div>
+      </main>
+
+      <!-- 視点切替 / 拡大中閉じるバー（ステージ外で画像と重ならない） -->
+      <nav class="stage-nav" id="stage-nav" aria-label="視点切替">
+        <div class="stage-nav-rooms" id="stage-nav-rooms">
+          <button id="nav-left" class="nav-arrow left" type="button" aria-label="左を見る">‹</button>
+          <div class="room-dots" aria-hidden="true">
+            <span class="dot active" data-room="0"></span>
+            <span class="dot" data-room="1"></span>
+            <span class="dot" data-room="2"></span>
+          </div>
+          <button id="nav-right" class="nav-arrow right" type="button" aria-label="右を見る">›</button>
+        </div>
+        <button id="stage-zoom-close-bar" class="zoom-close-bar hidden" type="button">元の視点へ戻る</button>
+      </nav>
+
+      <!-- 開発モードパネル -->
+      <aside id="dev-panel" class="dev-panel hidden">
+        <div class="dev-panel-head">
+          <strong>開発モード（クリックでピン設置）</strong>
+          <div class="dev-panel-actions">
+            <button id="dev-clear-pins" class="dev-mini-btn" type="button">全消去</button>
+            <button id="dev-copy-notes" class="dev-mini-btn primary" type="button">修正指示をコピー</button>
+          </div>
+        </div>
+        <div id="dev-quick-actions" class="dev-quick-actions"></div>
+        <div id="dev-sound-tests" class="dev-quick-actions"></div>
+        <div id="dev-pin-list" class="dev-pin-list">
+          <p class="dev-empty">画面の気になる場所をクリックしてコメントを残せます。</p>
+        </div>
+        <p id="dev-copy-feedback" class="dev-copy-feedback"></p>
+      </aside>
+
+      <!-- メッセージログ -->
+      <section class="message-bar" aria-live="polite">
+        <p id="message-text">午前8時。窓の外は静かな朝の光。まずは卓上と左右の壁を見渡してみよう。</p>
+      </section>
+
+      <!-- インベントリ -->
+      <section class="inventory-bar" aria-label="持ち物">
+        <div id="inventory-slots" class="inventory-slots"></div>
+      </section>
+    </section>
+
+    <!-- クリア画面 -->
+    <section id="clear-screen" class="screen">
+      <div class="cover-frame clear-cover">
+        <img class="cover-bg-img clear-bg-img" src="assets/scene-studio-offair.jpg?v=10" alt="" />
+        <div class="cover-vignette clear-vignette"></div>
+        <div class="cover-inner clear-content">
+          <p class="cover-meta">ESCAPED</p>
+          <h2 class="clear-title">防音扉が開いた。</h2>
+          <p class="clear-story">
+            AM 8:05 の自動送出へ無事切り替わり、頭上の ON AIR が静かに消えた。<br />
+            重い遮音グレモン錠ハンドルを押し下げると、<br />
+            廊下の涼しい朝の空気が静かに流れ込んできた——。
+          </p>
+          <div class="clear-stats">
+            <div class="stat-item">
+              <span class="stat-label">TIME</span>
+              <strong id="clear-time">00:00</strong>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-label">HINT</span>
+              <strong id="clear-hints">0</strong>
+            </div>
+          </div>
+          <div class="cover-actions">
+            <button id="btn-share" class="minimal-btn primary" type="button">結果をコピー</button>
+            <button id="btn-replay" class="minimal-btn" type="button">もう一度遊ぶ</button>
+          </div>
+          <p id="share-feedback" class="share-feedback"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- モーダル -->
+    <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 id="modal-title"></h3>
+          <button id="modal-close" class="modal-close" type="button" aria-label="閉じる">✕</button>
+        </div>
+        <div id="modal-body" class="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- 横向き小画面ガード -->
+    <div id="landscape-guard" class="landscape-guard" aria-hidden="true">
+      <p>縦画面でプレイしてください</p>
+    </div>
+  </div>
+
+  <script src="sound.js?v=10"></script>
+  <script src="game.js?v=10"></script>
+  <script src="devmode.js?v=2"></script>
+</body>
+</html>
