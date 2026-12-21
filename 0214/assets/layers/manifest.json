@@ -1,0 +1,56 @@
+{
+  "layer-clock-hand-normal.png": {
+    "file": "layer-clock-hand-normal.png",
+    "source": "layer-clock-hand-normal.png",
+    "canvas": [
+      720,
+      960
+    ],
+    "trimmedPx": [
+      285,
+      63
+    ],
+    "bytes": 11742,
+    "left": 42.222,
+    "top": 46.042,
+    "width": 39.583,
+    "height": 6.562,
+    "style": "left:42.22%; top:46.04%; width:39.58%; height:6.56%;"
+  },
+  "layer-clock-hand-uv.png": {
+    "file": "layer-clock-hand-uv.png",
+    "source": "layer-clock-hand-uv.png",
+    "canvas": [
+      720,
+      960
+    ],
+    "trimmedPx": [
+      277,
+      54
+    ],
+    "bytes": 10075,
+    "left": 42.222,
+    "top": 46.042,
+    "width": 38.472,
+    "height": 5.625,
+    "style": "left:42.22%; top:46.04%; width:38.47%; height:5.62%;"
+  },
+  "layer-vending-coin.png": {
+    "file": "layer-vending-coin.png",
+    "source": "layer-vending-coin.png",
+    "canvas": [
+      720,
+      960
+    ],
+    "trimmedPx": [
+      45,
+      23
+    ],
+    "bytes": 2298,
+    "left": 60.0,
+    "top": 95.208,
+    "width": 6.25,
+    "height": 2.396,
+    "style": "left:60.00%; top:95.21%; width:6.25%; height:2.40%;"
+  }
+}

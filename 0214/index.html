@@ -2,17 +2,17 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>AM 2:14 のコインランドリー</title>
   <meta name="description" content="深夜2時14分、雨の無人コインランドリーからの脱出。" />
-  <meta name="theme-color" content="#0c0e12" />
+  <meta name="theme-color" content="#0b0d10" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="ESCAPE HOURS" />
   <meta property="og:title" content="AM 2:14 のコインランドリー" />
   <meta property="og:description" content="深夜2時14分、雨の無人コインランドリーからの脱出。スマホ・PCで遊べる短編脱出ゲーム。" />
   <meta property="og:url" content="https://escape-hours.ellan-hub.workers.dev/0214/" />
-  <meta property="og:image" content="https://escape-hours.ellan-hub.workers.dev/0214/assets/ogp.jpg?v=1" />
+  <meta property="og:image" content="https://escape-hours.ellan-hub.workers.dev/0214/assets/ogp.jpg?v=8" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:type" content="image/jpeg" />
@@ -20,20 +20,20 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="AM 2:14 のコインランドリー" />
   <meta name="twitter:description" content="深夜2時14分、雨の無人コインランドリーからの脱出。スマホ・PCで遊べる短編脱出ゲーム。" />
-  <meta name="twitter:image" content="https://escape-hours.ellan-hub.workers.dev/0214/assets/ogp.jpg?v=1" />
-  <link rel="stylesheet" href="style.css?v=7" />
+  <meta name="twitter:image" content="https://escape-hours.ellan-hub.workers.dev/0214/assets/ogp.jpg?v=8" />
+  <link rel="stylesheet" href="style.css?v=8" />
 </head>
 <body>
   <div id="app" class="app-shell">
-    <!-- ========== タイトル画面（ミニマル・アート主役） ========== -->
+    <!-- ========== タイトル画面（スマホ縦3:4フルアート） ========== -->
     <section id="title-screen" class="overlay-screen active" aria-label="タイトル画面">
       <div class="cover-frame">
-        <img src="assets/title-bg.jpg" alt="深夜の無人コインランドリー" class="cover-image" />
+        <img src="assets/title-bg.jpg?v=8" alt="深夜の無人コインランドリー" class="cover-image" draggable="false" />
         <div class="cover-vignette" aria-hidden="true"></div>
 
         <div class="cover-top">
           <p class="cover-time">AM 02:14</p>
-          <h1 class="cover-title">AM 2:14 のコインランドリー</h1>
+          <h1 class="cover-title">AM 2:14 の<br />コインランドリー</h1>
         </div>
 
         <div class="cover-bottom">
@@ -46,7 +46,7 @@
       </div>
     </section>
 
-    <!-- ========== ゲーム本編 ========== -->
+    <!-- ========== ゲーム本編（スマホ縦3:4最適化） ========== -->
     <main id="game-screen" class="game-container" aria-label="ゲーム画面">
       <header class="top-bar">
         <div class="top-left">
@@ -62,132 +62,68 @@
         </div>
       </header>
 
-      <!-- メインステージ（4:3 生成アート＋精密ホットスポット＆演出レイヤー） -->
+      <!-- メインステージ（厳密 3:4 実写アート＋透過レイヤー） -->
       <section class="stage-wrapper" id="stage-wrapper">
         <div class="stage-frame" id="stage-frame">
 
-          <!-- ========== 視点0：正面（洗濯機エリア） ========== -->
+          <!-- ========== 視点0：正面（3台の洗濯機・操作箇所3つ → コーナーブラケット） ========== -->
           <div id="scene-front" class="scene-layer active" role="region" aria-label="正面：3台の洗濯機">
-            <img src="assets/scene-front.jpg" alt="3台のドラム式洗濯機" class="scene-img" draggable="false" />
-
-            <!-- 1号機 -->
-            <div class="hotspot washer-spot" data-action="washer1" data-dev-id="F1" data-dev-label="1号機" style="left:13%; top:47%; width:21.8%; height:36.2%;">
-              <div class="washer-led" id="w1-led-dot"></div>
-              <div class="washer-drum" id="w1-drum">
-                <div class="drum-motion slow"></div>
-              </div>
-              <div class="washer-opened-layer hidden" id="w1-open-layer"></div>
-            </div>
-
-            <!-- 2号機 -->
-            <div class="hotspot washer-spot" data-action="washer2" data-dev-id="F2" data-dev-label="2号機" style="left:40%; top:47%; width:20%; height:36.2%;">
-              <div class="washer-led" id="w2-led-dot"></div>
-              <div class="washer-drum" id="w2-drum">
-                <div class="drum-motion"></div>
-              </div>
-              <div class="washer-opened-layer hidden" id="w2-open-layer"></div>
-            </div>
-
-            <!-- 3号機 -->
-            <div class="hotspot washer-spot washer-right" data-action="washer3" data-dev-id="F3" data-dev-label="3号機" style="left:65.2%; top:47%; width:21.8%; height:36.2%;">
-              <div class="washer-led" id="w3-led-dot"></div>
-              <div class="washer-drum" id="w3-drum">
-                <div class="drum-motion fast"></div>
-              </div>
-              <div class="washer-opened-layer hidden" id="w3-open-layer"></div>
-            </div>
+            <img id="scene-front-img" src="assets/scene-front.jpg?v=8" alt="3台のドラム式洗濯機" class="scene-img" draggable="false" />
+            <button class="hotspot guide-corner" type="button" data-action="washer1" data-dev-id="F1" data-dev-label="1号機" aria-label="1号機" style="left:10.0%; top:54.8%; width:25.2%; height:26.0%;"></button>
+            <button class="hotspot guide-corner" type="button" data-action="washer2" data-dev-id="F2" data-dev-label="2号機" aria-label="2号機" style="left:37.5%; top:54.8%; width:25.2%; height:26.0%;"></button>
+            <button class="hotspot guide-corner" type="button" data-action="washer3" data-dev-id="F3" data-dev-label="3号機" aria-label="3号機" style="left:64.5%; top:54.8%; width:25.2%; height:26.0%;"></button>
           </div>
 
-          <!-- ========== 視点1：右側（自販機・ベンチ・ゴミ箱） ========== -->
+          <!-- ========== 視点1：右側（自販機・隙間・ベンチ・ゴミ箱・操作箇所4つ → コーナーブラケット） ========== -->
           <div id="scene-right" class="scene-layer" role="region" aria-label="右側：洗剤自販機、ベンチ、ゴミ箱">
-            <img id="scene-right-img" src="assets/scene-right.jpg" alt="洗剤自販機と木製ベンチとゴミ箱" class="scene-img" draggable="false" />
-
-            <!-- 洗剤自販機 -->
-            <div class="hotspot" data-action="vending" data-dev-id="R1" data-dev-label="洗剤自販機" style="left:13%; top:38%; width:19.6%; height:45.2%;">
-              <div id="vending-mode-lamp" class="vending-mode-lamp hidden">TEST</div>
-            </div>
-
-            <!-- 自販機の下の狭い隙間（取得後は scene-right-nocoin.jpg に自然切替） -->
-            <div class="hotspot" data-action="under-vending" data-dev-id="R2" data-dev-label="自販機の下の隙間" style="left:13.2%; top:83.2%; width:18.8%; height:5.6%;">
-              <div id="vending-coin-glint" class="coin-glint" aria-hidden="true"></div>
-            </div>
-
-            <!-- ベンチ -->
-            <div class="hotspot" data-action="bench" data-dev-id="R3" data-dev-label="ベンチ" style="left:36.8%; top:60.5%; width:39.5%; height:27.5%;"></div>
-
-            <!-- ゴミ箱 -->
-            <div class="hotspot" data-action="trash" data-dev-id="R4" data-dev-label="ゴミ箱" style="left:78.2%; top:63%; width:12.2%; height:24.5%;"></div>
+            <img id="scene-right-img" src="assets/scene-right.jpg?v=8" alt="洗剤自販機と木製ベンチとゴミ箱" class="scene-img" draggable="false" />
+            <button class="hotspot guide-corner" type="button" data-action="vending" data-dev-id="R1" data-dev-label="洗剤自販機" aria-label="洗剤自販機" style="left:10.5%; top:45.2%; width:25.5%; height:34.6%;"></button>
+            <button class="hotspot guide-corner guide-corner-sm" type="button" data-action="under-vending" data-dev-id="R2" data-dev-label="自販機の下の隙間" aria-label="自販機の下の隙間" style="left:10.5%; top:80.2%; width:25.5%; height:5.4%;"></button>
+            <button class="hotspot guide-corner" type="button" data-action="bench" data-dev-id="R3" data-dev-label="ベンチ" aria-label="ベンチ" style="left:38.2%; top:69.2%; width:40.6%; height:14.2%;"></button>
+            <button class="hotspot guide-corner" type="button" data-action="trash" data-dev-id="R4" data-dev-label="ゴミ箱" aria-label="ゴミ箱" style="left:79.6%; top:62.8%; width:13.6%; height:20.4%;"></button>
           </div>
 
-          <!-- ========== 視点2：左側（自動ドア・キーパッド・壁掛け時計・配電盤） ========== -->
+          <!-- ========== 視点2：左側（自動ドア・キーパッド・時計・配電盤・操作箇所4つ → コーナーブラケット） ========== -->
           <div id="scene-left" class="scene-layer" role="region" aria-label="左側：自動ドア、キーパッド、壁掛け時計、配電盤">
-            <img src="assets/scene-left.jpg" alt="雨の自動ドアとキーパッドと壁掛け時計と配電盤" class="scene-img" draggable="false" />
-
-            <!-- 自動ドア -->
-            <div class="hotspot" data-action="door" data-dev-id="L1" data-dev-label="自動ドア" style="left:10.6%; top:18.4%; width:39.6%; height:65.6%;"></div>
-
-            <!-- キーパッド（クリックで拡大し液晶のHSMMSHを確認・操作） -->
-            <div class="hotspot" data-action="keypad" data-dev-id="L2" data-dev-label="キーパッド" style="left:51.2%; top:43.2%; width:6.6%; height:11.6%;"></div>
-
-            <!-- 壁掛け時計（針を外した状態・UV発光状態をリアルタイム反映する精密ミニ文字盤） -->
-            <div class="hotspot" data-action="clock" data-dev-id="L3" data-dev-label="壁掛け時計" style="left:73.6%; top:19%; width:11.4%; height:15.2%;">
-              <svg id="scene-clock-live" class="scene-clock-live" viewBox="0 0 100 100" aria-hidden="true">
-                <defs>
-                  <clipPath id="miniClockClip"><circle cx="50" cy="50" r="45" /></clipPath>
-                </defs>
-                <g clip-path="url(#miniClockClip)">
-                  <image href="assets/clock-face.jpg" x="-11" y="-11" width="122" height="122" class="mini-clock-bg" />
-                  <circle cx="50" cy="50" r="45" class="mini-clock-uv-tint" />
-                  <!-- 短針（2時方向） -->
-                  <line x1="50" y1="50" x2="70" y2="38.5" stroke-width="3.6" stroke-linecap="round" class="clock-hand-short" />
-                  <!-- 長針（3時寄り・着脱） -->
-                  <line id="scene-clock-minute-hand" x1="50" y1="50" x2="80" y2="49" stroke-width="2.4" stroke-linecap="round" class="clock-hand-long" />
-                  <!-- 秒針（7時方向） -->
-                  <line x1="50" y1="50" x2="36" y2="74" stroke-width="1.3" stroke-linecap="round" class="clock-hand-second" />
-                  <circle cx="50" cy="50" r="3" fill="#27272a" class="clock-pin-dot" />
-                </g>
-              </svg>
-            </div>
-
-            <!-- 配電盤 -->
-            <div class="hotspot" data-action="panel" data-dev-id="L4" data-dev-label="配電盤" style="left:69.2%; top:54.8%; width:20.2%; height:21.4%;"></div>
+            <img id="scene-left-img" src="assets/scene-left.jpg?v=8" alt="雨の自動ドアとキーパッドと壁掛け時計と配電盤" class="scene-img" draggable="false" />
+            <!-- 壁掛け時計の実写状態パッチ（長針撤去／UV数字表示） -->
+            <img id="scene-left-clock-patch" src="assets/parts/scene-clock-nohand-normal.png?v=8" alt="" class="scene-patch hidden" style="left:71.81%; top:30.00%; width:12.78%; height:9.58%;" draggable="false" aria-hidden="true" />
+            <button class="hotspot guide-corner" type="button" data-action="door" data-dev-id="L1" data-dev-label="自動ドア" aria-label="自動ドア" style="left:4.5%; top:33.0%; width:45.5%; height:50.2%;"></button>
+            <button class="hotspot guide-corner" type="button" data-action="keypad" data-dev-id="L2" data-dev-label="キーパッド" aria-label="キーパッド" style="left:53.0%; top:45.0%; width:10.5%; height:11.0%;"></button>
+            <button class="hotspot guide-corner" type="button" data-action="clock" data-dev-id="L3" data-dev-label="壁掛け時計" aria-label="壁掛け時計" style="left:70.5%; top:29.0%; width:15.5%; height:11.6%;"></button>
+            <button class="hotspot guide-corner" type="button" data-action="panel" data-dev-id="L4" data-dev-label="配電盤" aria-label="配電盤" style="left:72.0%; top:49.5%; width:19.5%; height:20.2%;"></button>
           </div>
 
-          <!-- 照明モード用オーバーレイ（停電／殺菌UV灯＋天井管の発光連動） -->
-          <div id="stage-atmosphere" class="stage-atmosphere" aria-hidden="true">
-            <div class="ceiling-uv-glow left"></div>
-            <div class="ceiling-uv-glow right"></div>
-            <div class="ceiling-main-off"></div>
-          </div>
-
-          <!-- ステージ内シームレス拡大ビュー（下のアイテム欄をそのまま操作可能） -->
+          <!-- ステージ内シームレス拡大ビュー（3:4フル表示） -->
           <div id="stage-zoom" class="stage-zoom hidden" role="region" aria-label="拡大表示">
-            <button id="btn-zoom-back" class="zoom-back-btn" type="button">‹ 戻る</button>
             <div id="stage-zoom-content" class="stage-zoom-content"></div>
           </div>
 
           <!-- 開発モード用オーバーレイ -->
           <div id="dev-overlay" class="dev-overlay hidden" aria-hidden="true"></div>
+        </div>
+      </section>
 
-          <!-- 視点移動ボタン（極細シェブロン） -->
-          <button id="btn-prev" class="nav-arrow nav-left" type="button" aria-label="左を向く">‹</button>
-          <button id="btn-next" class="nav-arrow nav-right" type="button" aria-label="右を向く">›</button>
-
-          <!-- 視点インジケータ -->
+      <!-- ステージ外ナビゲーション（アートワークに被せない親指操作バー） -->
+      <nav class="stage-nav" aria-label="視点操作">
+        <div id="nav-rooms" class="nav-rooms">
+          <button id="btn-prev" class="nav-arrow" type="button" aria-label="左を向く">‹</button>
           <div class="room-dots" aria-hidden="true">
             <span class="dot active" data-room="0"></span>
             <span class="dot" data-room="1"></span>
             <span class="dot" data-room="2"></span>
           </div>
+          <button id="btn-next" class="nav-arrow" type="button" aria-label="右を向く">›</button>
         </div>
-      </section>
+        <button id="btn-zoom-back" class="zoom-back-bar hidden" type="button">‹ 戻る</button>
+      </nav>
 
       <!-- メッセージログ（字幕風ミニマル） -->
       <section class="message-box" aria-live="polite">
         <p id="message-text">深夜2時14分。自動ドアが開かない。</p>
       </section>
 
-      <!-- アイテム欄 -->
+      <!-- アイテム欄（透過RGBA PNGアイコン） -->
       <section class="inventory-bar" aria-label="持ち物">
         <div id="inventory-slots" class="inventory-slots"></div>
       </section>
@@ -230,7 +166,7 @@
     <!-- クリア画面（ミニマル・エンドカード） -->
     <section id="clear-screen" class="overlay-screen" aria-label="脱出成功画面">
       <div class="cover-frame clear-cover">
-        <img src="assets/title-bg.jpg" alt="" class="cover-image clear-bg-img" />
+        <img src="assets/title-bg.jpg?v=8" alt="" class="cover-image clear-bg-img" draggable="false" />
         <div class="cover-vignette clear-vignette" aria-hidden="true"></div>
         <div class="clear-content">
           <p class="cover-time">ESCAPED</p>
@@ -262,8 +198,8 @@
     </section>
   </div>
 
-  <script src="sound.js?v=7"></script>
-  <script src="game.js?v=7"></script>
-  <script src="devmode.js?v=7"></script>
+  <script src="sound.js?v=8"></script>
+  <script src="game.js?v=8"></script>
+  <script src="devmode.js?v=8"></script>
 </body>
 </html>

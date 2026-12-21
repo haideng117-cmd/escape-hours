@@ -1,8 +1,12 @@
 (() => {
-  const STORAGE_KEY = "week01_laundromat_save_v6";
+  const V = "v=8";
+  const a = (p) => `${p}?${V}`;
+
+  const STORAGE_KEY = "0214_laundromat_save_v8";
   const DEV_MODE_AVAILABLE =
     (location.hostname === "localhost" || location.hostname === "127.0.0.1") &&
     new URLSearchParams(location.search).get("dev") === "1";
+
   const KEYPAD_TEMPLATE = "HSMMSH";
   const ANSWER_CODE = "014289"; // UV時計 09:42:18 -> HSMMSH -> 014289
   const MAIN_CAPACITY = 30;
@@ -11,20 +15,66 @@
   const ROOM_NAMES = ["洗濯機", "自販機・ベンチ", "出入口・配電盤"];
   const SCENE_IDS = ["scene-front", "scene-right", "scene-left"];
 
-  const CLOCK_UV_NUMS = [
-    "31", // 12時
-    "04", // 1時
-    "09", // 2時 (短針 / HH)
-    "42", // 3時 (長針 / MM)
-    "56", // 4時
-    "23", // 5時
-    "11", // 6時
-    "18", // 7時 (秒針 / SS)
-    "47", // 8時
-    "03", // 9時
-    "29", // 10時
-    "51"  // 11時
-  ];
+  const ASSETS = {
+    sceneFront: a("assets/scene-front.jpg"),
+    sceneFrontUv: a("assets/scene-front-uv.jpg"),
+    sceneFrontOff: a("assets/scene-front-off.jpg"),
+    sceneRight: a("assets/scene-right.jpg"),
+    sceneRightUv: a("assets/scene-right-uv.jpg"),
+    sceneRightOff: a("assets/scene-right-off.jpg"),
+    sceneLeft: a("assets/scene-left.jpg"),
+    sceneLeftUv: a("assets/scene-left-uv.jpg"),
+    sceneLeftOff: a("assets/scene-left-off.jpg"),
+    sceneClockNoHandNormal: a("assets/parts/scene-clock-nohand-normal.png"),
+    sceneClockNoHandUv: a("assets/parts/scene-clock-nohand-uv.png"),
+    sceneClockWithHandUv: a("assets/parts/scene-clock-withhand-uv.png"),
+
+    clockBase: a("assets/zoom-clock-base.jpg"),
+    clockUvBase: a("assets/zoom-clock-uv-base.jpg"),
+    clockHandNormal: a("assets/layers/layer-clock-hand-normal.png"),
+    clockHandUv: a("assets/layers/layer-clock-hand-uv.png"),
+    clockPinNormal: a("assets/parts/clock-pin-normal.png"),
+    clockPinUv: a("assets/parts/clock-pin-uv.png"),
+
+    vendingBg: a("assets/zoom-vending-bg.jpg"),
+    vendingCoin: a("assets/layers/layer-vending-coin.png"),
+    vendingTestLcd: a("assets/parts/vending-test-lcd.png"),
+    vendingDummyBox: a("assets/parts/vending-dummy-box.png"),
+
+    panelClosed: a("assets/zoom-panel-closed.jpg"),
+    panelOpen: a("assets/zoom-panel-open.jpg"),
+    brMainOff: a("assets/parts/br-main-off.png"),
+    brMainTrip: a("assets/parts/br-main-trip.png"),
+    brMainTripFlag: a("assets/parts/br-main-trip-flag.png"),
+    brLightOff: a("assets/parts/br-light-off.png"),
+    brWashersOff: a("assets/parts/br-washers-off.png"),
+    brUvOn: a("assets/parts/br-uv-on.png"),
+
+    keypadBg: a("assets/zoom-keypad.jpg"),
+    zoomBench: a("assets/zoom-bench.jpg"),
+    zoomTrash: a("assets/zoom-trash.jpg"),
+    zoomWasherOpen: a("assets/zoom-washer-open.jpg")
+  };
+
+  const DIGIT_SRCS = {};
+  "0123456789hsm".split("").forEach((ch) => {
+    DIGIT_SRCS[ch] = a(`assets/digits/${ch}.png`);
+  });
+
+  // Nano Banana 3 trim_layers.py 出力座標（%表記・ズレ 0px）
+  const LAYER_STYLE = {
+    clockHandNormal: "left:42.22%; top:46.04%; width:39.58%; height:6.56%;",
+    clockHandUv: "left:42.22%; top:46.04%; width:38.47%; height:5.62%;",
+    clockPin: "left:46.67%; top:47.29%; width:6.67%; height:5.21%;",
+    vendingCoin: "left:60.00%; top:95.21%; width:6.25%; height:2.40%;",
+    vendingTestLcd: "left:63.75%; top:12.71%; width:10.83%; height:4.48%;",
+    vendingDummyBox: "left:32.50%; top:70.94%; width:30.69%; height:10.62%;",
+    brMain: "left:46.67%; top:32.40%; width:6.53%; height:9.79%;",
+    brMainTripFlag: "left:55.00%; top:37.08%; width:3.47%; height:2.50%;",
+    brLight: "left:34.17%; top:60.94%; width:6.25%; height:7.40%;",
+    brWashers: "left:42.64%; top:60.94%; width:6.25%; height:7.40%;",
+    brUv: "left:51.25%; top:60.94%; width:6.11%; height:7.40%;"
+  };
 
   const ITEM_DEFS = {
     minuteHand: {
@@ -32,35 +82,35 @@
       name: "時計の長針",
       inspectable: false,
       desc: "壁掛け時計から外れた細長い金属の長針。狭い隙間の奥にあるものをかき出せそうだ。",
-      img: "assets/item-hand.jpg"
+      img: a("assets/item-hand.png")
     },
     testCoin: {
       id: "testCoin",
       name: "テストコイン",
       inspectable: false,
       desc: "100円玉とまったく同じサイズの真鍮コイン。「TEST」と刻印されている。",
-      img: "assets/item-coin.jpg"
+      img: a("assets/item-coin.png")
     },
     dummyBox: {
       id: "dummyBox",
       name: "点検用ダミー箱",
       inspectable: true,
       desc: "自販機の点検モードで出てきた管理用の箱。振ると中で金属がカチャッと鳴る。",
-      img: "assets/item-box.jpg"
+      img: a("assets/item-box.png")
     },
     key: {
       id: "key",
       name: "小さな鍵",
       inspectable: false,
       desc: "点検用ダミー箱の中に入っていた小さな鍵。",
-      img: "assets/item-key.jpg"
+      img: a("assets/item-key.png")
     }
   };
 
   const IMAGE_CACHE = new Map();
   function warmImages(urls) {
     urls.forEach((src) => {
-      if (IMAGE_CACHE.has(src)) return;
+      if (!src || IMAGE_CACHE.has(src)) return;
       const img = new Image();
       img.decoding = "async";
       img.src = src;
@@ -68,31 +118,30 @@
     });
   }
 
+  // Tier 1: 初期部屋＋隣接基本シーンのみ先行
   const TIER1_IMAGES = [
-    "assets/scene-front.jpg",
-    "assets/scene-right.jpg",
-    "assets/scene-left.jpg"
+    ASSETS.sceneFront,
+    ASSETS.sceneRight,
+    ASSETS.sceneLeft
   ];
 
+  // Tier 2: はじめる後に裏で 3 枚ずつプリロード
   const PRELOAD_IMAGES = [
-    "assets/scene-right-nocoin.jpg",
-    "assets/clock-face.jpg",
-    "assets/panel-closed.jpg",
-    "assets/panel-bg.jpg",
-    "assets/zoom-vending.jpg",
-    "assets/zoom-vending-nocoin.jpg",
-    "assets/zoom-vending-box.jpg",
-    "assets/zoom-keypad.jpg",
-    "assets/zoom-trash.jpg",
-    "assets/zoom-bench.jpg",
-    "assets/item-hand.jpg",
-    "assets/item-coin.jpg",
-    "assets/item-box.jpg",
-    "assets/item-key.jpg"
+    ASSETS.sceneFrontUv, ASSETS.sceneRightUv, ASSETS.sceneLeftUv,
+    ASSETS.sceneFrontOff, ASSETS.sceneRightOff, ASSETS.sceneLeftOff,
+    ASSETS.clockBase, ASSETS.clockHandNormal, ASSETS.clockPinNormal,
+    ASSETS.clockUvBase, ASSETS.clockHandUv, ASSETS.clockPinUv,
+    ASSETS.vendingBg, ASSETS.vendingCoin, ASSETS.vendingTestLcd, ASSETS.vendingDummyBox,
+    ASSETS.panelClosed, ASSETS.panelOpen, ASSETS.brMainOff, ASSETS.brMainTrip, ASSETS.brMainTripFlag,
+    ASSETS.brLightOff, ASSETS.brWashersOff, ASSETS.brUvOn,
+    ASSETS.keypadBg, ASSETS.zoomBench, ASSETS.zoomTrash, ASSETS.zoomWasherOpen,
+    ASSETS.sceneClockNoHandNormal, ASSETS.sceneClockNoHandUv, ASSETS.sceneClockWithHandUv,
+    ITEM_DEFS.minuteHand.img, ITEM_DEFS.testCoin.img, ITEM_DEFS.dummyBox.img, ITEM_DEFS.key.img,
+    ...Object.values(DIGIT_SRCS)
   ];
 
   let bgPreloadStarted = false;
-  function preloadAssets() {
+  function startBgPreload() {
     warmImages(TIER1_IMAGES);
     if (bgPreloadStarted) return;
     bgPreloadStarted = true;
@@ -101,9 +150,9 @@
       if (idx >= PRELOAD_IMAGES.length) return;
       warmImages(PRELOAD_IMAGES.slice(idx, idx + 3));
       idx += 3;
-      setTimeout(nextBatch, 110);
+      setTimeout(nextBatch, 90);
     }
-    setTimeout(nextBatch, 250);
+    setTimeout(nextBatch, 220);
   }
 
   function createInitialState() {
@@ -134,7 +183,9 @@
 
   let state = createInitialState();
   let keypadBuffer = "";
-  let activeZoom = null; // null | "vending" | "clock" | "panel" | "keypad" | "trash" | "bench"
+  let keypadErrTimer = null;
+  let activeZoom = null; // null | "vending" | "clock" | "panel" | "keypad" | "trash" | "bench" | "washer"
+  let activeWasherNum = 1;
 
   const ZOOM_LABELS = {
     vending: "拡大:洗剤自販機",
@@ -142,7 +193,8 @@
     panel: "拡大:分電盤",
     keypad: "拡大:KEYPAD",
     trash: "拡大:ゴミ箱",
-    bench: "拡大:ベンチ"
+    bench: "拡大:ベンチ",
+    washer: "拡大:洗濯機"
   };
 
   const titleScreen = document.getElementById("title-screen");
@@ -151,6 +203,8 @@
   const btnContinue = document.getElementById("btn-continue");
   const btnPrev = document.getElementById("btn-prev");
   const btnNext = document.getElementById("btn-next");
+  const navRoomsEl = document.getElementById("nav-rooms");
+  const btnZoomBack = document.getElementById("btn-zoom-back");
   const btnHint = document.getElementById("btn-hint");
   const btnSound = document.getElementById("btn-sound");
   const btnMenu = document.getElementById("btn-menu");
@@ -159,11 +213,8 @@
   const roomIndexEl = document.getElementById("room-index");
   const roomNameEl = document.getElementById("room-name");
   const lightBadgeEl = document.getElementById("light-badge");
-  const stageFrame = document.getElementById("stage-frame");
   const stageZoomEl = document.getElementById("stage-zoom");
   const stageZoomContentEl = document.getElementById("stage-zoom-content");
-  const btnZoomBack = document.getElementById("btn-zoom-back");
-  const roomDotsEl = document.querySelector(".room-dots");
   const messageEl = document.getElementById("message-text");
   const inventoryEl = document.getElementById("inventory-slots");
   const modalBackdrop = document.getElementById("modal-backdrop");
@@ -173,6 +224,11 @@
   const statTimeEl = document.getElementById("stat-time");
   const statHintsEl = document.getElementById("stat-hints");
   const shareFeedbackEl = document.getElementById("share-feedback");
+
+  const sceneFrontImg = document.getElementById("scene-front-img");
+  const sceneRightImg = document.getElementById("scene-right-img");
+  const sceneLeftImg = document.getElementById("scene-left-img");
+  const sceneLeftClockPatch = document.getElementById("scene-left-clock-patch");
 
   // ========== 電気計算 ==========
   function calcBranchLoad() {
@@ -200,8 +256,21 @@
     return false;
   }
 
-  // ========== セーブ＆ロード ==========
+  // ========== セーブ＆ロード（220ms デバウンス） ==========
+  let saveTimer = null;
   function saveState() {
+    if (saveTimer) clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      saveTimer = null;
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+    }, 220);
+  }
+
+  function flushSave() {
+    if (saveTimer) {
+      clearTimeout(saveTimer);
+      saveTimer = null;
+    }
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
   }
 
@@ -218,20 +287,33 @@
   }
 
   function clearSave() {
+    if (saveTimer) {
+      clearTimeout(saveTimer);
+      saveTimer = null;
+    }
     try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
   }
 
-  // ========== 描画更新 ==========
+  // ========== 共通ユーティリティ ==========
+  function setSrcIfChanged(imgEl, src) {
+    if (imgEl && imgEl.getAttribute("src") !== src) {
+      imgEl.setAttribute("src", src);
+    }
+  }
+
   function setMessage(text) {
     messageEl.textContent = text;
   }
 
-  function renderWasher(prefix, isPowered, isOpen) {
-    document.getElementById(`${prefix}-led-dot`).classList.toggle("stopped", !isPowered);
-    document.getElementById(`${prefix}-drum`).classList.toggle("stopped", !isPowered);
-    document.getElementById(`${prefix}-open-layer`).classList.toggle("hidden", isPowered || !isOpen);
+  function getZoomTintClass() {
+    const lightOn = isLightPowered();
+    const uvOn = isUvPowered();
+    if (!lightOn && uvOn) return "uv-tint";
+    if (!lightOn && !uvOn) return "dark-tint";
+    return "";
   }
 
+  // ========== 描画更新 ==========
   function render() {
     SCENE_IDS.forEach((id, idx) => {
       document.getElementById(id).classList.toggle("active", idx === state.room);
@@ -245,18 +327,46 @@
     const lightOn = isLightPowered();
     const uvOn = isUvPowered();
     const washersOn = isWashersPowered();
+    const isUvOnly = !lightOn && uvOn;
+    const isBlackout = !lightOn && !uvOn;
 
-    stageFrame.classList.toggle("uv-mode", !lightOn && uvOn);
-    stageFrame.classList.toggle("blackout-mode", !lightOn && !uvOn);
+    // 実写照明差分にそのまま切替（CSS hue-rotate / 偽蛍光灯オーバーレイゼロ）
+    setSrcIfChanged(
+      sceneFrontImg,
+      isUvOnly ? ASSETS.sceneFrontUv : (isBlackout ? ASSETS.sceneFrontOff : ASSETS.sceneFront)
+    );
+    setSrcIfChanged(
+      sceneRightImg,
+      isUvOnly ? ASSETS.sceneRightUv : (isBlackout ? ASSETS.sceneRightOff : ASSETS.sceneRight)
+    );
+    setSrcIfChanged(
+      sceneLeftImg,
+      isUvOnly ? ASSETS.sceneLeftUv : (isBlackout ? ASSETS.sceneLeftOff : ASSETS.sceneLeft)
+    );
 
+    // 引き図の壁掛け時計（長針着脱＆UV表示を実写パッチで同期）
+    if (isUvOnly) {
+      setSrcIfChanged(
+        sceneLeftClockPatch,
+        state.minuteHandDetached ? ASSETS.sceneClockNoHandUv : ASSETS.sceneClockWithHandUv
+      );
+      sceneLeftClockPatch.classList.remove("hidden");
+    } else if (!isBlackout && state.minuteHandDetached) {
+      setSrcIfChanged(sceneLeftClockPatch, ASSETS.sceneClockNoHandNormal);
+      sceneLeftClockPatch.classList.remove("hidden");
+    } else {
+      sceneLeftClockPatch.classList.add("hidden");
+    }
+
+    // 照明ステータスバッジ
     lightBadgeEl.classList.remove("hidden", "uv-pill", "trip-pill");
-    if (!lightOn && uvOn) {
+    if (isUvOnly) {
       lightBadgeEl.textContent = "UV";
       lightBadgeEl.classList.add("uv-pill");
     } else if (state.mainTripped) {
       lightBadgeEl.textContent = "TRIP";
       lightBadgeEl.classList.add("trip-pill");
-    } else if (!lightOn && !uvOn) {
+    } else if (isBlackout) {
       lightBadgeEl.textContent = "OFF";
     } else {
       lightBadgeEl.classList.add("hidden");
@@ -267,55 +377,17 @@
       state.washer2Open = false;
       state.washer3Open = false;
     }
-    renderWasher("w1", washersOn, state.washer1Open);
-    renderWasher("w2", washersOn, state.washer2Open);
-    renderWasher("w3", washersOn, state.washer3Open);
 
-    // 自販機の下のコイン（差分画像へ自然切替・丸パッチなし）
-    const rightImg = document.getElementById("scene-right-img");
-    const targetRightSrc = state.gotCoin ? "assets/scene-right-nocoin.jpg" : "assets/scene-right.jpg";
-    if (rightImg && rightImg.getAttribute("src") !== targetRightSrc) {
-      rightImg.setAttribute("src", targetRightSrc);
-    }
-    document.getElementById("vending-coin-glint").classList.toggle("hidden", state.gotCoin);
-    document.getElementById("vending-mode-lamp").classList.toggle("hidden", !(state.vendingDispensed || state.boughtDummy));
-
-    // 拡大ビュー表示中は左右移動とドットを隠す
+    // 拡大表示中はナビバーを「‹ 戻る」へ切替
     const isZoomed = Boolean(activeZoom);
     stageZoomEl.classList.toggle("hidden", !isZoomed);
-    btnPrev.classList.toggle("hidden", isZoomed);
-    btnNext.classList.toggle("hidden", isZoomed);
-    if (roomDotsEl) roomDotsEl.classList.toggle("hidden", isZoomed);
+    navRoomsEl.classList.toggle("hidden", isZoomed);
+    btnZoomBack.classList.toggle("hidden", !isZoomed);
 
-    // シーン上のミニ時計の長針
-    document.getElementById("scene-clock-minute-hand").classList.toggle("hidden", state.minuteHandDetached);
+    // インベントリ描画
+    renderInventory();
 
-    // アイテム欄
-    inventoryEl.innerHTML = "";
-    for (let i = 0; i < 4; i++) {
-      const itemId = state.inventory[i];
-      const slot = document.createElement("button");
-      slot.type = "button";
-      slot.className = "item-slot";
-      if (!itemId) {
-        slot.classList.add("empty");
-        slot.disabled = true;
-      } else {
-        const def = ITEM_DEFS[itemId];
-        if (state.selectedItem === itemId) {
-          slot.classList.add("selected");
-        }
-        slot.innerHTML = `
-          ${def.inspectable ? '<span class="item-inspect-dot" title="詳しく調べられる"></span>' : ""}
-          <img src="${def.img}" alt="${def.name}" class="item-thumb" draggable="false" />
-          <span class="item-slot-name">${def.name}</span>
-        `;
-        slot.addEventListener("click", () => onInventoryClick(itemId));
-      }
-      inventoryEl.appendChild(slot);
-    }
-
-    // 状態連動の環境音（雨音・洗濯機回転音・UVハミング・BGMバランス）を同期
+    // 状態連動サウンド同期
     Sound.updateEnvironment({
       room: state.room,
       washersOn,
@@ -328,7 +400,42 @@
     window.dispatchEvent(new CustomEvent("game:rendered"));
   }
 
-  // ========== アイテム操作 ==========
+  function renderInventory() {
+    inventoryEl.innerHTML = "";
+    for (let i = 0; i < 4; i++) {
+      const itemId = state.inventory[i];
+      const slot = document.createElement("button");
+      slot.type = "button";
+      slot.className = "item-slot";
+      if (!itemId) {
+        slot.classList.add("empty");
+        slot.disabled = true;
+      } else {
+        const def = ITEM_DEFS[itemId];
+        if (state.selectedItem === itemId) slot.classList.add("selected");
+        if (def.inspectable) {
+          const dot = document.createElement("span");
+          dot.className = "item-inspect-dot";
+          dot.title = "詳しく調べられる";
+          slot.appendChild(dot);
+        }
+        const img = document.createElement("img");
+        img.src = def.img;
+        img.alt = def.name;
+        img.className = "item-thumb";
+        img.draggable = false;
+        const label = document.createElement("span");
+        label.className = "item-slot-name";
+        label.textContent = def.name;
+        slot.appendChild(img);
+        slot.appendChild(label);
+        slot.addEventListener("click", () => onInventoryClick(itemId));
+      }
+      inventoryEl.appendChild(slot);
+    }
+  }
+
+  // ========== アイテム操作（安定スロット replaceItem 対応） ==========
   function addItem(itemId) {
     if (!state.inventory.includes(itemId)) state.inventory.push(itemId);
   }
@@ -336,6 +443,13 @@
   function removeItem(itemId) {
     state.inventory = state.inventory.filter((id) => id !== itemId);
     if (state.selectedItem === itemId) state.selectedItem = null;
+  }
+
+  function replaceItem(oldId, newId) {
+    const idx = state.inventory.indexOf(oldId);
+    if (idx !== -1) state.inventory[idx] = newId;
+    else if (!state.inventory.includes(newId)) state.inventory.push(newId);
+    if (state.selectedItem === oldId) state.selectedItem = newId;
   }
 
   function onInventoryClick(itemId) {
@@ -352,10 +466,10 @@
         : `「${def.name}」を選択中。`
     );
     render();
-    if (activeZoom) refreshActiveZoom();
+    if (activeZoom) syncActiveZoom();
   }
 
-  // ========== ステージ内シームレス拡大ビュー制御 ==========
+  // ========== 拡大ビュー制御（インプレース同期対応） ==========
   function openZoom(type, htmlContent) {
     activeZoom = type;
     stageZoomContentEl.innerHTML = htmlContent;
@@ -364,17 +478,21 @@
 
   function closeZoom() {
     if (!activeZoom) return;
+    if (keypadErrTimer) {
+      clearTimeout(keypadErrTimer);
+      keypadErrTimer = null;
+    }
     activeZoom = null;
     stageZoomContentEl.innerHTML = "";
     render();
   }
 
-  function refreshActiveZoom() {
+  function syncActiveZoom() {
     if (!activeZoom) return;
-    if (activeZoom === "vending") openVendingModal();
-    else if (activeZoom === "clock") openClockModal();
-    else if (activeZoom === "panel") openPowerPanelModal();
-    else if (activeZoom === "keypad") openKeypadModal();
+    if (activeZoom === "clock") syncClockZoom();
+    else if (activeZoom === "vending") syncVendingZoom();
+    else if (activeZoom === "panel") syncPanelZoom();
+    else if (activeZoom === "keypad") syncKeypadZoom();
   }
 
   btnZoomBack.addEventListener("click", () => {
@@ -390,7 +508,6 @@
   }
 
   let soundTestOpen = false;
-
   function closeModal() {
     const resumeGameAudio = soundTestOpen;
     soundTestOpen = false;
@@ -402,16 +519,9 @@
     }
   }
 
-  modalClose.addEventListener("click", () => {
-    Sound.tap();
-    closeModal();
-  });
-
+  modalClose.addEventListener("click", () => { Sound.tap(); closeModal(); });
   modalBackdrop.addEventListener("click", (e) => {
-    if (e.target === modalBackdrop) {
-      Sound.tap();
-      closeModal();
-    }
+    if (e.target === modalBackdrop) { Sound.tap(); closeModal(); }
   });
 
   function openItemInspectModal(itemId) {
@@ -422,7 +532,7 @@
         `
         <div class="inspect-box">
           <div id="btn-open-dummy-art" class="inspect-art clickable" title="開ける">
-            <img src="${def.img}" alt="${def.name}" />
+            <img src="${def.img}" alt="${def.name}" draggable="false" />
           </div>
           <p style="margin:0; font-size:0.84rem; line-height:1.65; color:#cbd5e1;">${def.desc}</p>
           <button id="btn-open-dummy" class="minimal-btn primary" style="width:100%;" type="button">箱を開ける</button>
@@ -432,9 +542,7 @@
       const handleOpen = () => {
         Sound.pickup();
         state.openedDummy = true;
-        removeItem("dummyBox");
-        addItem("key");
-        state.selectedItem = "key";
+        replaceItem("dummyBox", "key");
         closeModal();
         setMessage("点検用ダミー箱の中から「小さな鍵」が出てきた。");
         render();
@@ -449,7 +557,7 @@
       `
       <div class="inspect-box">
         <div class="inspect-art">
-          <img src="${def.img}" alt="${def.name}" />
+          <img src="${def.img}" alt="${def.name}" draggable="false" />
         </div>
         <p style="margin:0; font-size:0.84rem; line-height:1.65; color:#cbd5e1;">${def.desc}</p>
       </div>
@@ -457,79 +565,64 @@
     );
   }
 
-  // ========== 壁掛け時計の拡大モーダル（生成文字盤＋精密針＋UV蛍光12数字） ==========
-  function openClockModal() {
-    const lightOn = isLightPowered();
-    const uvOn = isUvPowered();
-    const isUvOnly = !lightOn && uvOn;
-    const isDark = !lightOn && !uvOn;
-
-    const shortColor = isUvOnly ? "#f43f5e" : (isDark ? "#475569" : "#181c22");
-    const longColor = isUvOnly ? "#38bdf8" : (isDark ? "#475569" : "#252b34");
-    const secColor = isUvOnly ? "#facc15" : (isDark ? "#334155" : "#991b1b");
-
-    const uvNumbersSvg = isUvOnly
-      ? CLOCK_UV_NUMS.map((uvNum, idx) => {
-          const deg = idx * 30 - 90;
-          const rad = (deg * Math.PI) / 180;
-          const r = 74;
-          const x = (120 + r * Math.cos(rad)).toFixed(1);
-          const y = (120 + r * Math.sin(rad) + 4.5).toFixed(1);
-          return `<text x="${x}" y="${y}" text-anchor="middle" fill="#c4b5fd" font-size="13.5" font-weight="bold" font-family="monospace">${uvNum}</text>`;
-        }).join("")
-      : "";
-
-    const canReattachHere = state.minuteHandDetached && state.selectedItem === "minuteHand";
-
+  // ========== 壁掛け時計拡大（Nano Banana 3 レイヤー分解・SVGゼロ） ==========
+  function openClockZoom() {
+    warmImages([ASSETS.clockBase, ASSETS.clockUvBase, ASSETS.clockHandNormal, ASSETS.clockHandUv, ASSETS.clockPinNormal, ASSETS.clockPinUv]);
     openZoom(
       "clock",
       `
-      <div class="clock-zoom-stage">
-        <svg id="clock-zoom-svg" viewBox="0 0 240 240" style="width:100%; height:100%; border-radius:8px; ${canReattachHere ? "cursor:pointer;" : ""}">
-          <defs>
-            <clipPath id="zoomClockInner"><circle cx="120" cy="120" r="95" /></clipPath>
-          </defs>
-          <image href="assets/clock-face.jpg" x="-16" y="-16" width="272" height="272" />
-          ${isDark ? '<circle cx="120" cy="120" r="96" fill="rgba(7, 9, 14, 0.82)" />' : ""}
-          ${isUvOnly ? '<circle cx="120" cy="120" r="95" fill="rgba(11, 7, 34, 0.88)" clip-path="url(#zoomClockInner)" />' : ""}
-          ${uvNumbersSvg}
-          <!-- 短針（2時方向 = 60° -> 09） -->
-          <line x1="120" y1="120" x2="162" y2="95.5" stroke="${shortColor}" stroke-width="6" stroke-linecap="round" />
-          <!-- 秒針（7時方向 = 210° -> 18） -->
-          <line x1="120" y1="120" x2="88" y2="175" stroke="${secColor}" stroke-width="2" stroke-linecap="round" />
-          <!-- 長針（3時寄り = 88° -> 42。クリックで外せる） -->
-          ${!state.minuteHandDetached ? `
-          <g id="clock-minute-hand-btn" style="cursor:pointer;">
-            <line x1="120" y1="120" x2="188" y2="117.5" stroke="transparent" stroke-width="28" stroke-linecap="round" />
-            <line x1="120" y1="120" x2="188" y2="117.5" stroke="${longColor}" stroke-width="4" stroke-linecap="round" />
-          </g>
-          ` : ""}
-          <circle cx="120" cy="120" r="6" fill="${isUvOnly ? "#e9d5ff" : "#27272a"}" stroke="${isUvOnly ? "#6d28d9" : "#94a3b8"}" stroke-width="1.5" />
-        </svg>
+      <div id="clock-zoom-canvas" class="zoom-canvas">
+        <img id="clock-zoom-bg" src="${ASSETS.clockBase}" alt="壁掛け時計" class="zoom-bg-img" draggable="false" />
+        <img id="clock-zoom-hand" src="${ASSETS.clockHandNormal}" alt="" class="layer-img clock-hand-layer" style="${LAYER_STYLE.clockHandNormal}" draggable="false" />
+        <img id="clock-zoom-pin" src="${ASSETS.clockPinNormal}" alt="" class="layer-img clock-pin-layer" style="${LAYER_STYLE.clockPin}" draggable="false" />
+        <button id="clock-detach-btn" class="zoom-hit" type="button" aria-label="時計の長針" style="left:46%; top:43%; width:37%; height:11%;"></button>
+        <button id="clock-reattach-btn" class="zoom-hit hidden" type="button" aria-label="時計の中心に長針をはめ直す" style="left:30%; top:33%; width:54%; height:30%;"></button>
       </div>
       `
     );
 
-    const handBtn = document.getElementById("clock-minute-hand-btn");
-    if (handBtn) {
-      handBtn.addEventListener("click", () => {
-        Sound.pickup();
-        state.minuteHandDetached = true;
-        state.everTookMinuteHand = true;
-        addItem("minuteHand");
-        state.selectedItem = "minuteHand";
-        setMessage("ポロッと外れた。「時計の長針」を手に入れた。");
-        render();
-        openClockModal();
-      });
-    }
+    document.getElementById("clock-detach-btn").addEventListener("click", () => {
+      if (state.minuteHandDetached) return;
+      Sound.pickup();
+      state.minuteHandDetached = true;
+      state.everTookMinuteHand = true;
+      addItem("minuteHand");
+      state.selectedItem = "minuteHand";
+      setMessage("ポロッと外れた。「時計の長針」を手に入れた。");
+      render();
+      syncClockZoom();
+    });
 
-    if (canReattachHere) {
-      document.getElementById("clock-zoom-svg").addEventListener("click", () => {
-        reattachMinuteHand();
-        openClockModal();
-      });
-    }
+    document.getElementById("clock-reattach-btn").addEventListener("click", () => {
+      if (!(state.minuteHandDetached && state.selectedItem === "minuteHand")) return;
+      reattachMinuteHand();
+      syncClockZoom();
+    });
+
+    syncClockZoom();
+  }
+
+  function syncClockZoom() {
+    const canvas = document.getElementById("clock-zoom-canvas");
+    if (!canvas) return;
+    const isUvOnly = !isLightPowered() && isUvPowered();
+    const isDark = !isLightPowered() && !isUvPowered();
+    canvas.className = `zoom-canvas ${isDark ? "dark-tint" : ""}`;
+
+    const bg = document.getElementById("clock-zoom-bg");
+    const hand = document.getElementById("clock-zoom-hand");
+    const pin = document.getElementById("clock-zoom-pin");
+    const detachBtn = document.getElementById("clock-detach-btn");
+    const reattachBtn = document.getElementById("clock-reattach-btn");
+
+    setSrcIfChanged(bg, isUvOnly ? ASSETS.clockUvBase : ASSETS.clockBase);
+    setSrcIfChanged(hand, isUvOnly ? ASSETS.clockHandUv : ASSETS.clockHandNormal);
+    hand.style.cssText = isUvOnly ? LAYER_STYLE.clockHandUv : LAYER_STYLE.clockHandNormal;
+    setSrcIfChanged(pin, isUvOnly ? ASSETS.clockPinUv : ASSETS.clockPinNormal);
+
+    hand.classList.toggle("hidden", state.minuteHandDetached);
+    detachBtn.classList.toggle("hidden", state.minuteHandDetached);
+    reattachBtn.classList.toggle("hidden", !(state.minuteHandDetached && state.selectedItem === "minuteHand"));
   }
 
   function reattachMinuteHand() {
@@ -540,53 +633,26 @@
     render();
   }
 
-  // ========== リアル分電盤専用UI（生成アート＋インタラクティブブレーカー） ==========
-  function getZoomTintClass() {
-    const lightOn = isLightPowered();
-    const uvOn = isUvPowered();
-    if (!lightOn && uvOn) return "uv-tint";
-    if (!lightOn && !uvOn) return "dark-tint";
-    return "";
-  }
-
-  function openSimpleZoomModal(zoomType, title, imgSrc) {
-    const tint = getZoomTintClass();
-    openZoom(
-      zoomType,
-      `
-      <div class="zoom-scene-box ${tint}">
-        <img src="${imgSrc}" alt="${title}" class="zoom-scene-img" draggable="false" />
-      </div>
-      `
-    );
-  }
-
-  function openVendingModal() {
-    const tint = getZoomTintClass();
-    const isTestMode = state.vendingDispensed || state.boughtDummy;
-    const hasBoxInChute = state.vendingDispensed && !state.boughtDummy;
-
-    let vendingImgSrc = "assets/zoom-vending.jpg";
-    if (hasBoxInChute) {
-      vendingImgSrc = "assets/zoom-vending-box.jpg";
-    } else if (state.gotCoin) {
-      vendingImgSrc = "assets/zoom-vending-nocoin.jpg";
-    }
-
+  // ========== 洗剤自販機拡大（レイヤー分解・単一フラグ制御・CSS TEST禁止） ==========
+  function openVendingZoom() {
+    warmImages([ASSETS.vendingBg, ASSETS.vendingCoin, ASSETS.vendingTestLcd, ASSETS.vendingDummyBox]);
     openZoom(
       "vending",
       `
-      <div class="zoom-scene-box portrait ${tint}">
-        <img src="${vendingImgSrc}" alt="洗剤自販機" class="zoom-scene-img" draggable="false" />
-        ${!hasBoxInChute && isTestMode ? '<div class="vending-zoom-lcd">TEST</div>' : ""}
-        <button id="vending-zoom-slot" class="vending-zoom-slot" type="button" aria-label="コイン投入口"></button>
-        <button id="vending-zoom-chute" class="vending-zoom-chute" type="button" aria-label="取り出し口"></button>
-        <button id="vending-zoom-under" class="vending-zoom-under" type="button" aria-label="自販機の下の隙間"></button>
+      <div id="vending-zoom-canvas" class="zoom-canvas">
+        <img src="${ASSETS.vendingBg}" alt="洗剤自販機" class="zoom-bg-img" draggable="false" />
+        <img id="vending-coin-layer" src="${ASSETS.vendingCoin}" alt="" class="layer-img" style="${LAYER_STYLE.vendingCoin}" draggable="false" />
+        <img id="vending-lcd-layer" src="${ASSETS.vendingTestLcd}" alt="" class="layer-img hidden" style="${LAYER_STYLE.vendingTestLcd}" draggable="false" />
+        <img id="vending-box-layer" src="${ASSETS.vendingDummyBox}" alt="" class="layer-img hidden" style="${LAYER_STYLE.vendingDummyBox}" draggable="false" />
+        <button id="vending-zoom-slot" class="zoom-hit guide-corner" type="button" aria-label="コイン投入口" style="left:61.5%; top:11.0%; width:15.5%; height:22.0%;"></button>
+        <button id="vending-zoom-chute" class="zoom-hit guide-corner" type="button" aria-label="取り出し口" style="left:32.0%; top:70.0%; width:32.0%; height:12.5%;"></button>
+        <button id="vending-zoom-under" class="zoom-hit guide-corner guide-corner-sm" type="button" aria-label="自販機の下の隙間" style="left:16.0%; top:91.8%; width:66.0%; height:7.2%;"></button>
       </div>
       `
     );
 
     document.getElementById("vending-zoom-slot").addEventListener("click", () => {
+      const isTestMode = state.vendingDispensed || state.boughtDummy;
       if (isTestMode) {
         Sound.tap();
         setMessage("すでに点検モードになっている。");
@@ -596,7 +662,7 @@
         removeItem("testCoin");
         setMessage("ピピッ。点検モードになり、取り出し口に何かが落ちた。");
         render();
-        openVendingModal();
+        syncVendingZoom();
       } else {
         Sound.tap();
         setMessage("100円硬貨の投入口だ。");
@@ -604,13 +670,14 @@
     });
 
     document.getElementById("vending-zoom-chute").addEventListener("click", () => {
+      const hasBoxInChute = state.vendingDispensed && !state.boughtDummy;
       if (hasBoxInChute) {
         Sound.pickup();
         state.boughtDummy = true;
         addItem("dummyBox");
         setMessage("取り出し口から「点検用ダミー箱」を手に入れた。");
         render();
-        openVendingModal();
+        syncVendingZoom();
       } else {
         Sound.tap();
         setMessage("取り出し口の中には何もない。");
@@ -628,136 +695,80 @@
         state.selectedItem = "testCoin";
         setMessage("時計の長針でかき出した。100円と同サイズの「テストコイン」を手に入れた。");
         render();
-        openVendingModal();
+        syncVendingZoom();
       } else {
         Sound.tap();
         setMessage("自販機の下の狭い隙間にコインが落ちている。指も腕も入らない。");
       }
     });
+
+    syncVendingZoom();
   }
 
-  function openPowerPanelModal() {
-    const tint = getZoomTintClass();
+  function syncVendingZoom() {
+    const canvas = document.getElementById("vending-zoom-canvas");
+    if (!canvas) return;
+    canvas.className = `zoom-canvas ${getZoomTintClass()}`;
+    const isTestMode = state.vendingDispensed || state.boughtDummy;
+    const hasBoxInChute = state.vendingDispensed && !state.boughtDummy;
+    document.getElementById("vending-coin-layer").classList.toggle("hidden", state.gotCoin);
+    document.getElementById("vending-lcd-layer").classList.toggle("hidden", !isTestMode);
+    document.getElementById("vending-box-layer").classList.toggle("hidden", !hasBoxInChute);
+  }
 
-    // 未解錠の場合は閉じた分電盤の拡大画像を表示（鍵選択＋鍵穴クリックでシームレスに開く）
+  // ========== 分電盤拡大（実写マスク透過パーツ・インプレース更新・CSS疑似スイッチゼロ） ==========
+  function openPanelZoom() {
+    warmImages([
+      ASSETS.panelClosed, ASSETS.panelOpen,
+      ASSETS.brMainOff, ASSETS.brMainTrip, ASSETS.brMainTripFlag,
+      ASSETS.brLightOff, ASSETS.brWashersOff, ASSETS.brUvOn
+    ]);
+
     if (!state.panelUnlocked) {
       openZoom(
         "panel",
         `
-        <div class="panel-art-wrap ${tint}">
-          <img src="assets/panel-closed.jpg" alt="閉じた分電盤" class="panel-art-img" draggable="false" />
-          <button id="panel-door-hit" class="panel-door-hit" type="button" aria-label="分電盤の扉"></button>
-          <button id="panel-keyhole-btn" class="panel-keyhole-btn" type="button" aria-label="分電盤の鍵穴"></button>
+        <div id="panel-closed-canvas" class="zoom-canvas ${getZoomTintClass()}">
+          <img src="${ASSETS.panelClosed}" alt="閉じた分電盤" class="zoom-bg-img" draggable="false" />
+          <button id="panel-door-hit" class="zoom-hit" type="button" aria-label="分電盤の扉と鍵穴" style="left:16%; top:14%; width:65%; height:73%;"></button>
         </div>
         `
       );
-
-      const tryUnlock = () => {
+      document.getElementById("panel-door-hit").addEventListener("click", () => {
         if (state.selectedItem === "key") {
           Sound.unlock();
           state.panelUnlocked = true;
           removeItem("key");
           setMessage("ガチャッ。小さな鍵で分電盤が開いた。");
           render();
-          openPowerPanelModal();
+          openPanelZoom();
         } else {
           Sound.doorLocked();
           setMessage("鍵がかかっている。左側に小さな鍵穴がある。");
         }
-      };
-
-      document.getElementById("panel-keyhole-btn").addEventListener("click", tryUnlock);
-      document.getElementById("panel-door-hit").addEventListener("click", tryUnlock);
+      });
       return;
     }
-
-    const mainClass = state.mainTripped ? "is-tripped" : (state.mainBreakerOn ? "is-on" : "is-off");
 
     openZoom(
       "panel",
       `
-      <div class="panel-art-wrap ${tint}">
-        <img src="assets/panel-bg.jpg" alt="分電盤（内蓋）" class="panel-art-img" draggable="false" />
+      <div id="panel-open-canvas" class="zoom-canvas">
+        <img src="${ASSETS.panelOpen}" alt="分電盤（内蓋）" class="zoom-bg-img" draggable="false" />
+        <img id="br-main-patch" src="${ASSETS.brMainOff}" alt="" class="layer-img hidden" style="${LAYER_STYLE.brMain}" draggable="false" />
+        <img id="br-trip-flag" src="${ASSETS.brMainTripFlag}" alt="" class="layer-img hidden" style="${LAYER_STYLE.brMainTripFlag}" draggable="false" />
+        <img id="br-light-patch" src="${ASSETS.brLightOff}" alt="" class="layer-img hidden" style="${LAYER_STYLE.brLight}" draggable="false" />
+        <img id="br-washers-patch" src="${ASSETS.brWashersOff}" alt="" class="layer-img hidden" style="${LAYER_STYLE.brWashers}" draggable="false" />
+        <img id="br-uv-patch" src="${ASSETS.brUvOn}" alt="" class="layer-img hidden" style="${LAYER_STYLE.brUv}" draggable="false" />
 
-        <!-- 左開口部：主幹漏電遮断器 (ELB 30A) -->
-        <div class="elb-cavity">
-          <div class="elb-head">
-            <span class="elb-type">ELB</span>
-            <span class="elb-rating">${MAIN_CAPACITY}A</span>
-          </div>
-          <button id="br-main" class="mccb-switch ${mainClass}" type="button" aria-label="主幹ブレーカー 30A">
-            <span class="mccb-ind-top">切</span>
-            <span class="mccb-handle"></span>
-            <span class="mccb-ind-bottom">入</span>
-          </button>
-          <div class="elb-footer">
-            <button id="br-test" class="elb-test-btn" type="button" title="漏電テストボタン">テスト</button>
-            <span class="elb-trip-flag ${state.mainTripped ? "tripped" : ""}" title="トリップ表示"></span>
-          </div>
-        </div>
-
-        <!-- 右開口部：分岐安全ブレーカー 3回路＋予備ブランク -->
-        <div class="branch-cavity">
-          <div class="mini-breaker">
-            <span class="mini-amp">15A</span>
-            <button id="br-light" class="mini-switch ${state.brLight ? "is-on" : "is-off"}" type="button" aria-label="店内照明ブレーカー 15A">
-              <span class="mccb-ind-top">切</span>
-              <span class="mccb-handle"></span>
-              <span class="mccb-ind-bottom">入</span>
-            </button>
-          </div>
-          <div class="mini-breaker">
-            <span class="mini-amp">15A</span>
-            <button id="br-washers" class="mini-switch ${state.brWashers ? "is-on" : "is-off"}" type="button" aria-label="洗濯機ブレーカー 15A">
-              <span class="mccb-ind-top">切</span>
-              <span class="mccb-handle"></span>
-              <span class="mccb-ind-bottom">入</span>
-            </button>
-          </div>
-          <div class="mini-breaker">
-            <span class="mini-amp">20A</span>
-            <button id="br-uv" class="mini-switch ${state.brUv ? "is-on" : "is-off"}" type="button" aria-label="殺菌UV灯ブレーカー 20A">
-              <span class="mccb-ind-top">切</span>
-              <span class="mccb-handle"></span>
-              <span class="mccb-ind-bottom">入</span>
-            </button>
-          </div>
-          <div class="mini-breaker blank-cover" aria-hidden="true">
-            <span class="blank-slit"></span>
-          </div>
-        </div>
-
-        <!-- 内蓋のテプラ風 回路名ラベル -->
-        <div class="tepra-main">
-          <span class="tepra-label" style="width:100%;">主幹 ELB 30A</span>
-        </div>
-        <div class="tepra-branches">
-          <span class="tepra-label vertical">店内照明</span>
-          <span class="tepra-label vertical">洗濯機</span>
-          <span class="tepra-label vertical">殺菌<span class="tcy">UV</span>灯</span>
-          <span class="tepra-label vertical spare">予備</span>
-        </div>
+        <button id="br-main" class="zoom-hit guide-corner" type="button" aria-label="主幹ブレーカー 30A" style="left:45.0%; top:31.0%; width:10.0%; height:12.6%;"></button>
+        <button id="br-test" class="zoom-hit guide-corner guide-corner-sm" type="button" aria-label="漏電テストボタン" style="left:54.0%; top:32.0%; width:6.5%; height:5.0%;"></button>
+        <button id="br-light" class="zoom-hit guide-corner" type="button" aria-label="店内照明ブレーカー 15A" style="left:33.3%; top:58.5%; width:8.0%; height:12.5%;"></button>
+        <button id="br-washers" class="zoom-hit guide-corner" type="button" aria-label="洗濯機ブレーカー 15A" style="left:41.8%; top:58.5%; width:8.0%; height:12.5%;"></button>
+        <button id="br-uv" class="zoom-hit guide-corner" type="button" aria-label="殺菌UV灯ブレーカー 20A" style="left:50.4%; top:58.5%; width:8.0%; height:12.5%;"></button>
       </div>
       `
     );
-
-    function syncPowerPanelUi() {
-      const wrap = stageZoomContentEl.querySelector(".panel-art-wrap");
-      if (wrap) wrap.className = `panel-art-wrap ${getZoomTintClass()}`;
-      const mainBtn = document.getElementById("br-main");
-      if (mainBtn) {
-        const mc = state.mainTripped ? "is-trip" : (state.mainBreakerOn ? "is-on" : "is-off");
-        mainBtn.className = `mccb-switch ${mc}`;
-      }
-      const tripFlag = stageZoomContentEl.querySelector(".elb-trip-flag");
-      if (tripFlag) tripFlag.classList.toggle("tripped", state.mainTripped);
-      const bLight = document.getElementById("br-light");
-      if (bLight) bLight.className = `mini-switch ${state.brLight ? "is-on" : "is-off"}`;
-      const bWash = document.getElementById("br-washers");
-      if (bWash) bWash.className = `mini-switch ${state.brWashers ? "is-on" : "is-off"}`;
-      const bUv = document.getElementById("br-uv");
-      if (bUv) bUv.className = `mini-switch ${state.brUv ? "is-on" : "is-off"}`;
-    }
 
     document.getElementById("br-test").addEventListener("click", () => {
       if (!state.mainBreakerOn) {
@@ -768,12 +779,13 @@
       state.mainTripped = true;
       Sound.breakerTrip();
       setMessage("バチンッ。テストボタンで主幹ELBが遮断した。");
-      syncPowerPanelUi();
+      syncPanelZoom();
       render();
     });
 
     document.getElementById("br-main").addEventListener("click", () => {
-      if (state.mainTripped) {
+      if (state.mainTripped || !state.mainBreakerOn) {
+        const wasTripped = state.mainTripped;
         state.mainBreakerOn = true;
         const tripped = evaluateBreakers();
         if (!tripped) {
@@ -782,19 +794,7 @@
             Sound.uvHum();
             setMessage("ブゥン…殺菌UV灯が点灯した。");
           } else {
-            setMessage("ガチャン。主幹ブレーカーを復旧した。");
-          }
-        }
-      } else if (!state.mainBreakerOn) {
-        state.mainBreakerOn = true;
-        const tripped = evaluateBreakers();
-        if (!tripped) {
-          Sound.breakerFlip();
-          if (isUvPowered() && !isLightPowered()) {
-            Sound.uvHum();
-            setMessage("ブゥン…殺菌UV灯が点灯した。");
-          } else {
-            setMessage("ガチャン。主幹ブレーカーを入れた。");
+            setMessage(wasTripped ? "ガチャン。主幹ブレーカーを復旧した。" : "ガチャン。主幹ブレーカーを入れた。");
           }
         }
       } else {
@@ -803,7 +803,7 @@
         state.mainTripped = false;
         setMessage("ガチャン。主幹ブレーカーを切った。");
       }
-      syncPowerPanelUi();
+      syncPanelZoom();
       render();
     });
 
@@ -819,60 +819,92 @@
           setMessage(`ガチャン。「${label}」を${state[key] ? "入" : "切"}にした。`);
         }
       }
-      syncPowerPanelUi();
+      syncPanelZoom();
       render();
     }
 
     document.getElementById("br-light").addEventListener("click", () => toggleBranch("brLight", "店内照明"));
     document.getElementById("br-washers").addEventListener("click", () => toggleBranch("brWashers", "洗濯機"));
     document.getElementById("br-uv").addEventListener("click", () => toggleBranch("brUv", "殺菌UV灯"));
+
+    syncPanelZoom();
   }
 
-  // ========== 6桁暗号キーパッド（HSMMSH） ==========
-  function renderKeypadDisplayHtml(buf) {
-    const chars = [];
-    for (let i = 0; i < 6; i++) {
-      if (i < buf.length) {
-        chars.push(`<span>${buf[i]}</span>`);
-      } else {
-        chars.push(`<span class="kp-placeholder">${KEYPAD_TEMPLATE[i]}</span>`);
-      }
+  function syncPanelZoom() {
+    const closedCanvas = document.getElementById("panel-closed-canvas");
+    if (closedCanvas) {
+      closedCanvas.className = `zoom-canvas ${getZoomTintClass()}`;
+      return;
     }
-    return chars.join("");
+    const canvas = document.getElementById("panel-open-canvas");
+    if (!canvas) return;
+    canvas.className = `zoom-canvas ${getZoomTintClass()}`;
+
+    const mainPatch = document.getElementById("br-main-patch");
+    const tripFlag = document.getElementById("br-trip-flag");
+    if (state.mainTripped) {
+      setSrcIfChanged(mainPatch, ASSETS.brMainTrip);
+      mainPatch.classList.remove("hidden");
+      tripFlag.classList.remove("hidden");
+    } else if (!state.mainBreakerOn) {
+      setSrcIfChanged(mainPatch, ASSETS.brMainOff);
+      mainPatch.classList.remove("hidden");
+      tripFlag.classList.add("hidden");
+    } else {
+      mainPatch.classList.add("hidden");
+      tripFlag.classList.add("hidden");
+    }
+
+    document.getElementById("br-light-patch").classList.toggle("hidden", state.brLight);
+    document.getElementById("br-washers-patch").classList.toggle("hidden", state.brWashers);
+    document.getElementById("br-uv-patch").classList.toggle("hidden", !state.brUv);
   }
 
-  function openKeypadModal() {
+  // ========== 6桁キーパッド拡大（実写LCD透過スプライト＋透明物理ボタン） ==========
+  function openKeypadZoom() {
     keypadBuffer = "";
-    const tint = getZoomTintClass();
+    warmImages([ASSETS.keypadBg, ...Object.values(DIGIT_SRCS)]);
+
+    const keyCoords = [
+      ["1", 38.6, 47.1], ["2", 46.5, 47.1], ["3", 54.4, 47.1],
+      ["4", 38.6, 53.2], ["5", 46.5, 53.2], ["6", 54.4, 53.2],
+      ["7", 38.6, 59.2], ["8", 46.5, 59.2], ["9", 54.4, 59.2],
+      ["C", 38.6, 65.0], ["0", 46.5, 65.0], ["OK", 54.4, 65.0]
+    ];
+
+    const slotImgs = Array.from({ length: 6 }, (_, i) => {
+      const ch = KEYPAD_TEMPLATE[i].toLowerCase();
+      return `<img id="kp-slot-${i}" class="kp-lcd-char" src="${DIGIT_SRCS[ch]}" alt="" draggable="false" />`;
+    }).join("");
+
+    const keyButtons = keyCoords.map(([k, l, t]) =>
+      `<button class="zoom-hit kp-key-hit" type="button" data-key="${k}" aria-label="${k === "C" ? "クリア" : (k === "OK" ? "決定" : k)}" style="left:${l}%; top:${t}%; width:7.4%; height:5.3%;"></button>`
+    ).join("");
+
     openZoom(
       "keypad",
       `
-      <div class="keypad-art-wrap zoom-scene-box ${tint}">
-        <img src="assets/zoom-keypad.jpg" alt="キーパッド" class="zoom-scene-img" draggable="false" />
-        <div id="kp-display" class="keypad-art-lcd">${renderKeypadDisplayHtml("")}</div>
-        <div class="keypad-art-grid">
-          ${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `<button class="kp-art-btn" data-key="${n}" type="button">${n}</button>`).join("")}
-          <button class="kp-art-btn kp-art-clear" data-key="C" type="button">C</button>
-          <button class="kp-art-btn" data-key="0" type="button">0</button>
-          <button class="kp-art-btn kp-art-enter" data-key="OK" type="button">OK</button>
-        </div>
+      <div id="keypad-zoom-canvas" class="zoom-canvas ${getZoomTintClass()}">
+        <img src="${ASSETS.keypadBg}" alt="キーパッド" class="zoom-bg-img" draggable="false" />
+        <div id="kp-lcd-slots" class="kp-lcd-slots" aria-label="キーパッド液晶">${slotImgs}</div>
+        ${keyButtons}
       </div>
       `
     );
 
-    const display = document.getElementById("kp-display");
-    const updateDisplay = () => {
-      display.classList.remove("error");
-      display.innerHTML = renderKeypadDisplayHtml(keypadBuffer);
-    };
-
-    stageZoomContentEl.querySelectorAll(".kp-art-btn").forEach((btn) => {
+    stageZoomContentEl.querySelectorAll(".kp-key-hit").forEach((btn) => {
       btn.addEventListener("click", () => {
         const key = btn.dataset.key;
+        const lcdEl = document.getElementById("kp-lcd-slots");
+        if (keypadErrTimer) {
+          clearTimeout(keypadErrTimer);
+          keypadErrTimer = null;
+          if (lcdEl) lcdEl.classList.remove("error");
+        }
         if (key === "C") {
           Sound.keypadBeep();
           keypadBuffer = "";
-          updateDisplay();
+          updateKeypadDigits();
           return;
         }
         if (key === "OK") {
@@ -882,19 +914,54 @@
             triggerClear();
           } else {
             Sound.error();
-            display.classList.add("error");
+            if (lcdEl) lcdEl.classList.add("error");
             keypadBuffer = "";
-            setTimeout(updateDisplay, 420);
+            keypadErrTimer = setTimeout(() => {
+              keypadErrTimer = null;
+              if (lcdEl) lcdEl.classList.remove("error");
+              updateKeypadDigits();
+            }, 380);
           }
           return;
         }
         if (keypadBuffer.length < 6) {
           Sound.keypadBeep();
           keypadBuffer += key;
-          updateDisplay();
+          updateKeypadDigits();
         }
       });
     });
+
+    syncKeypadZoom();
+  }
+
+  function updateKeypadDigits() {
+    for (let i = 0; i < 6; i++) {
+      const el = document.getElementById(`kp-slot-${i}`);
+      if (!el) continue;
+      const ch = i < keypadBuffer.length ? keypadBuffer[i] : KEYPAD_TEMPLATE[i].toLowerCase();
+      setSrcIfChanged(el, DIGIT_SRCS[ch]);
+      el.style.opacity = i < keypadBuffer.length ? "1" : "0.62";
+    }
+  }
+
+  function syncKeypadZoom() {
+    const canvas = document.getElementById("keypad-zoom-canvas");
+    if (!canvas) return;
+    canvas.className = `zoom-canvas ${getZoomTintClass()}`;
+    updateKeypadDigits();
+  }
+
+  // ========== 単純拡大ビュー（ベンチ・ゴミ箱・停止中の洗濯機） ==========
+  function openSimpleZoom(zoomType, title, imgSrc) {
+    openZoom(
+      zoomType,
+      `
+      <div class="zoom-canvas ${getZoomTintClass()}">
+        <img src="${imgSrc}" alt="${title}" class="zoom-bg-img" draggable="false" />
+      </div>
+      `
+    );
   }
 
   // ========== 動的ヒント ==========
@@ -902,25 +969,25 @@
     if (!state.everTookMinuteHand) {
       return {
         soft: "出入口エリアにある「壁掛け時計」を拡大して調べてみよう。",
-        detail: "壁掛け時計（2:14:35）を拡大し、グラついている長針をクリックすると外せます。"
+        detail: "壁掛け時計（2:14:35）を拡大し、グラついている長針をタップすると外せます。"
       };
     }
     if (!state.gotCoin) {
       return {
         soft: "手に入れた細長い「時計の長針」で、狭い隙間の奥にあるものを取れそうだ。",
-        detail: "自販機の下の隙間にコインが光っています。「時計の長針」を選択してタップしよう。"
+        detail: "自販機の下の隙間にコインが落ちています。「時計の長針」を選択してタップしよう。"
       };
     }
     if (!state.vendingDispensed) {
       return {
         soft: "拾った「テストコイン」は100円玉と同じサイズ。自販機を拡大して入れてみよう。",
-        detail: "洗剤自販機をクリックして拡大し、下のアイテム欄で「テストコイン」を選択した状態でコイン投入口をクリックしよう。"
+        detail: "洗剤自販機を拡大し、「テストコイン」を選択した状態で右上のコイン投入口をタップしよう。"
       };
     }
     if (!state.boughtDummy) {
       return {
-        soft: "自販機の取り出し口に何か落ちているよ。",
-        detail: "自販機の拡大画面で下の取り出し口をクリックして「点検用ダミー箱」を受け取ろう。"
+        soft: "自販機の取り出し口に何か落ちている。",
+        detail: "自販機の拡大画面で下の取り出し口をタップして「点検用ダミー箱」を受け取ろう。"
       };
     }
     if (!state.openedDummy) {
@@ -944,7 +1011,7 @@
     if (state.minuteHandDetached) {
       return {
         soft: "UV光の下で壁掛け時計を見てみよう。針が1本足りない。",
-        detail: "アイテム欄で「時計の長針」を選択した状態で壁掛け時計をクリックすると、元の位置にはめ直せます。"
+        detail: "アイテム欄で「時計の長針」を選択した状態で壁掛け時計をタップすると、元の位置にはめ直せます。"
       };
     }
     return {
@@ -979,14 +1046,12 @@
     if (isWashersPowered()) {
       Sound.tap();
       setMessage(`${num}号機が回っている。運転中は扉が開かない。`);
-    } else if (!state[stateKey]) {
+    } else {
       Sound.switchClick();
       state[stateKey] = true;
+      activeWasherNum = num;
       setMessage(`止まった${num}号機の扉を開けた。濡れた洗濯物が入っているだけだ。`);
-      render();
-    } else {
-      Sound.tap();
-      setMessage(`${num}号機の中には濡れた洗濯物が入っている。`);
+      openSimpleZoom("washer", `${num}号機`, ASSETS.zoomWasherOpen);
     }
   }
 
@@ -998,7 +1063,12 @@
       case "bench":
         Sound.tap();
         setMessage("ベンチの上にも下にも、何もない。");
-        openSimpleZoomModal("bench", "ベンチ", "assets/zoom-bench.jpg");
+        openSimpleZoom("bench", "ベンチ", ASSETS.zoomBench);
+        break;
+      case "trash":
+        Sound.tap();
+        setMessage("空のペットボトルと洗剤の空き箱だけだ。");
+        openSimpleZoom("trash", "ゴミ箱", ASSETS.zoomTrash);
         break;
       case "under-vending":
         if (state.gotCoin) {
@@ -1014,6 +1084,7 @@
         } else {
           Sound.tap();
           setMessage("自販機の下の狭い隙間にコインが落ちている。指も腕も入らない。");
+          openVendingZoom();
         }
         break;
       case "vending":
@@ -1025,12 +1096,7 @@
         } else {
           setMessage("洗剤のミニ自販機だ。100円硬貨を入れる仕組みらしい。");
         }
-        openVendingModal();
-        break;
-      case "trash":
-        Sound.tap();
-        setMessage("空のペットボトルと洗剤の空き箱だけだ。");
-        openSimpleZoomModal("trash", "ゴミ箱", "assets/zoom-trash.jpg");
+        openVendingZoom();
         break;
       case "door":
         Sound.doorLocked();
@@ -1039,12 +1105,12 @@
       case "keypad":
         Sound.tap();
         setMessage("自動ドアの解除キーパッドだ。");
-        openKeypadModal();
+        openKeypadZoom();
         break;
       case "clock":
         if (state.minuteHandDetached && state.selectedItem === "minuteHand") {
           reattachMinuteHand();
-          openClockModal();
+          openClockZoom();
         } else {
           Sound.tap();
           const lightOn = isLightPowered();
@@ -1062,7 +1128,7 @@
           } else {
             setMessage("長針を外した壁掛け時計だ。短針と秒針は止まったまま。");
           }
-          openClockModal();
+          openClockZoom();
         }
         break;
       case "panel":
@@ -1070,7 +1136,7 @@
         if (!state.panelUnlocked) {
           setMessage("分電盤の扉には小さな鍵穴がある。");
         }
-        openPowerPanelModal();
+        openPanelZoom();
         break;
     }
   }
@@ -1142,10 +1208,7 @@
   });
 
   // ========== メニュー・音・スタート ==========
-  btnHint.addEventListener("click", () => {
-    Sound.tap();
-    openHintModal();
-  });
+  btnHint.addEventListener("click", () => { Sound.tap(); openHintModal(); });
 
   btnSound.addEventListener("click", () => {
     const isMuted = Sound.toggleMute();
@@ -1154,7 +1217,6 @@
   });
 
   function openSoundTestModal() {
-    // 試聴中はゲーム本編BGMと環境音を一時停止して各音をクリアに聞けるようにする
     soundTestOpen = true;
     Sound.pauseGameBgm();
     Sound.setSoloAmbient("none");
@@ -1174,7 +1236,6 @@
       ["tap", "クリック"],
       ["clear", "自動ドア開放"]
     ];
-
     const ambList = [
       ["none", "環境音OFF"],
       ["rain", "街の小雨"],
@@ -1246,12 +1307,11 @@
     );
     const soundTestBtn = document.getElementById("menu-sound-test");
     if (soundTestBtn) {
-      soundTestBtn.addEventListener("click", () => {
-        openSoundTestModal();
-      });
+      soundTestBtn.addEventListener("click", () => openSoundTestModal());
     }
     document.getElementById("menu-title").addEventListener("click", () => {
       Sound.tap();
+      flushSave();
       closeModal();
       checkContinueButton();
       titleScreen.classList.add("active");
@@ -1271,12 +1331,12 @@
     setMessage("深夜2時14分。自動ドアが開かない。");
     titleScreen.classList.remove("active");
     clearScreen.classList.remove("active");
+    startBgPreload();
     render();
   }
 
   function checkContinueButton() {
-    const saved = loadSavedState();
-    btnContinue.classList.toggle("hidden", !saved);
+    btnContinue.classList.toggle("hidden", !loadSavedState());
   }
 
   btnStart.addEventListener("click", () => {
@@ -1293,6 +1353,7 @@
       state = saved;
       titleScreen.classList.remove("active");
       setMessage("つづきから再開した。");
+      startBgPreload();
       render();
     }
   });
@@ -1310,7 +1371,7 @@
       if (activeZoom) {
         return {
           index: `zoom:${activeZoom}`,
-          name: ZOOM_LABELS[activeZoom] || `拡大:${activeZoom}`,
+          name: activeZoom === "washer" ? `拡大:${activeWasherNum}号機` : (ZOOM_LABELS[activeZoom] || `拡大:${activeZoom}`),
           sceneId: "stage-zoom"
         };
       }
@@ -1337,12 +1398,12 @@
         setMessage("[DEV] 通常点灯へ復帰。");
       }
       render();
-      if (activeZoom) refreshActiveZoom();
+      if (activeZoom) syncActiveZoom();
     },
     toggleWasher2() {
       state.panelUnlocked = true;
       render();
-      openPowerPanelModal();
+      openPanelZoom();
     },
     grantItemsToKey() {
       state.minuteHandDetached = true;
@@ -1356,16 +1417,11 @@
       setMessage("[DEV] 長針・鍵を付与。");
       render();
     },
-    openSoundTest() {
-      openSoundTestModal();
-    },
-    showClearScreen() {
-      closeZoom();
-      triggerClear();
-    }
+    openSoundTest() { openSoundTestModal(); },
+    showClearScreen() { closeZoom(); triggerClear(); }
   };
 
-  preloadAssets();
+  warmImages(TIER1_IMAGES);
   checkContinueButton();
   render();
 })();

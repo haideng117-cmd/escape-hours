@@ -1,0 +1,146 @@
+{
+  "br-main-off.png": {
+    "file": "br-main-off.png",
+    "canvas": [
+      720,
+      960
+    ],
+    "trimmedPx": [
+      47,
+      94
+    ],
+    "left": 46.667,
+    "top": 32.396,
+    "width": 6.528,
+    "height": 9.792,
+    "style": "left:46.67%; top:32.40%; width:6.53%; height:9.79%;"
+  },
+  "br-main-trip.png": {
+    "file": "br-main-trip.png",
+    "canvas": [
+      720,
+      960
+    ],
+    "trimmedPx": [
+      47,
+      94
+    ],
+    "left": 46.667,
+    "top": 32.396,
+    "width": 6.528,
+    "height": 9.792,
+    "style": "left:46.67%; top:32.40%; width:6.53%; height:9.79%;"
+  },
+  "br-main-trip-flag.png": {
+    "file": "br-main-trip-flag.png",
+    "canvas": [
+      720,
+      960
+    ],
+    "trimmedPx": [
+      25,
+      24
+    ],
+    "left": 55.0,
+    "top": 37.083,
+    "width": 3.472,
+    "height": 2.5,
+    "style": "left:55.00%; top:37.08%; width:3.47%; height:2.50%;"
+  },
+  "br-light-off.png": {
+    "file": "br-light-off.png",
+    "canvas": [
+      720,
+      960
+    ],
+    "trimmedPx": [
+      45,
+      71
+    ],
+    "left": 34.167,
+    "top": 60.938,
+    "width": 6.25,
+    "height": 7.396,
+    "style": "left:34.17%; top:60.94%; width:6.25%; height:7.40%;"
+  },
+  "br-washers-off.png": {
+    "file": "br-washers-off.png",
+    "canvas": [
+      720,
+      960
+    ],
+    "trimmedPx": [
+      45,
+      71
+    ],
+    "left": 42.639,
+    "top": 60.938,
+    "width": 6.25,
+    "height": 7.396,
+    "style": "left:42.64%; top:60.94%; width:6.25%; height:7.40%;"
+  },
+  "br-uv-on.png": {
+    "file": "br-uv-on.png",
+    "canvas": [
+      720,
+      960
+    ],
+    "trimmedPx": [
+      44,
+      71
+    ],
+    "left": 51.25,
+    "top": 60.938,
+    "width": 6.111,
+    "height": 7.396,
+    "style": "left:51.25%; top:60.94%; width:6.11%; height:7.40%;"
+  },
+  "vending-test-lcd.png": {
+    "file": "vending-test-lcd.png",
+    "canvas": [
+      720,
+      960
+    ],
+    "trimmedPx": [
+      78,
+      43
+    ],
+    "left": 63.75,
+    "top": 12.708,
+    "width": 10.833,
+    "height": 4.479,
+    "style": "left:63.75%; top:12.71%; width:10.83%; height:4.48%;"
+  },
+  "vending-dummy-box.png": {
+    "file": "vending-dummy-box.png",
+    "canvas": [
+      720,
+      960
+    ],
+    "trimmedPx": [
+      221,
+      102
+    ],
+    "left": 32.5,
+    "top": 70.938,
+    "width": 30.694,
+    "height": 10.625,
+    "style": "left:32.50%; top:70.94%; width:30.69%; height:10.62%;"
+  },
+  "clock-pin-normal.png": {
+    "file": "clock-pin-normal.png",
+    "left": 46.667,
+    "top": 47.292,
+    "width": 6.667,
+    "height": 5.208,
+    "style": "left:46.67%; top:47.29%; width:6.67%; height:5.21%;"
+  },
+  "clock-pin-uv.png": {
+    "file": "clock-pin-uv.png",
+    "left": 46.667,
+    "top": 47.292,
+    "width": 6.667,
+    "height": 5.208,
+    "style": "left:46.67%; top:47.29%; width:6.67%; height:5.21%;"
+  }
+}
