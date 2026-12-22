@@ -1,0 +1,274 @@
+{
+  "scene-door-beaker.png": {
+    "file": "scene-door-beaker.png",
+    "canvas": [
+      720,
+      960
+    ],
+    "trimmedPx": [
+      66,
+      71
+    ],
+    "left": 67.639,
+    "top": 70.833,
+    "width": 9.167,
+    "height": 7.396,
+    "style": "left:67.64%; top:70.83%; width:9.17%; height:7.40%;"
+  },
+  "scene-sink-tray3-filled.png": {
+    "file": "scene-sink-tray3-filled.png",
+    "canvas": [
+      720,
+      960
+    ],
+    "trimmedPx": [
+      120,
+      74
+    ],
+    "left": 40.139,
+    "top": 62.5,
+    "width": 16.667,
+    "height": 7.708,
+    "style": "left:40.14%; top:62.50%; width:16.67%; height:7.71%;"
+  },
+  "scene-enlarger-filmbox-open.png": {
+    "file": "scene-enlarger-filmbox-open.png",
+    "canvas": [
+      720,
+      960
+    ],
+    "trimmedPx": [
+      158,
+      179
+    ],
+    "left": 69.028,
+    "top": 46.771,
+    "width": 21.944,
+    "height": 18.646,
+    "style": "left:69.03%; top:46.77%; width:21.94%; height:18.65%;"
+  },
+  "sw-white-off.png": {
+    "file": "sw-white-off.png",
+    "canvas": [
+      720,
+      960
+    ],
+    "trimmedPx": [
+      58,
+      96
+    ],
+    "left": 35.139,
+    "top": 50.208,
+    "width": 8.056,
+    "height": 10.0,
+    "style": "left:35.14%; top:50.21%; width:8.06%; height:10.00%;"
+  },
+  "sw-safe-on.png": {
+    "file": "sw-safe-on.png",
+    "canvas": [
+      720,
+      960
+    ],
+    "trimmedPx": [
+      55,
+      96
+    ],
+    "left": 57.222,
+    "top": 50.208,
+    "width": 7.639,
+    "height": 10.0,
+    "style": "left:57.22%; top:50.21%; width:7.64%; height:10.00%;"
+  },
+  "tray-faucet-water.png": {
+    "file": "tray-faucet-water.png",
+    "canvas": [
+      720,
+      960
+    ],
+    "trimmedPx": [
+      421,
+      249
+    ],
+    "left": 0.0,
+    "top": 25.521,
+    "width": 58.472,
+    "height": 25.938,
+    "style": "left:0.00%; top:25.52%; width:58.47%; height:25.94%;"
+  },
+  "tray3-half.png": {
+    "file": "tray3-half.png",
+    "canvas": [
+      720,
+      960
+    ],
+    "trimmedPx": [
+      259,
+      196
+    ],
+    "left": 63.056,
+    "top": 44.792,
+    "width": 35.972,
+    "height": 20.417,
+    "style": "left:63.06%; top:44.79%; width:35.97%; height:20.42%;"
+  },
+  "tray3-full.png": {
+    "file": "tray3-full.png",
+    "canvas": [
+      720,
+      960
+    ],
+    "trimmedPx": [
+      259,
+      196
+    ],
+    "left": 63.056,
+    "top": 44.792,
+    "width": 35.972,
+    "height": 20.417,
+    "style": "left:63.06%; top:44.79%; width:35.97%; height:20.42%;"
+  },
+  "tray1-dev.png": {
+    "file": "tray1-dev.png",
+    "canvas": [
+      720,
+      960
+    ],
+    "trimmedPx": [
+      265,
+      196
+    ],
+    "left": 0.0,
+    "top": 44.792,
+    "width": 36.806,
+    "height": 20.417,
+    "style": "left:0.00%; top:44.79%; width:36.81%; height:20.42%;"
+  },
+  "tray1-dev-white.png": {
+    "file": "tray1-dev-white.png",
+    "canvas": [
+      720,
+      960
+    ],
+    "trimmedPx": [
+      265,
+      196
+    ],
+    "left": 0.0,
+    "top": 44.792,
+    "width": 36.806,
+    "height": 20.417,
+    "style": "left:0.00%; top:44.79%; width:36.81%; height:20.42%;"
+  },
+  "tray1-dev-black.png": {
+    "file": "tray1-dev-black.png",
+    "canvas": [
+      720,
+      960
+    ],
+    "trimmedPx": [
+      265,
+      196
+    ],
+    "left": 0.0,
+    "top": 44.792,
+    "width": 36.806,
+    "height": 20.417,
+    "style": "left:0.00%; top:44.79%; width:36.81%; height:20.42%;"
+  },
+  "tray2-stop.png": {
+    "file": "tray2-stop.png",
+    "canvas": [
+      720,
+      960
+    ],
+    "trimmedPx": [
+      237,
+      196
+    ],
+    "left": 33.056,
+    "top": 44.792,
+    "width": 32.917,
+    "height": 20.417,
+    "style": "left:33.06%; top:44.79%; width:32.92%; height:20.42%;"
+  },
+  "tray3-fix.png": {
+    "file": "tray3-fix.png",
+    "canvas": [
+      720,
+      960
+    ],
+    "trimmedPx": [
+      259,
+      196
+    ],
+    "left": 63.056,
+    "top": 44.792,
+    "width": 35.972,
+    "height": 20.417,
+    "style": "left:63.06%; top:44.79%; width:35.97%; height:20.42%;"
+  },
+  "timer-dial-2s.png": {
+    "file": "timer-dial-2s.png",
+    "canvas": [
+      720,
+      960
+    ],
+    "trimmedPx": [
+      144,
+      144
+    ],
+    "left": 39.861,
+    "top": 48.75,
+    "width": 20.0,
+    "height": 15.0,
+    "style": "left:39.86%; top:48.75%; width:20.00%; height:15.00%;"
+  },
+  "timer-dial-4s.png": {
+    "file": "timer-dial-4s.png",
+    "canvas": [
+      720,
+      960
+    ],
+    "trimmedPx": [
+      144,
+      144
+    ],
+    "left": 39.861,
+    "top": 48.75,
+    "width": 20.0,
+    "height": 15.0,
+    "style": "left:39.86%; top:48.75%; width:20.00%; height:15.00%;"
+  },
+  "timer-dial-8s.png": {
+    "file": "timer-dial-8s.png",
+    "canvas": [
+      720,
+      960
+    ],
+    "trimmedPx": [
+      144,
+      144
+    ],
+    "left": 39.861,
+    "top": 48.75,
+    "width": 20.0,
+    "height": 15.0,
+    "style": "left:39.86%; top:48.75%; width:20.00%; height:15.00%;"
+  },
+  "timer-dial-16s.png": {
+    "file": "timer-dial-16s.png",
+    "canvas": [
+      720,
+      960
+    ],
+    "trimmedPx": [
+      144,
+      144
+    ],
+    "left": 39.861,
+    "top": 48.75,
+    "width": 20.0,
+    "height": 15.0,
+    "style": "left:39.86%; top:48.75%; width:20.00%; height:15.00%;"
+  }
+}

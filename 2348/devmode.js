@@ -40,299 +40,244 @@
 
   function getActiveContext() {
     if (clearScreen && clearScreen.classList.contains("active")) {
-      return {
-        mode: "card",
-        contextKey: "clear",
-        contextLabel: "クリア画面",
-        element: clearScreen.querySelector(".cover-frame")
-      };
+      return { mode: "card", contextKey: "clear", contextLabel: "クリア画面", element: clearScreen.querySelector(".cover-frame") };
     }
     if (modalBackdrop && !modalBackdrop.classList.contains("hidden")) {
       const title = (modalTitle && modalTitle.textContent.trim()) || "モーダル";
-      return {
-        mode: "card",
-        contextKey: `modal:${title}`,
-        contextLabel: `モーダル:${title}`,
-        element: modalBody
-      };
+      return { mode: "card", contextKey: `modal:${title}`, contextLabel: `モーダル:${title}`, element: modalBody };
     }
     if (titleScreen && titleScreen.classList.contains("active")) {
-      return {
-        mode: "card",
-        contextKey: "title",
-        contextLabel: "タイトル画面",
-        element: titleScreen.querySelector(".cover-frame")
-      };
+      return { mode: "card", contextKey: "title", contextLabel: "タイトル画面", element: titleScreen.querySelector(".cover-frame") };
     }
     const info = api.getRoomInfo();
-    return {
-      mode: "stage",
-      contextKey: `room:${info.index}`,
-      contextLabel: info.name,
-      element: document.getElementById(info.sceneId)
-    };
+    return { mode: "stage", contextKey: `room:${info.index}`, contextLabel: info.name, element: document.getElementById(info.sceneId) };
   }
 
-  function getStagePartBoxes(container) {
-    if (!container) return [];
-    const rect = container.getBoundingClientRect();
-    if (!rect.width || !rect.height) return [];
-    const nodes = container.querySelectorAll("[data-dev-id]");
+  function getStagePartBoxes(root) {
+    if (!root) return [];
+    const frameRect = stageOverlay.getBoundingClientRect();
+    if (!frameRect.width || !frameRect.height) return [];
     const boxes = [];
-    nodes.forEach((node) => {
-      const r = node.getBoundingClientRect();
-      if (!r.width || !r.height) return;
-      boxes.push({
-        id: node.dataset.devId,
-        label: node.dataset.devLabel || node.dataset.devId,
-        leftPct: ((r.left - rect.left) / rect.width) * 100,
-        topPct: ((r.top - rect.top) / rect.height) * 100,
-        widthPct: (r.width / rect.width) * 100,
-        heightPct: (r.height / rect.height) * 100
-      });
+    root.querySelectorAll("[data-dev-id]").forEach((node) => {
+      const rect = node.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const left = ((rect.left - frameRect.left) / frameRect.width) * 100;
+      const top = ((rect.top - frameRect.top) / frameRect.height) * 100;
+      const width = (rect.width / frameRect.width) * 100;
+      const height = (rect.height / frameRect.height) * 100;
+      boxes.push({ id: node.dataset.devId, label: node.dataset.devLabel || node.dataset.devId, left, top, width, height, area: width * height });
     });
     return boxes;
   }
 
-  function detectCardTarget(element, clientX, clientY) {
-    if (!element) return "画面内";
-    const prev = cardOverlay.style.pointerEvents;
+  function detectCardTargetLabel(clientX, clientY, rootEl) {
     cardOverlay.style.pointerEvents = "none";
-    const hit = document.elementFromPoint(clientX, clientY);
-    cardOverlay.style.pointerEvents = prev;
-    if (!hit || !element.contains(hit)) return "画面内";
-    const labeled = hit.closest("[data-dev-label], button, h1, h2, p, img, svg");
-    if (!labeled || !element.contains(labeled)) return "画面内";
-    if (labeled.dataset && labeled.dataset.devLabel) return labeled.dataset.devLabel;
-    const txt = (labeled.textContent || "").replace(/\s+/g, " ").trim();
-    if (labeled.tagName === "BUTTON") return txt ? `ボタン「${txt.slice(0, 14)}」` : "ボタン";
-    if (labeled.tagName === "IMG") return labeled.alt || "画像";
-    if (labeled.tagName === "SVG") return "SVG";
-    if (txt) return `「${txt.slice(0, 14)}」付近`;
-    return "画面内";
+    const under = document.elementFromPoint(clientX, clientY);
+    cardOverlay.style.pointerEvents = "auto";
+    if (!under || (rootEl && !rootEl.contains(under))) return "画面内";
+    const labeled = under.closest("[data-dev-label], [aria-label], button, img");
+    if (labeled) {
+      if (labeled.dataset && labeled.dataset.devLabel) return labeled.dataset.devLabel;
+      if (labeled.getAttribute("aria-label")) return labeled.getAttribute("aria-label");
+      if (labeled.tagName === "BUTTON") {
+        const txt = labeled.textContent.replace(/\s+/g, " ").trim().slice(0, 14);
+        if (txt) return `ボタン「${txt}」`;
+      }
+      if (labeled.tagName === "IMG") return labeled.alt || "画像";
+    }
+    const text = (under.textContent || "").replace(/\s+/g, " ").trim().slice(0, 14);
+    return text ? `「${text}」付近` : "画面内";
   }
 
-  function renderOverlay() {
+  function renderPinsInto(containerEl, contextKey) {
+    pins.forEach((pin, idx) => {
+      if (pin.contextKey !== contextKey) return;
+      const pinEl = document.createElement("div");
+      pinEl.className = "dev-pin";
+      pinEl.style.left = `${pin.xPct}%`;
+      pinEl.style.top = `${pin.yPct}%`;
+      pinEl.textContent = String(idx + 1);
+      containerEl.appendChild(pinEl);
+    });
+  }
+
+  function renderOverlays() {
     if (!enabled) {
       stageOverlay.classList.add("hidden");
       cardOverlay.classList.add("hidden");
-      panel.classList.remove("floating");
       return;
     }
-
     const ctx = getActiveContext();
+    panel.classList.toggle("floating-dock", ctx.mode === "card");
     if (ctx.mode === "stage") {
       cardOverlay.classList.add("hidden");
-      panel.classList.remove("floating");
       stageOverlay.classList.remove("hidden");
       stageOverlay.innerHTML = "";
-
-      const boxes = getStagePartBoxes(ctx.element);
-      boxes.forEach((b) => {
-        const boxEl = document.createElement("div");
-        boxEl.className = "dev-part-box";
-        boxEl.style.left = `${b.leftPct}%`;
-        boxEl.style.top = `${b.topPct}%`;
-        boxEl.style.width = `${b.widthPct}%`;
-        boxEl.style.height = `${b.heightPct}%`;
-        boxEl.innerHTML = `<span class="dev-part-tag">[${b.id}] ${b.label}</span>`;
-        stageOverlay.appendChild(boxEl);
+      getStagePartBoxes(ctx.element).forEach((box) => {
+        const el = document.createElement("div");
+        el.className = "dev-box";
+        el.style.left = `${box.left}%`;
+        el.style.top = `${box.top}%`;
+        el.style.width = `${box.width}%`;
+        el.style.height = `${box.height}%`;
+        const tag = document.createElement("span");
+        tag.className = "dev-box-tag";
+        tag.textContent = `[${box.id}] ${box.label}`;
+        el.appendChild(tag);
+        stageOverlay.appendChild(el);
       });
-
-      pins
-        .filter((p) => p.contextKey === ctx.contextKey)
-        .forEach((p) => {
-          const pinEl = document.createElement("div");
-          pinEl.className = "dev-pin";
-          pinEl.style.left = `${p.xPct}%`;
-          pinEl.style.top = `${p.yPct}%`;
-          pinEl.textContent = String(p.id);
-          stageOverlay.appendChild(pinEl);
-        });
+      renderPinsInto(stageOverlay, ctx.contextKey);
     } else {
       stageOverlay.classList.add("hidden");
-      panel.classList.add("floating");
-
-      if (!ctx.element) {
-        cardOverlay.classList.add("hidden");
-        return;
-      }
+      if (!ctx.element) { cardOverlay.classList.add("hidden"); return; }
       const rect = ctx.element.getBoundingClientRect();
+      if (!rect.width || !rect.height) { cardOverlay.classList.add("hidden"); return; }
       cardOverlay.classList.remove("hidden");
       cardOverlay.style.left = `${rect.left}px`;
       cardOverlay.style.top = `${rect.top}px`;
       cardOverlay.style.width = `${rect.width}px`;
       cardOverlay.style.height = `${rect.height}px`;
-      cardOverlay.innerHTML = `<div class="dev-card-banner">DEV PIN: ${ctx.contextLabel}（クリックでピン設置）</div>`;
-
-      pins
-        .filter((p) => p.contextKey === ctx.contextKey)
-        .forEach((p) => {
-          const pinEl = document.createElement("div");
-          pinEl.className = "dev-pin";
-          pinEl.style.left = `${p.xPct}%`;
-          pinEl.style.top = `${p.yPct}%`;
-          pinEl.textContent = String(p.id);
-          cardOverlay.appendChild(pinEl);
-        });
+      cardOverlay.innerHTML = "";
+      renderPinsInto(cardOverlay, ctx.contextKey);
     }
   }
 
   function renderPinList() {
     if (pins.length === 0) {
-      pinListEl.innerHTML =
-        '<p class="dev-empty-hint">画面の気になる場所をクリックすると番号ピンと座標が記録されます。</p>';
+      const ctx = getActiveContext();
+      pinListEl.innerHTML = `<p class="dev-empty-hint">現在【${ctx.contextLabel}】を編集中。気になる場所をクリックすると番号ピンが立ちます。</p>`;
       return;
     }
-
-    pinListEl.innerHTML = pins
-      .map(
-        (p) => `
-      <div class="dev-pin-row" data-pin-id="${p.id}">
-        <span class="dev-pin-num">${p.id}</span>
-        <div class="dev-pin-meta">
-          <div class="dev-pin-where">[${p.contextLabel}] ${p.partText} (${p.coordText})</div>
-          <input class="dev-pin-input" type="text" placeholder="ここをどう直したいか入力…" value="${p.note.replace(/"/g, "&quot;")}" data-pin-input="${p.id}" />
-        </div>
-        <button class="dev-pin-del" type="button" title="削除" data-pin-del="${p.id}">✕</button>
-      </div>
-    `
-      )
-      .join("");
-
-    pinListEl.querySelectorAll("[data-pin-input]").forEach((input) => {
-      input.addEventListener("input", () => {
-        const id = Number(input.dataset.pinInput);
-        const found = pins.find((p) => p.id === id);
-        if (found) found.note = input.value;
-      });
-    });
-
-    pinListEl.querySelectorAll("[data-pin-del]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const id = Number(btn.dataset.pinDel);
-        pins = pins.filter((p) => p.id !== id);
-        renderOverlay();
+    pinListEl.innerHTML = "";
+    pins.forEach((pin, idx) => {
+      const row = document.createElement("div");
+      row.className = "dev-pin-row";
+      const badge = document.createElement("span");
+      badge.className = "dev-pin-badge";
+      badge.textContent = String(idx + 1);
+      const meta = document.createElement("span");
+      meta.className = "dev-pin-meta";
+      meta.textContent = `${pin.partText} (${pin.coordText})`;
+      const input = document.createElement("input");
+      input.type = "text";
+      input.className = "dev-pin-input";
+      input.placeholder = "どう変えたいかメモ";
+      input.value = pin.note;
+      input.addEventListener("input", (e) => { pin.note = e.target.value; });
+      const delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "dev-pin-del";
+      delBtn.textContent = "✕";
+      delBtn.addEventListener("click", () => {
+        pins = pins.filter((p) => p.id !== pin.id);
+        renderOverlays();
         renderPinList();
       });
+      row.append(badge, meta, input, delBtn);
+      pinListEl.appendChild(row);
     });
   }
 
-  function addPinAndFocus(pinData) {
-    pins.push(pinData);
-    renderOverlay();
-    renderPinList();
-    const input = pinListEl.querySelector(`[data-pin-input="${pinData.id}"]`);
-    if (input) input.focus();
-  }
-
-  stageOverlay.addEventListener("click", (e) => {
-    if (!enabled) return;
-    const rect = stageOverlay.getBoundingClientRect();
-    const xPct = ((e.clientX - rect.left) / rect.width) * 100;
-    const yPct = ((e.clientY - rect.top) / rect.height) * 100;
-    const ctx = getActiveContext();
-    const boxes = getStagePartBoxes(ctx.element);
-    const hit = boxes.find(
-      (b) => xPct >= b.leftPct && xPct <= b.leftPct + b.widthPct && yPct >= b.topPct && yPct <= b.topPct + b.heightPct
-    );
-    addPinAndFocus({
-      id: nextPinSeq++,
-      contextKey: ctx.contextKey,
-      contextLabel: ctx.contextLabel,
-      xPct,
-      yPct,
-      coordText: `${Math.round(xPct)}%, ${Math.round(yPct)}%`,
-      partText: hit ? `[${hit.id}]${hit.label}` : "背景",
-      note: ""
-    });
-  });
-
-  cardOverlay.addEventListener("click", (e) => {
-    if (!enabled) return;
-    const rect = cardOverlay.getBoundingClientRect();
-    const xPct = ((e.clientX - rect.left) / rect.width) * 100;
-    const yPct = ((e.clientY - rect.top) / rect.height) * 100;
-    const ctx = getActiveContext();
-    const partText = detectCardTarget(ctx.element, e.clientX, e.clientY);
-    addPinAndFocus({
-      id: nextPinSeq++,
-      contextKey: ctx.contextKey,
-      contextLabel: ctx.contextLabel,
-      xPct,
-      yPct,
-      coordText: `${Math.round(xPct)}%, ${Math.round(yPct)}%`,
-      partText,
-      note: ""
-    });
-  });
-
-  function setEnabled(next) {
-    enabled = next;
+  function toggleDevMode(forceState) {
+    enabled = typeof forceState === "boolean" ? forceState : !enabled;
+    document.body.classList.toggle("dev-mode-on", enabled);
     if (btnDevHeader) btnDevHeader.classList.toggle("active", enabled);
     floatBtn.classList.toggle("active", enabled);
     floatBtn.textContent = enabled ? "DEV ON" : "DEV";
     panel.classList.toggle("hidden", !enabled);
     feedbackEl.textContent = "";
-    renderOverlay();
+    if (enabled) {
+      requestAnimationFrame(() => { renderOverlays(); renderPinList(); });
+    } else {
+      panel.classList.remove("floating-dock");
+      stageOverlay.classList.add("hidden");
+      cardOverlay.classList.add("hidden");
+    }
   }
 
-  if (btnDevHeader) btnDevHeader.addEventListener("click", () => setEnabled(!enabled));
-  floatBtn.addEventListener("click", () => setEnabled(!enabled));
-
-  btnClearPins.addEventListener("click", () => {
-    pins = [];
-    nextPinSeq = 1;
+  stageOverlay.addEventListener("click", (e) => {
+    if (!enabled) return;
+    const ctx = getActiveContext();
+    if (ctx.mode !== "stage") return;
+    const rect = stageOverlay.getBoundingClientRect();
+    const xPct = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+    const yPct = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+    const hits = getStagePartBoxes(ctx.element)
+      .filter((b) => xPct >= b.left && xPct <= b.left + b.width && yPct >= b.top && yPct <= b.top + b.height)
+      .sort((a, b) => a.area - b.area);
+    pins.push({
+      id: nextPinSeq++, contextKey: ctx.contextKey, contextLabel: ctx.contextLabel,
+      xPct, yPct, coordText: `${Math.round(xPct)}%, ${Math.round(yPct)}%`,
+      partText: hits.length > 0 ? `[${hits[0].id}]${hits[0].label}` : "背景", note: ""
+    });
     feedbackEl.textContent = "";
-    renderOverlay();
+    renderOverlays();
     renderPinList();
   });
 
-  btnCopyNotes.addEventListener("click", async () => {
-    if (pins.length === 0) {
-      feedbackEl.textContent = "先に画面をクリックしてピンを1つ以上置いてください。";
-      return;
-    }
-    const lines = [`【修正指示：${api.gameTitle}】`];
-    pins.forEach((p, idx) => {
-      const note = p.note.trim() || "（内容未入力）";
-      lines.push(`${idx + 1}. [${p.contextLabel}] ${p.partText} (${p.coordText}) → ${note}`);
+  cardOverlay.addEventListener("click", (e) => {
+    if (!enabled) return;
+    const ctx = getActiveContext();
+    if (ctx.mode !== "card") return;
+    const rect = cardOverlay.getBoundingClientRect();
+    const xPct = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+    const yPct = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+    pins.push({
+      id: nextPinSeq++, contextKey: ctx.contextKey, contextLabel: ctx.contextLabel,
+      xPct, yPct, coordText: `${Math.round(xPct)}%, ${Math.round(yPct)}%`,
+      partText: detectCardTargetLabel(e.clientX, e.clientY, ctx.element), note: ""
     });
+    feedbackEl.textContent = "";
+    renderOverlays();
+    renderPinList();
+  });
+
+  if (btnDevHeader) btnDevHeader.addEventListener("click", () => toggleDevMode());
+  floatBtn.addEventListener("click", () => toggleDevMode());
+  btnClearPins.addEventListener("click", () => {
+    pins = [];
+    feedbackEl.textContent = "ピンをすべて消去しました。";
+    renderOverlays();
+    renderPinList();
+  });
+  btnCopyNotes.addEventListener("click", async () => {
+    const ctx = getActiveContext();
+    const lines = pins.length
+      ? [`【修正指示：${api.gameTitle}】`, ...pins.map((p, i) => `${i + 1}. [${p.contextLabel}] ${p.partText} (${p.coordText}) → ${p.note.trim() || "（内容未入力）"}`)]
+      : [`【修正指示：${api.gameTitle} / ${ctx.contextLabel}】`];
     const text = lines.join("\n");
     try {
       await navigator.clipboard.writeText(text);
-      feedbackEl.textContent = "修正指示プロンプトをコピーしました！そのままチャットに貼れます。";
+      feedbackEl.textContent = "修正指示プロンプトをコピーしました。";
     } catch (_) {
       feedbackEl.textContent = text;
     }
   });
 
-  // クイックテストボタン
   const qSafe = document.getElementById("dev-q-safelight");
   const qItems = document.getElementById("dev-q-items");
   const qPhoto = document.getElementById("dev-q-photo");
   const qSound = document.getElementById("dev-q-sound");
   const qClear = document.getElementById("dev-q-clear");
-
   if (qSafe) qSafe.addEventListener("click", () => api.toggleSafelight());
   if (qItems) qItems.addEventListener("click", () => api.grantMaterials());
   if (qPhoto) qPhoto.addEventListener("click", () => api.grantDevelopedPhoto());
   if (qSound) qSound.addEventListener("click", () => api.openSoundTest());
   if (qClear) qClear.addEventListener("click", () => api.showClearScreen());
 
-  const scheduleSync = () => {
-    if (enabled) requestAnimationFrame(renderOverlay);
+  const syncSoon = () => {
+    if (!enabled) return;
+    requestAnimationFrame(() => { renderOverlays(); if (pins.length === 0) renderPinList(); });
   };
-  const mo = new MutationObserver(scheduleSync);
-  [titleScreen, clearScreen, modalBackdrop, document.getElementById("stage-frame")].forEach((el) => {
-    if (el) mo.observe(el, { attributes: true, subtree: true, attributeFilter: ["class", "style"] });
+  const mo = new MutationObserver(syncSoon);
+  [titleScreen, clearScreen, modalBackdrop, modalBody].forEach((el) => {
+    if (el) mo.observe(el, { attributes: true, attributeFilter: ["class"], childList: true });
   });
-  window.addEventListener("resize", scheduleSync);
-  window.addEventListener("scroll", scheduleSync, true);
-  window.addEventListener("keydown", (e) => {
-    if (e.key === "d" && (e.ctrlKey || e.metaKey) && e.shiftKey) {
-      e.preventDefault();
-      setEnabled(!enabled);
-    }
-  });
+  window.addEventListener("game:rendered", syncSoon);
+  window.addEventListener("resize", syncSoon);
+  window.addEventListener("scroll", syncSoon, true);
+
+  if (new URLSearchParams(window.location.search).get("dev") === "1") {
+    toggleDevMode(true);
+  }
 })();
