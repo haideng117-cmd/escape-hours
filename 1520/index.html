@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>PM 3:20 の天文台ドーム</title>
+  <meta name="description" content="午後3時20分、傾いた光条が金属ドームに落ちる静かな天文台からの短編脱出ゲーム。" />
+  <meta name="theme-color" content="#0b0d10" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ESCAPE HOURS" />
+  <meta property="og:title" content="PM 3:20 の天文台ドーム" />
+  <meta property="og:description" content="午後3時20分、太陽黒点観測を終えた古い天文台ドームからの短編脱出ゲーム（3〜5分）。" />
+  <meta property="og:url" content="https://escape-hours.ellan-hub.workers.dev/1520/" />
+  <meta property="og:image" content="https://escape-hours.ellan-hub.workers.dev/1520/assets/ogp.jpg?v=1" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:alt" content="PM 3:20 の天文台ドーム — 短編脱出ゲーム" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="PM 3:20 の天文台ドーム" />
+  <meta name="twitter:description" content="午後3時20分、太陽黒点観測を終えた古い天文台ドームからの短編脱出ゲーム（3〜5分）。" />
+  <meta name="twitter:image" content="https://escape-hours.ellan-hub.workers.dev/1520/assets/ogp.jpg?v=1" />
+  <link rel="stylesheet" href="style.css?v=7" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- ========== タイトル画面（スマホ縦 3:4 フルアート） ========== -->
+    <section id="title-screen" class="overlay-screen active" aria-label="タイトル画面">
+      <div class="cover-frame">
+        <img class="cover-image" src="assets/title-bg.jpg?v=7" alt="PM 3:20 の天文台ドーム" draggable="false" />
+        <div class="cover-vignette" aria-hidden="true"></div>
+        <button id="btn-title-mute" class="cover-mute-btn" type="button" aria-label="音声切替">音 ON</button>
+
+        <div class="cover-top">
+          <p class="cover-time">PM 03:20 &nbsp;·&nbsp; OBSERVATORY DOME</p>
+          <h1 class="cover-title">PM 3:20 の<br />天文台ドーム</h1>
+        </div>
+
+        <div class="cover-bottom">
+          <p class="cover-lead">
+            太陽黒点観測を終えたばかりの古い天文台ドーム。<br />
+            傾いた午後の光条が床に落ち、主扉の安全ロックが閉じたままだった。
+          </p>
+          <div class="cover-actions">
+            <button id="btn-start" class="minimal-btn primary" type="button">はじめる</button>
+            <button id="btn-continue" class="minimal-btn hidden" type="button">つづきから</button>
+          </div>
+          <p class="cover-footnote">3–5 MIN &nbsp;·&nbsp; AUTO SAVE</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== ゲーム本編（スマホ縦 3:4 最適化） ========== -->
+    <main id="game-screen" class="game-container" aria-label="ゲーム画面">
+      <header class="top-bar">
+        <div class="top-left">
+          <span id="room-index" class="room-index">01</span>
+          <span id="room-label" class="room-name">ドーム中央・赤道儀</span>
+        </div>
+        <div class="top-actions">
+          <span id="timer-display" class="timer-display">00:00</span>
+          <button id="btn-dev" class="text-btn dev-toggle-btn hidden" type="button" title="開発モード">DEV</button>
+          <button id="btn-hint" class="text-btn" type="button">ヒント</button>
+          <button id="btn-mute" class="text-btn" type="button" aria-label="音声切替">音 ON</button>
+          <button id="btn-menu" class="text-btn" type="button">メニュー</button>
+        </div>
+      </header>
+
+      <section class="stage-wrapper" id="stage-wrapper">
+        <div id="stage-frame" class="stage-frame">
+          <!-- 視点0：ドーム中央・赤道儀（操作箇所6つ → 極細コーナーブラケット） -->
+          <div id="scene-dome" class="scene-layer active" role="region" aria-label="ドーム中央・赤道儀">
+            <img id="img-scene-dome" class="scene-img" src="assets/scene-dome-open.jpg?v=7" alt="ドーム中央・赤道儀" draggable="false" />
+            <img id="layer-dome-polarizer" class="scene-patch" src="assets/layers/layer-dome-polarizer.png?v=7" alt=""
+              style="left:18.47%; top:69.79%; width:11.81%; height:4.38%;" draggable="false" aria-hidden="true" />
+            <button class="hotspot guide-corner" type="button" data-action="eyepiece" data-dev-id="O4" data-dev-label="望遠鏡の接眼部"
+              style="left:12%; top:46%; width:17%; height:14%;" aria-label="望遠鏡の接眼部（アイピース）"></button>
+            <button class="hotspot guide-corner" type="button" data-action="filterCase" data-dev-id="O6" data-dev-label="丸椅子の上のフィルターケース"
+              style="left:15%; top:65%; width:16%; height:11%;" aria-label="丸椅子の上の偏光フィルターケース"></button>
+            <button class="hotspot guide-corner" type="button" data-action="equatorial" data-dev-id="O1" data-dev-label="赤道儀・目盛環"
+              style="left:44%; top:52%; width:12%; height:10%;" aria-label="赤道儀の目盛環"></button>
+            <button class="hotspot guide-corner" type="button" data-action="weights" data-dev-id="O5" data-dev-label="バランスウェイト軸"
+              style="left:57%; top:34%; width:25%; height:10%;" aria-label="バランスウェイト軸"></button>
+            <button class="hotspot guide-corner" type="button" data-action="clock" data-dev-id="O2" data-dev-label="壁掛け時計"
+              style="left:82%; top:26%; width:16%; height:15%;" aria-label="壁掛け時計"></button>
+            <button class="hotspot guide-corner" type="button" data-action="slit" data-dev-id="O3" data-dev-label="ドームスリット"
+              style="left:51%; top:1%; width:23%; height:29%;" aria-label="ドームスリット"></button>
+          </div>
+
+          <!-- 視点1：観測机・天球図・保管ラック（操作箇所3つ → 極細コーナーブラケット） -->
+          <div id="scene-desk" class="scene-layer" role="region" aria-label="観測机・保管ラック">
+            <img id="img-scene-desk" class="scene-img" src="assets/scene-desk.jpg?v=7" alt="観測机・保管ラック" draggable="false" />
+            <button class="hotspot guide-corner" type="button" data-action="starchart" data-dev-id="K3" data-dev-label="天球図"
+              style="left:27%; top:12%; width:46%; height:26%;" aria-label="壁の天球図"></button>
+            <button class="hotspot guide-corner" type="button" data-action="glass" data-dev-id="K1" data-dev-label="ガラス天板"
+              style="left:35%; top:55%; width:30%; height:10%;" aria-label="ガラス天板の下の運用規定"></button>
+            <button class="hotspot guide-corner" type="button" data-action="rack" data-dev-id="K4" data-dev-label="ウェイト保管ラック"
+              style="left:45%; top:71%; width:40%; height:20%;" aria-label="ウェイト保管ラック"></button>
+          </div>
+
+          <!-- 視点2：主扉・スリットレバー盤・黒点スケッチ（操作箇所3つ → 極細コーナーブラケット） -->
+          <div id="scene-door" class="scene-layer" role="region" aria-label="主扉・観測記録">
+            <img id="img-scene-door" class="scene-img" src="assets/scene-door.jpg?v=7" alt="主扉・スリットレバー盤" draggable="false" />
+            <img id="door-lamp-bal" class="scene-patch hidden" src="assets/parts/part-door-lamp-bal-green.png?v=7" alt=""
+              style="left:59.72%; top:13.44%; width:4.17%; height:3.12%;" draggable="false" aria-hidden="true" />
+            <img id="door-lamp-park" class="scene-patch hidden" src="assets/parts/part-door-lamp-park-green.png?v=7" alt=""
+              style="left:67.64%; top:13.23%; width:4.17%; height:3.12%;" draggable="false" aria-hidden="true" />
+            <button class="hotspot guide-corner" type="button" data-action="sunspotBoard" data-dev-id="D3" data-dev-label="黒点スケッチボード"
+              style="left:16%; top:26%; width:21%; height:22%;" aria-label="太陽黒点スケッチの観測記録"></button>
+            <button class="hotspot guide-corner" type="button" data-action="lever" data-dev-id="D1" data-dev-label="スリット開閉レバー盤"
+              style="left:14%; top:49%; width:25%; height:27%;" aria-label="スリット開閉レバー盤"></button>
+            <button class="hotspot guide-corner" type="button" data-action="door" data-dev-id="D2" data-dev-label="鉄の主扉"
+              style="left:47%; top:21%; width:46%; height:70%;" aria-label="鉄の主扉"></button>
+            <span id="door-lamp-flash" class="lamp-flash hidden" style="left:69.7%; top:14.8%;" aria-hidden="true"></span>
+          </div>
+
+          <!-- ステージ内シームレス拡大ビュー（3:4フル表示） -->
+          <div id="stage-zoom" class="stage-zoom hidden" role="region" aria-label="拡大表示">
+            <div id="stage-zoom-content" class="stage-zoom-content"></div>
+          </div>
+
+          <!-- 開発モード用オーバーレイ -->
+          <div id="dev-overlay" class="dev-overlay hidden" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <!-- ステージ外ナビゲーション（片手親指操作バー） -->
+      <nav class="stage-nav" id="stage-nav" aria-label="視点切替">
+        <div id="nav-rooms" class="nav-rooms">
+          <button id="nav-left" class="nav-arrow left" type="button" aria-label="左を見る">‹</button>
+          <div class="room-dots" id="room-dots" aria-hidden="true">
+            <span class="dot active" data-room="0"></span>
+            <span class="dot" data-room="1"></span>
+            <span class="dot" data-room="2"></span>
+          </div>
+          <button id="nav-right" class="nav-arrow right" type="button" aria-label="右を見る">›</button>
+        </div>
+        <button id="stage-zoom-close-bar" class="zoom-back-bar" type="button" aria-label="拡大を閉じる">‹ 戻る</button>
+      </nav>
+
+      <!-- メッセージログ -->
+      <section class="message-box" aria-live="polite">
+        <p id="message-text">午後3時20分の天文台ドーム。スリットが開いたまま、主扉の安全ロックが掛かっている。</p>
+      </section>
+
+      <!-- インベントリ（透過 RGBA PNG アイコン） -->
+      <section class="inventory-bar" aria-label="持ち物">
+        <div id="inventory-slots" class="inventory-slots"></div>
+      </section>
+
+      <!-- 開発モードパネル -->
+      <aside id="dev-panel" class="dev-panel hidden" aria-label="開発モードパネル">
+        <div class="dev-panel-head">
+          <span class="dev-title">DEV MODE — クリックでピン設置</span>
+          <div class="dev-head-actions">
+            <button id="dev-clear-pins" class="dev-mini-btn" type="button">消去</button>
+            <button id="dev-copy-notes" class="dev-mini-btn primary" type="button">指示文コピー</button>
+          </div>
+        </div>
+        <div id="dev-quick-actions" class="dev-quick-actions"></div>
+        <div id="dev-pin-list" class="dev-pin-list">
+          <p class="dev-empty">画面の気になる場所をクリックしてコメントを残せます。</p>
+        </div>
+        <p id="dev-copy-feedback" class="dev-copy-feedback"></p>
+      </aside>
+    </main>
+
+    <!-- ========== クリア画面 ========== -->
+    <section id="clear-screen" class="overlay-screen" aria-label="脱出成功画面">
+      <div class="cover-frame clear-cover">
+        <img class="cover-image clear-bg-img" src="assets/scene-dome-closed.jpg?v=7" alt="" draggable="false" />
+        <div class="cover-vignette clear-vignette" aria-hidden="true"></div>
+        <div class="clear-content">
+          <p class="cover-time">ESCAPED</p>
+          <h2 class="clear-title">鉄の主扉が開いた。</h2>
+          <p class="clear-story">
+            鏡筒を収め、スリットを閉じた静かなドーム。<br />
+            緑に転じた安全灯を背に重い扉を押し開けると、<br />
+            午後の乾いた風が階段の下から吹き抜けていた——。
+          </p>
+          <div class="clear-stats">
+            <div class="stat-item">
+              <span class="stat-label">TIME</span>
+              <strong id="clear-time">00:00</strong>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-label">HINT</span>
+              <strong id="clear-hints">0</strong>
+            </div>
+          </div>
+          <div class="cover-actions">
+            <button id="btn-share" class="minimal-btn primary" type="button">結果をコピー</button>
+            <button id="btn-replay" class="minimal-btn" type="button">もう一度遊ぶ</button>
+          </div>
+          <p id="share-feedback" class="share-feedback"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 汎用モーダル -->
+    <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 id="modal-title"></h3>
+          <button id="modal-close" class="modal-close-btn" type="button" aria-label="閉じる">✕</button>
+        </div>
+        <div id="modal-body" class="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- スマホ横向きガード -->
+    <div id="landscape-guard" class="landscape-guard" aria-hidden="true">
+      <p>縦画面でプレイしてください</p>
+    </div>
+  </div>
+
+  <script src="sound.js?v=7"></script>
+  <script src="game.js?v=7"></script>
+  <script src="devmode.js?v=7"></script>
+</body>
+</html>

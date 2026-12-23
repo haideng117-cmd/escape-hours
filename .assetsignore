@@ -17,6 +17,6 @@ PLAYBOOK.md
 .DS_Store
 .npmrc
 # Unpublished drafts & internal design notes
-1520
 1802
+dashboard
 **/design*.md

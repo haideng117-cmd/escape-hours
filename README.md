@@ -4,6 +4,7 @@
 
 ## 収録タイトル
 
+- **15:20**: [PM 3:20 の天文台ドーム](./1520/) — 太陽黒点観測を終えた古い金属ドームからの短編脱出ゲーム（3〜5分）
 - **08:05**: [AM 8:05 の放送室](./0805/) — 朝の光がブラインド越しに差す防音スタジオからの短編脱出ゲーム（3〜5分）
 - **14:10**: [PM 2:10 の地下閉架書庫](./1410/) — 移動書架とカード目録に囲まれた大学図書館の地下閉架書庫からの短編脱出ゲーム（3〜5分）
 - **16:45**: [PM 4:45 の理科準備室](./1645/) — 西日の差し込む旧校舎の理科準備室からの短編脱出ゲーム（3〜5分）
@@ -28,6 +29,7 @@ python -m http.server 8765
 ## デプロイ（Cloudflare Workers / Pages）
 
 - 公開URL: https://escape-hours.ellan-hub.workers.dev/
+- 15:20（天文台ドーム）: https://escape-hours.ellan-hub.workers.dev/1520/
 - 08:05（放送室）: https://escape-hours.ellan-hub.workers.dev/0805/
 - 14:10（地下閉架書庫）: https://escape-hours.ellan-hub.workers.dev/1410/
 - 16:45（理科準備室）: https://escape-hours.ellan-hub.workers.dev/1645/
