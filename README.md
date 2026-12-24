@@ -4,6 +4,7 @@
 
 ## 収録タイトル
 
+- **18:02**: [PM 6:02 の駅員室](./1802/) — 夕暮れの小さな駅の信号扱所・通票鎖錠と電気鎖錠からの短編脱出ゲーム（3〜5分）
 - **06:35**: [AM 6:35 のからくり茶室](./0635/) — 凍る雪見障子と銅火鉢が対比する三英傑のからくり茶室からの短編脱出ゲーム（4〜5分）
 - **15:20**: [PM 3:20 の天文台ドーム](./1520/) — 太陽黒点観測を終えた古い金属ドームからの短編脱出ゲーム（3〜5分）
 - **08:05**: [AM 8:05 の放送室](./0805/) — 朝の光がブラインド越しに差す防音スタジオからの短編脱出ゲーム（3〜5分）
@@ -30,6 +31,7 @@ python -m http.server 8765
 ## デプロイ（Cloudflare Workers / Pages）
 
 - 公開URL: https://escape-hours.ellan-hub.workers.dev/
+- 18:02（駅員室）: https://escape-hours.ellan-hub.workers.dev/1802/
 - 06:35（からくり茶室）: https://escape-hours.ellan-hub.workers.dev/0635/
 - 15:20（天文台ドーム）: https://escape-hours.ellan-hub.workers.dev/1520/
 - 08:05（放送室）: https://escape-hours.ellan-hub.workers.dev/0805/

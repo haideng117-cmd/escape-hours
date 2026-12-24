@@ -1,0 +1,128 @@
+{
+  "layer-drawer-tablet.png": {
+    "file": "layer-drawer-tablet.png",
+    "source": "layer-drawer-tablet.png",
+    "canvas": [
+      720,
+      960
+    ],
+    "trimmedPx": [
+      229,
+      244
+    ],
+    "bytes": 99584,
+    "left": 14.583,
+    "top": 39.062,
+    "width": 31.806,
+    "height": 25.417,
+    "style": "left:14.58%; top:39.06%; width:31.81%; height:25.42%;"
+  },
+  "layer-drawer-mirror.png": {
+    "file": "layer-drawer-mirror.png",
+    "source": "layer-drawer-mirror.png",
+    "canvas": [
+      720,
+      960
+    ],
+    "trimmedPx": [
+      230,
+      598
+    ],
+    "bytes": 85162,
+    "left": 58.056,
+    "top": 21.354,
+    "width": 31.944,
+    "height": 62.292,
+    "style": "left:58.06%; top:21.35%; width:31.94%; height:62.29%;"
+  },
+  "layer-toolbox-punch.png": {
+    "file": "layer-toolbox-punch.png",
+    "source": "layer-toolbox-punch.png",
+    "canvas": [
+      720,
+      960
+    ],
+    "trimmedPx": [
+      306,
+      131
+    ],
+    "bytes": 36284,
+    "left": 29.028,
+    "top": 62.708,
+    "width": 42.5,
+    "height": 13.646,
+    "style": "left:29.03%; top:62.71%; width:42.50%; height:13.65%;"
+  },
+  "layer-keybox-key.png": {
+    "file": "layer-keybox-key.png",
+    "source": "layer-keybox-key.png",
+    "canvas": [
+      720,
+      960
+    ],
+    "trimmedPx": [
+      61,
+      168
+    ],
+    "bytes": 14901,
+    "left": 47.639,
+    "top": 51.458,
+    "width": 8.472,
+    "height": 17.5,
+    "style": "left:47.64%; top:51.46%; width:8.47%; height:17.50%;"
+  },
+  "layer-tablet-in-slot.png": {
+    "file": "layer-tablet-in-slot.png",
+    "source": "layer-tablet-in-slot.png",
+    "canvas": [
+      720,
+      960
+    ],
+    "trimmedPx": [
+      50,
+      271
+    ],
+    "bytes": 24526,
+    "left": 46.528,
+    "top": 21.667,
+    "width": 6.944,
+    "height": 28.229,
+    "style": "left:46.53%; top:21.67%; width:6.94%; height:28.23%;"
+  },
+  "layer-panel-tablet-inserted.png": {
+    "file": "layer-panel-tablet-inserted.png",
+    "source": "zoom-panel-4.jpg (slot diff)",
+    "canvas": [
+      720,
+      960
+    ],
+    "trimmedPx": [
+      46,
+      72
+    ],
+    "bytes": 6243,
+    "left": 73.889,
+    "top": 38.75,
+    "width": 6.389,
+    "height": 7.5,
+    "style": "left:73.89%; top:38.75%; width:6.39%; height:7.50%;"
+  },
+  "layer-gauge-plate.png": {
+    "file": "layer-gauge-plate.png",
+    "source": "layer-gauge-plate.png",
+    "canvas": [
+      720,
+      960
+    ],
+    "trimmedPx": [
+      355,
+      222
+    ],
+    "bytes": 160181,
+    "left": 24.722,
+    "top": 15.833,
+    "width": 49.306,
+    "height": 23.125,
+    "style": "left:24.72%; top:15.83%; width:49.31%; height:23.12%;"
+  }
+}
