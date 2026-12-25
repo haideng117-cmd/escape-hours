@@ -22,6 +22,9 @@
 /1802/assets/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
 
+/2125/assets/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
 /2348/assets/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
 

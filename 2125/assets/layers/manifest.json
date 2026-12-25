@@ -1,0 +1,128 @@
+{
+  "layer-scene-tree-walnut.png": {
+    "file": "layer-scene-tree-walnut.png",
+    "source": "layer-scene-tree-walnut.png",
+    "canvas": [
+      720,
+      960
+    ],
+    "trimmedPx": [
+      70,
+      101
+    ],
+    "bytes": 17264,
+    "left": 45.139,
+    "top": 38.229,
+    "width": 9.722,
+    "height": 10.521,
+    "style": "left:45.14%; top:38.23%; width:9.72%; height:10.52%;"
+  },
+  "layer-zoom-tree-walnut.png": {
+    "file": "layer-zoom-tree-walnut.png",
+    "source": "layer-zoom-tree-walnut.png",
+    "canvas": [
+      720,
+      960
+    ],
+    "trimmedPx": [
+      100,
+      147
+    ],
+    "bytes": 34390,
+    "left": 43.056,
+    "top": 34.271,
+    "width": 13.889,
+    "height": 15.313,
+    "style": "left:43.06%; top:34.27%; width:13.89%; height:15.31%;"
+  },
+  "layer-clock-pendulum.png": {
+    "file": "layer-clock-pendulum.png",
+    "source": "layer-clock-pendulum.png",
+    "canvas": [
+      720,
+      960
+    ],
+    "trimmedPx": [
+      112,
+      153
+    ],
+    "bytes": 15258,
+    "left": 42.222,
+    "top": 76.562,
+    "width": 15.556,
+    "height": 15.937,
+    "style": "left:42.22%; top:76.56%; width:15.56%; height:15.94%;"
+  },
+  "layer-clock-key.png": {
+    "file": "layer-clock-key.png",
+    "source": "layer-clock-key.png",
+    "canvas": [
+      720,
+      960
+    ],
+    "trimmedPx": [
+      52,
+      65
+    ],
+    "bytes": 5524,
+    "left": 73.472,
+    "top": 52.604,
+    "width": 7.222,
+    "height": 6.771,
+    "style": "left:73.47%; top:52.60%; width:7.22%; height:6.77%;"
+  },
+  "layer-santa-musickey.png": {
+    "file": "layer-santa-musickey.png",
+    "source": "layer-santa-musickey.png",
+    "canvas": [
+      720,
+      960
+    ],
+    "trimmedPx": [
+      119,
+      255
+    ],
+    "bytes": 26679,
+    "left": 55.972,
+    "top": 44.167,
+    "width": 16.528,
+    "height": 26.562,
+    "style": "left:55.97%; top:44.17%; width:16.53%; height:26.56%;"
+  },
+  "layer-musicbox-key.png": {
+    "file": "layer-musicbox-key.png",
+    "source": "layer-musicbox-key.png",
+    "canvas": [
+      720,
+      960
+    ],
+    "trimmedPx": [
+      79,
+      59
+    ],
+    "bytes": 6158,
+    "left": 79.028,
+    "top": 45.938,
+    "width": 10.972,
+    "height": 6.146,
+    "style": "left:79.03%; top:45.94%; width:10.97%; height:6.15%;"
+  },
+  "layer-board-candle.png": {
+    "file": "layer-board-candle.png",
+    "source": "layer-board-candle.png",
+    "canvas": [
+      720,
+      960
+    ],
+    "trimmedPx": [
+      60,
+      43
+    ],
+    "bytes": 3553,
+    "left": 45.833,
+    "top": 69.479,
+    "width": 8.333,
+    "height": 4.479,
+    "style": "left:45.83%; top:69.48%; width:8.33%; height:4.48%;"
+  }
+}
