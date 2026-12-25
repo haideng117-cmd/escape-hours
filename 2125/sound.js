@@ -1,4 +1,4 @@
-// Lyria 4 専用BGM ＋ オルゴール特別演出ループ ＋ 実録音MP3（Web Audio GainNode / AudioBuffer ゼロ遅延SE） — 21:25 イルミ温室
+// Lyria 4 専用BGM ＋ オルゴール特別演出ループ ＋ 実録音MP3（Web Audio GainNode / AudioBuffer ゼロ遅延SE） — 21:25 イルミイベント
 // iOS Safari 音量固定対策：ループ音源も HTMLAudioElement.volume ではなく GainNode で制御する
 const Sound = (() => {
   const MUTE_KEY = "eh_2125_muted_v1";

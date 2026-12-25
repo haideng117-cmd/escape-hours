@@ -1,10 +1,10 @@
-// PM 9:25 のイルミ温室 — 2125 スマホ縦 3:4 ＆ レイヤー分解・実写透過パーツ版 (v1)
+// PM 9:25 のイルミイベント — 2125 スマホ縦 3:4 ＆ レイヤー分解・実写透過パーツ版 (v2)
 (() => {
   "use strict";
 
   const SAVE_KEY = "eh_2125_save_v1";
   const PUBLIC_URL = "https://escape-hours.ellan-hub.workers.dev/2125/";
-  const V = "?v=1";
+  const V = "?v=2";
   const DEV_MODE_AVAILABLE =
     (location.hostname === "localhost" || location.hostname === "127.0.0.1") &&
     new URLSearchParams(location.search).get("dev") === "1";
@@ -1893,7 +1893,7 @@
 
   btnShare.addEventListener("click", async () => {
     Sound.tap();
-    const text = `『PM 9:25 のイルミ温室』を脱出した！（TIME ${formatTime(state.elapsedSec)} / HINT ${state.hintsUsed}）\n${PUBLIC_URL}`;
+    const text = `『PM 9:25 のイルミイベント』を脱出した！（TIME ${formatTime(state.elapsedSec)} / HINT ${state.hintsUsed}）\n${PUBLIC_URL}`;
     try {
       await navigator.clipboard.writeText(text);
       shareFeedback.textContent = "結果をクリップボードにコピーしました";

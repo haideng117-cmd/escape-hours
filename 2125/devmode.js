@@ -1,4 +1,4 @@
-// 再利用可能な開発モード — 21:25 イルミ温室
+// 再利用可能な開発モード — 21:25 イルミイベント
 (() => {
   const api = window.__GAME_DEV__;
   const btnDevHeader = document.getElementById("btn-dev");
