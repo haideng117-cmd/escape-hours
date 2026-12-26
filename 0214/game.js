@@ -16,49 +16,49 @@
   const SCENE_IDS = ["scene-front", "scene-right", "scene-left"];
 
   const ASSETS = {
-    sceneFront: a("assets/scene-front.jpg"),
-    sceneFrontUv: a("assets/scene-front-uv.jpg"),
-    sceneFrontOff: a("assets/scene-front-off.jpg"),
-    sceneRight: a("assets/scene-right.jpg"),
-    sceneRightUv: a("assets/scene-right-uv.jpg"),
-    sceneRightOff: a("assets/scene-right-off.jpg"),
-    sceneLeft: a("assets/scene-left.jpg"),
-    sceneLeftUv: a("assets/scene-left-uv.jpg"),
-    sceneLeftOff: a("assets/scene-left-off.jpg"),
-    sceneClockNoHandNormal: a("assets/parts/scene-clock-nohand-normal.png"),
-    sceneClockNoHandUv: a("assets/parts/scene-clock-nohand-uv.png"),
-    sceneClockWithHandUv: a("assets/parts/scene-clock-withhand-uv.png"),
+    sceneFront: a("assets/scene-front.webp"),
+    sceneFrontUv: a("assets/scene-front-uv.webp"),
+    sceneFrontOff: a("assets/scene-front-off.webp"),
+    sceneRight: a("assets/scene-right.webp"),
+    sceneRightUv: a("assets/scene-right-uv.webp"),
+    sceneRightOff: a("assets/scene-right-off.webp"),
+    sceneLeft: a("assets/scene-left.webp"),
+    sceneLeftUv: a("assets/scene-left-uv.webp"),
+    sceneLeftOff: a("assets/scene-left-off.webp"),
+    sceneClockNoHandNormal: a("assets/parts/scene-clock-nohand-normal.webp"),
+    sceneClockNoHandUv: a("assets/parts/scene-clock-nohand-uv.webp"),
+    sceneClockWithHandUv: a("assets/parts/scene-clock-withhand-uv.webp"),
 
-    clockBase: a("assets/zoom-clock-base.jpg"),
-    clockUvBase: a("assets/zoom-clock-uv-base.jpg"),
-    clockHandNormal: a("assets/layers/layer-clock-hand-normal.png"),
-    clockHandUv: a("assets/layers/layer-clock-hand-uv.png"),
-    clockPinNormal: a("assets/parts/clock-pin-normal.png"),
-    clockPinUv: a("assets/parts/clock-pin-uv.png"),
+    clockBase: a("assets/zoom-clock-base.webp"),
+    clockUvBase: a("assets/zoom-clock-uv-base.webp"),
+    clockHandNormal: a("assets/layers/layer-clock-hand-normal.webp"),
+    clockHandUv: a("assets/layers/layer-clock-hand-uv.webp"),
+    clockPinNormal: a("assets/parts/clock-pin-normal.webp"),
+    clockPinUv: a("assets/parts/clock-pin-uv.webp"),
 
-    vendingBg: a("assets/zoom-vending-bg.jpg"),
-    vendingCoin: a("assets/layers/layer-vending-coin.png"),
-    vendingTestLcd: a("assets/parts/vending-test-lcd.png"),
-    vendingDummyBox: a("assets/parts/vending-dummy-box.png"),
+    vendingBg: a("assets/zoom-vending-bg.webp"),
+    vendingCoin: a("assets/layers/layer-vending-coin.webp"),
+    vendingTestLcd: a("assets/parts/vending-test-lcd.webp"),
+    vendingDummyBox: a("assets/parts/vending-dummy-box.webp"),
 
-    panelClosed: a("assets/zoom-panel-closed.jpg"),
-    panelOpen: a("assets/zoom-panel-open.jpg"),
-    brMainOff: a("assets/parts/br-main-off.png"),
-    brMainTrip: a("assets/parts/br-main-trip.png"),
-    brMainTripFlag: a("assets/parts/br-main-trip-flag.png"),
-    brLightOff: a("assets/parts/br-light-off.png"),
-    brWashersOff: a("assets/parts/br-washers-off.png"),
-    brUvOn: a("assets/parts/br-uv-on.png"),
+    panelClosed: a("assets/zoom-panel-closed.webp"),
+    panelOpen: a("assets/zoom-panel-open.webp"),
+    brMainOff: a("assets/parts/br-main-off.webp"),
+    brMainTrip: a("assets/parts/br-main-trip.webp"),
+    brMainTripFlag: a("assets/parts/br-main-trip-flag.webp"),
+    brLightOff: a("assets/parts/br-light-off.webp"),
+    brWashersOff: a("assets/parts/br-washers-off.webp"),
+    brUvOn: a("assets/parts/br-uv-on.webp"),
 
-    keypadBg: a("assets/zoom-keypad.jpg"),
-    zoomBench: a("assets/zoom-bench.jpg"),
-    zoomTrash: a("assets/zoom-trash.jpg"),
-    zoomWasherOpen: a("assets/zoom-washer-open.jpg")
+    keypadBg: a("assets/zoom-keypad.webp"),
+    zoomBench: a("assets/zoom-bench.webp"),
+    zoomTrash: a("assets/zoom-trash.webp"),
+    zoomWasherOpen: a("assets/zoom-washer-open.webp")
   };
 
   const DIGIT_SRCS = {};
   "0123456789hsm".split("").forEach((ch) => {
-    DIGIT_SRCS[ch] = a(`assets/digits/${ch}.png`);
+    DIGIT_SRCS[ch] = a(`assets/digits/${ch}.webp`);
   });
 
   // Nano Banana 3 trim_layers.py 出力座標（%表記・ズレ 0px）
@@ -82,28 +82,28 @@
       name: "時計の長針",
       inspectable: false,
       desc: "壁掛け時計から外れた細長い金属の長針。狭い隙間の奥にあるものをかき出せそうだ。",
-      img: a("assets/item-hand.png")
+      img: a("assets/item-hand.webp")
     },
     testCoin: {
       id: "testCoin",
       name: "テストコイン",
       inspectable: false,
       desc: "100円玉とまったく同じサイズの真鍮コイン。「TEST」と刻印されている。",
-      img: a("assets/item-coin.png")
+      img: a("assets/item-coin.webp")
     },
     dummyBox: {
       id: "dummyBox",
       name: "点検用ダミー箱",
       inspectable: true,
       desc: "自販機の点検モードで出てきた管理用の箱。振ると中で金属がカチャッと鳴る。",
-      img: a("assets/item-box.png")
+      img: a("assets/item-box.webp")
     },
     key: {
       id: "key",
       name: "小さな鍵",
       inspectable: false,
       desc: "点検用ダミー箱の中に入っていた小さな鍵。",
-      img: a("assets/item-key.png")
+      img: a("assets/item-key.webp")
     }
   };
 

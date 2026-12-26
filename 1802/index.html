@@ -21,14 +21,14 @@
   <meta name="twitter:title" content="PM 6:02 の駅員室" />
   <meta name="twitter:description" content="午後6時02分、夕暮れの小さな駅の信号扱所・通票鎖錠と電気鎖錠からの短編脱出ゲーム（3〜5分）。" />
   <meta name="twitter:image" content="https://escape-hours.ellan-hub.workers.dev/1802/assets/ogp.jpg?v=5" />
-  <link rel="stylesheet" href="style.css?v=5" />
+  <link rel="stylesheet" href="style.css?v=6" />
 </head>
 <body>
   <div id="app" class="app-shell">
     <!-- ========== タイトル画面（スマホ縦 3:4 フルアート） ========== -->
     <section id="title-screen" class="overlay-screen active" aria-label="タイトル画面">
       <div class="cover-frame">
-        <img class="cover-image" src="assets/title-bg.jpg?v=5" alt="PM 6:02 の駅員室" draggable="false" />
+        <img class="cover-image" src="assets/title-bg.webp?v=5" alt="PM 6:02 の駅員室" draggable="false" />
         <div class="cover-vignette" aria-hidden="true"></div>
         <button id="btn-title-mute" class="cover-mute-btn" type="button" aria-label="音声切替">音 ON</button>
 
@@ -72,7 +72,7 @@
         <div id="stage-frame" class="stage-frame">
           <!-- Room 0: 左 — 駅務机・壁時計・鍵受渡箱（操作箇所5つ → 極細アンバーガイド） -->
           <div id="scene-desk" class="scene-layer" role="region" aria-label="駅務机・壁時計・鍵受渡箱">
-            <img id="img-scene-desk" class="scene-img" src="assets/scene-desk.jpg?v=5" alt="駅務机・壁時計・鍵受渡箱" draggable="false" />
+            <img id="img-scene-desk" class="scene-img" src="assets/scene-desk.webp?v=5" alt="駅務机・壁時計・鍵受渡箱" draggable="false" />
             <button class="hotspot guide-corner" type="button" data-action="clock" data-dev-id="D1" data-dev-label="壁時計・点検札"
               style="left:15%; top:21%; width:33%; height:45%;" aria-label="壁掛け時計と点検札"></button>
             <button class="hotspot guide-corner" type="button" data-action="keybox" data-dev-id="D2" data-dev-label="鍵受渡箱"
@@ -87,7 +87,7 @@
 
           <!-- Room 1: 正面（初期） — 窓・手動信号連動盤（操作箇所2つ → 透明ボタン） -->
           <div id="scene-panel" class="scene-layer active" role="region" aria-label="窓・信号連動盤">
-            <img id="img-scene-panel" class="scene-img" src="assets/scene-panel.jpg?v=5" alt="窓・手動信号連動盤" draggable="false" />
+            <img id="img-scene-panel" class="scene-img" src="assets/scene-panel.webp?v=5" alt="窓・手動信号連動盤" draggable="false" />
             <button class="hotspot" type="button" data-action="wiring" data-dev-id="P0" data-dev-label="窓外の構内配線"
               style="left:6%; top:27%; width:88%; height:27%;" aria-label="窓外の構内配線を見る"></button>
             <button class="hotspot" type="button" data-action="panel" data-dev-id="P1" data-dev-label="手動信号連動盤"
@@ -96,7 +96,7 @@
 
           <!-- Room 2: 右 — ホーム扉・保守具ボックス（操作箇所2つ → 透明ボタン） -->
           <div id="scene-door" class="scene-layer" role="region" aria-label="ホーム扉・保守具ボックス">
-            <img id="img-scene-door" class="scene-img" src="assets/scene-door.jpg?v=5" alt="ホーム扉・保守具ボックス" draggable="false" />
+            <img id="img-scene-door" class="scene-img" src="assets/scene-door.webp?v=5" alt="ホーム扉・保守具ボックス" draggable="false" />
             <button class="hotspot" type="button" data-action="door" data-dev-id="E1" data-dev-label="ホーム扉"
               style="left:31%; top:26%; width:38%; height:65%;" aria-label="ホーム扉"></button>
             <button class="hotspot" type="button" data-action="toolbox" data-dev-id="E2" data-dev-label="保守具ボックス"
@@ -159,7 +159,7 @@
     <!-- ========== クリア画面 ========== -->
     <section id="clear-screen" class="overlay-screen" aria-label="脱出成功画面">
       <div class="cover-frame clear-cover">
-        <img class="cover-image clear-bg-img" src="assets/title-bg.jpg?v=5" alt="" draggable="false" />
+        <img class="cover-image clear-bg-img" src="assets/title-bg.webp?v=5" alt="" draggable="false" />
         <div class="cover-vignette clear-vignette" aria-hidden="true"></div>
         <div class="clear-content">
           <p class="cover-time">ESCAPED</p>
@@ -207,8 +207,8 @@
     </div>
   </div>
 
-  <script src="sound.js?v=5"></script>
-  <script src="game.js?v=5"></script>
-  <script src="devmode.js?v=5"></script>
+  <script src="sound.js?v=6"></script>
+  <script src="game.js?v=6"></script>
+  <script src="devmode.js?v=6"></script>
 </body>
 </html>

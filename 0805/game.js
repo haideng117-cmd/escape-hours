@@ -39,10 +39,10 @@
     { value: "OFF", cy: 81.2 }
   ];
   const FADER_COLS = [
-    { key: "ch1",    label: "CH-1",       topX: 26.5, botX: 26.0, hitLeft: 19.5, hitWidth: 13.5, wPct: 4.495, hPct: 8.676, anchorY: 0.474, img: `assets/parts/fader-knob-0.png?${V}` },
-    { key: "ch2",    label: "CH-2",       topX: 42.1, botX: 42.1, hitLeft: 35.3, hitWidth: 13.5, wPct: 4.195, hPct: 8.676, anchorY: 0.474, img: `assets/parts/fader-knob-1.png?${V}` },
-    { key: "ch3",    label: "CH-3 (MIC)", topX: 57.9, botX: 57.9, hitLeft: 51.1, hitWidth: 13.5, wPct: 4.324, hPct: 8.676, anchorY: 0.480, img: `assets/parts/fader-knob-2.png?${V}` },
-    { key: "master", label: "MASTER",     topX: 73.5, botX: 74.0, hitLeft: 66.9, hitWidth: 13.5, wPct: 4.238, hPct: 8.676, anchorY: 0.474, img: `assets/parts/fader-knob-3.png?${V}` }
+    { key: "ch1",    label: "CH-1",       topX: 26.5, botX: 26.0, hitLeft: 19.5, hitWidth: 13.5, wPct: 4.495, hPct: 8.676, anchorY: 0.474, img: `assets/parts/fader-knob-0.webp?${V}` },
+    { key: "ch2",    label: "CH-2",       topX: 42.1, botX: 42.1, hitLeft: 35.3, hitWidth: 13.5, wPct: 4.195, hPct: 8.676, anchorY: 0.474, img: `assets/parts/fader-knob-1.webp?${V}` },
+    { key: "ch3",    label: "CH-3 (MIC)", topX: 57.9, botX: 57.9, hitLeft: 51.1, hitWidth: 13.5, wPct: 4.324, hPct: 8.676, anchorY: 0.480, img: `assets/parts/fader-knob-2.webp?${V}` },
+    { key: "master", label: "MASTER",     topX: 73.5, botX: 74.0, hitLeft: 66.9, hitWidth: 13.5, wPct: 4.238, hPct: 8.676, anchorY: 0.474, img: `assets/parts/fader-knob-3.webp?${V}` }
   ];
 
   // 進行表（真上正対）の影込み透過鉛筆パッチ座標
@@ -73,10 +73,10 @@
   ];
 
   const ITEMS = {
-    patch_cable: { id: "patch_cable", name: "パッチケーブル", img: `assets/item-patch-cable.jpg?${V}`, desc: "標準プラグ付きの黒いオーディオパッチケーブル。" },
-    pencil: { id: "pencil", name: "六角鉛筆", img: `assets/item-pencil.jpg?${V}`, desc: "削られた黄色い六角鉛筆。カセットテープのたるみを巻けそうだ。" },
-    cassette_tape: { id: "cassette_tape", name: "フィラーテープ", img: `assets/item-cassette-slack.jpg?${V}`, desc: "磁気テープがたるんでリールが見えない。" },
-    acrylic_scale: { id: "acrylic_scale", name: "校正定規", img: `assets/item-acrylic-scale.jpg?${V}`, desc: "透明な校正アクリル定規。進行表の波形の上に重ねられる。" }
+    patch_cable: { id: "patch_cable", name: "パッチケーブル", img: `assets/item-patch-cable.webp?${V}`, desc: "標準プラグ付きの黒いオーディオパッチケーブル。" },
+    pencil: { id: "pencil", name: "六角鉛筆", img: `assets/item-pencil.webp?${V}`, desc: "削られた黄色い六角鉛筆。カセットテープのたるみを巻けそうだ。" },
+    cassette_tape: { id: "cassette_tape", name: "フィラーテープ", img: `assets/item-cassette-slack.webp?${V}`, desc: "磁気テープがたるんでリールが見えない。" },
+    acrylic_scale: { id: "acrylic_scale", name: "校正定規", img: `assets/item-acrylic-scale.webp?${V}`, desc: "透明な校正アクリル定規。進行表の波形の上に重ねられる。" }
   };
 
   const DEFAULT_STATE = () => ({
@@ -169,32 +169,32 @@
     if (bgPreloadStarted) return;
     bgPreloadStarted = true;
     const queue = [
-      `assets/scene-studio-offair.jpg?${V}`,
-      `assets/scene-door-unlocked.jpg?${V}`,
-      `assets/zoom-callsign.jpg?${V}`,
-      `assets/zoom-rules-plate.jpg?${V}`,
-      `assets/zoom-sheet-nopencil.jpg?${V}`,
-      `assets/zoom-sheet-scaled.jpg?${V}`,
-      `assets/parts/sheet-pencil.png?${V}`,
-      `assets/zoom-shelf-locked.jpg?${V}`,
-      `assets/zoom-shelf-open.jpg?${V}`,
-      `assets/zoom-shelf-empty.jpg?${V}`,
-      `assets/parts/shelf-cable-locked.png?${V}`,
-      `assets/parts/shelf-cable-open.png?${V}`,
-      `assets/zoom-padlock-macro.jpg?${V}`,
-      `assets/zoom-rack-patch-open.jpg?${V}`,
-      `assets/zoom-rack-patch-ch1.jpg?${V}`,
-      `assets/zoom-rack-patch-ch2.jpg?${V}`,
-      `assets/zoom-rack-patch-ch3.jpg?${V}`,
-      `assets/zoom-deck-empty.jpg?${V}`,
-      `assets/zoom-deck-high.jpg?${V}`,
-      `assets/zoom-deck-std.jpg?${V}`,
-      `assets/zoom-deck-high-play.jpg?${V}`,
-      `assets/zoom-deck-std-play.jpg?${V}`,
-      `assets/zoom-deck-counter.jpg?${V}`,
-      `assets/zoom-osc-base.jpg?${V}`,
-      `assets/zoom-mixer-base.jpg?${V}`,
-      `assets/zoom-mixer-base-ok.jpg?${V}`
+      `assets/scene-studio-offair.webp?${V}`,
+      `assets/scene-door-unlocked.webp?${V}`,
+      `assets/zoom-callsign.webp?${V}`,
+      `assets/zoom-rules-plate.webp?${V}`,
+      `assets/zoom-sheet-nopencil.webp?${V}`,
+      `assets/zoom-sheet-scaled.webp?${V}`,
+      `assets/parts/sheet-pencil.webp?${V}`,
+      `assets/zoom-shelf-locked.webp?${V}`,
+      `assets/zoom-shelf-open.webp?${V}`,
+      `assets/zoom-shelf-empty.webp?${V}`,
+      `assets/parts/shelf-cable-locked.webp?${V}`,
+      `assets/parts/shelf-cable-open.webp?${V}`,
+      `assets/zoom-padlock-macro.webp?${V}`,
+      `assets/zoom-rack-patch-open.webp?${V}`,
+      `assets/zoom-rack-patch-ch1.webp?${V}`,
+      `assets/zoom-rack-patch-ch2.webp?${V}`,
+      `assets/zoom-rack-patch-ch3.webp?${V}`,
+      `assets/zoom-deck-empty.webp?${V}`,
+      `assets/zoom-deck-high.webp?${V}`,
+      `assets/zoom-deck-std.webp?${V}`,
+      `assets/zoom-deck-high-play.webp?${V}`,
+      `assets/zoom-deck-std-play.webp?${V}`,
+      `assets/zoom-deck-counter.webp?${V}`,
+      `assets/zoom-osc-base.webp?${V}`,
+      `assets/zoom-mixer-base.webp?${V}`,
+      `assets/zoom-mixer-base-ok.webp?${V}`
     ];
     let idx = 0;
     function pump() {
@@ -285,17 +285,17 @@
     const m = phaseMatchCount();
     if (m === 4) {
       if (state.oscLevel === "0dB") {
-        if (state.oscFreq === "1kHz") return `assets/parts/osc-crt-max-ok.png?${V}`;
-        if (state.oscFreq === "10kHz") return `assets/parts/osc-crt-highfreq.png?${V}`;
-        return `assets/parts/osc-crt-lowfreq.png?${V}`;
+        if (state.oscFreq === "1kHz") return `assets/parts/osc-crt-max-ok.webp?${V}`;
+        if (state.oscFreq === "10kHz") return `assets/parts/osc-crt-highfreq.webp?${V}`;
+        return `assets/parts/osc-crt-lowfreq.webp?${V}`;
       }
-      return state.oscLevel === "-10dB" ? `assets/parts/osc-crt-mid.png?${V}` : `assets/parts/osc-crt-weak.png?${V}`;
+      return state.oscLevel === "-10dB" ? `assets/parts/osc-crt-mid.webp?${V}` : `assets/parts/osc-crt-weak.webp?${V}`;
     }
     if (m === 3) {
-      return state.oscLevel === "0dB" ? `assets/parts/osc-crt-mid.png?${V}` : `assets/parts/osc-crt-weak.png?${V}`;
+      return state.oscLevel === "0dB" ? `assets/parts/osc-crt-mid.webp?${V}` : `assets/parts/osc-crt-weak.webp?${V}`;
     }
     if (m === 2 && state.oscLevel === "0dB") {
-      return `assets/parts/osc-crt-weak.png?${V}`;
+      return `assets/parts/osc-crt-weak.webp?${V}`;
     }
     return null;
   }
@@ -311,7 +311,7 @@
       Sound.unlock();
       Sound.updateEnvironment({ room: state.room, unlocked: true, cleared: false });
       const mixerImg = document.getElementById("img-mixer");
-      if (mixerImg) mixerImg.src = `assets/zoom-mixer-base-ok.jpg?${V}`;
+      if (mixerImg) mixerImg.src = `assets/zoom-mixer-base-ok.webp?${V}`;
       if (announce) {
         setMessage("定格 0 dB・自動フィラー送出へ切替完了！頭上の ON AIR が消灯した——右の防音扉から脱出しよう！");
         inputLocked = true;
@@ -331,11 +331,11 @@
 
   // 単一情報源：引き図・差分パッチ PNG の一括同期
   function syncVisibility() {
-    imgStudio.src = state.unlocked ? `assets/scene-studio-offair.jpg?${V}` : `assets/scene-studio.jpg?${V}`;
-    imgDoor.src = state.unlocked ? `assets/scene-door-unlocked.jpg?${V}` : `assets/scene-door-nocable.jpg?${V}`;
+    imgStudio.src = state.unlocked ? `assets/scene-studio-offair.webp?${V}` : `assets/scene-studio.webp?${V}`;
+    imgDoor.src = state.unlocked ? `assets/scene-door-unlocked.webp?${V}` : `assets/scene-door-nocable.webp?${V}`;
     patchDoorCable.classList.toggle("hidden", state.patchCableTaken);
     if (state.wired) {
-      patchRackCable.src = `assets/parts/rack-patch-${state.wired}.png?${V}`;
+      patchRackCable.src = `assets/parts/rack-patch-${state.wired}.webp?${V}`;
       patchRackCable.classList.remove("hidden");
     } else {
       patchRackCable.classList.add("hidden");
@@ -389,7 +389,7 @@
 
   // ========== インベントリ ==========
   function itemImg(id) {
-    if (id === "cassette_tape") return state.tapeWound ? `assets/item-cassette-ready.jpg?${V}` : `assets/item-cassette-slack.jpg?${V}`;
+    if (id === "cassette_tape") return state.tapeWound ? `assets/item-cassette-ready.webp?${V}` : `assets/item-cassette-slack.webp?${V}`;
     return ITEMS[id].img;
   }
   function itemLabel(id) {
@@ -509,16 +509,16 @@
 
     if (id === "callsign") {
       // 真正面・局銘板アップ（閲覧物：操作箇所 0）
-      box.innerHTML = `<img class="zoom-photo-img" src="assets/zoom-callsign.jpg?${V}" alt="局銘板 JO-eh 1242 kHz STEREO (2CH)" draggable="false" />`;
+      box.innerHTML = `<img class="zoom-photo-img" src="assets/zoom-callsign.webp?${V}" alt="局銘板 JO-eh 1242 kHz STEREO (2CH)" draggable="false" />`;
       setMessage("局銘板：『JO-eh 1242 kHz / STEREO (2CH)』。");
     } else if (id === "rules") {
       // 真正面・運用規定プレート（閲覧物：操作箇所 0）
-      box.innerHTML = `<img class="zoom-photo-img" src="assets/zoom-rules-plate.jpg?${V}" alt="運用規定" draggable="false" />`;
+      box.innerHTML = `<img class="zoom-photo-img" src="assets/zoom-rules-plate.webp?${V}" alt="運用規定" draggable="false" />`;
       setMessage("運用規定：保管庫＝周波数÷CH数 ／ 基準信号は1kHz・0dBでMONO SUM最大化 ／ OUT = CH + MASTER = 0dB（MASTER=-6dB固定・空き&MIC=OFF）。");
     } else if (id === "sheet") {
       // 真上フラット正対・番組進行表（操作箇所 最大2 → コーナーブラケット不要、鉛筆は透過パッチ単一フラグ制御）
-      warmImages([`assets/zoom-sheet-nopencil.jpg?${V}`, `assets/zoom-sheet-scaled.jpg?${V}`, `assets/parts/sheet-pencil.png?${V}`]);
-      const baseSrc = () => state.sheetScaled ? `assets/zoom-sheet-scaled.jpg?${V}` : `assets/zoom-sheet-nopencil.jpg?${V}`;
+      warmImages([`assets/zoom-sheet-nopencil.webp?${V}`, `assets/zoom-sheet-scaled.webp?${V}`, `assets/parts/sheet-pencil.webp?${V}`]);
+      const baseSrc = () => state.sheetScaled ? `assets/zoom-sheet-scaled.webp?${V}` : `assets/zoom-sheet-nopencil.webp?${V}`;
       box.innerHTML = `<img id="img-sheet" class="zoom-photo-img" src="${baseSrc()}" alt="番組進行表" draggable="false" />`;
       const im = box.querySelector("#img-sheet");
 
@@ -526,7 +526,7 @@
       pencilImg.className = "zoom-part-img" + (state.pencilTaken ? " hidden" : "");
       pencilImg.draggable = false;
       pencilImg.alt = "";
-      pencilImg.src = `assets/parts/sheet-pencil.png?${V}`;
+      pencilImg.src = `assets/parts/sheet-pencil.webp?${V}`;
       pencilImg.style.cssText = `left:${SHEET_PENCIL_RECT.left}%; top:${SHEET_PENCIL_RECT.top}%; width:${SHEET_PENCIL_RECT.width}%; height:${SHEET_PENCIL_RECT.height}%;`;
       box.appendChild(pencilImg);
 
@@ -578,19 +578,19 @@
     } else if (id === "shelf_unit") {
       // 整理棚統合アップ（分岐廃止！上段ケーブルも中段保管庫もこの1画面内でそのまま操作・取得可能）
       warmImages([
-        `assets/zoom-shelf-locked.jpg?${V}`,
-        `assets/zoom-shelf-open.jpg?${V}`,
-        `assets/zoom-shelf-empty.jpg?${V}`,
-        `assets/parts/shelf-cable-locked.png?${V}`,
-        `assets/parts/shelf-cable-open.png?${V}`,
-        `assets/zoom-padlock-macro.jpg?${V}`
+        `assets/zoom-shelf-locked.webp?${V}`,
+        `assets/zoom-shelf-open.webp?${V}`,
+        `assets/zoom-shelf-empty.webp?${V}`,
+        `assets/parts/shelf-cable-locked.webp?${V}`,
+        `assets/parts/shelf-cable-open.webp?${V}`,
+        `assets/zoom-padlock-macro.webp?${V}`
       ]);
       const shelfBaseSrc = () => !state.lockerUnlocked
-        ? `assets/zoom-shelf-locked.jpg?${V}`
-        : (state.lockerTaken ? `assets/zoom-shelf-empty.jpg?${V}` : `assets/zoom-shelf-open.jpg?${V}`);
+        ? `assets/zoom-shelf-locked.webp?${V}`
+        : (state.lockerTaken ? `assets/zoom-shelf-empty.webp?${V}` : `assets/zoom-shelf-open.webp?${V}`);
       const cablePatchSrc = () => state.lockerUnlocked
-        ? `assets/parts/shelf-cable-open.png?${V}`
-        : `assets/parts/shelf-cable-locked.png?${V}`;
+        ? `assets/parts/shelf-cable-open.webp?${V}`
+        : `assets/parts/shelf-cable-locked.webp?${V}`;
 
       box.innerHTML = `<img id="img-shelf-unit" class="zoom-photo-img" src="${shelfBaseSrc()}" alt="整理棚とテープ保管庫" draggable="false" />`;
       const baseIm = box.querySelector("#img-shelf-unit");
@@ -667,14 +667,14 @@
       }
     } else if (id === "padlock") {
       // 超マクロ南京錠（操作箇所 3 つ → 極細コーナーブラケット明示）
-      warmImages(Array.from({ length: 10 }, (_, d) => `assets/parts/padlock-d${d}.png?${V}`));
-      box.innerHTML = `<img class="zoom-photo-img" src="assets/zoom-padlock-macro.jpg?${V}" alt="3桁ダイヤル南京錠" draggable="false" />`;
+      warmImages(Array.from({ length: 10 }, (_, d) => `assets/parts/padlock-d${d}.webp?${V}`));
+      box.innerHTML = `<img class="zoom-photo-img" src="assets/zoom-padlock-macro.webp?${V}" alt="3桁ダイヤル南京錠" draggable="false" />`;
       PADLOCK_DIGIT_RECTS.forEach((rect, i) => {
         const digImg = document.createElement("img");
         digImg.className = "zoom-part-img";
         digImg.draggable = false;
         digImg.alt = "";
-        digImg.src = `assets/parts/padlock-d${state.lockerDial[i]}.png?${V}`;
+        digImg.src = `assets/parts/padlock-d${state.lockerDial[i]}.webp?${V}`;
         digImg.style.cssText = `left:${rect.left}%; top:${rect.top}%; width:${rect.width}%; height:${rect.height}%;`;
         box.appendChild(digImg);
 
@@ -686,7 +686,7 @@
         wb.addEventListener("click", () => {
           if (inputLocked || state.lockerUnlocked) return;
           state.lockerDial[i] = (state.lockerDial[i] + 1) % 10;
-          digImg.src = `assets/parts/padlock-d${state.lockerDial[i]}.png?${V}`;
+          digImg.src = `assets/parts/padlock-d${state.lockerDial[i]}.webp?${V}`;
           wb.setAttribute("aria-label", `南京錠 ${i + 1} 桁目（現在 ${state.lockerDial[i]}）`);
           Sound.dial();
           scheduleSave();
@@ -711,15 +711,15 @@
     } else if (id === "patch") {
       // 正面パッチ盤（操作箇所 4 つ → 極細コーナーブラケット明示で 18 列から一目瞭然）
       warmImages([
-        `assets/zoom-rack-patch-open.jpg?${V}`,
-        `assets/zoom-rack-patch-ch1.jpg?${V}`,
-        `assets/zoom-rack-patch-ch2.jpg?${V}`,
-        `assets/zoom-rack-patch-ch3.jpg?${V}`,
-        `assets/parts/rack-patch-ch1.png?${V}`,
-        `assets/parts/rack-patch-ch2.png?${V}`,
-        `assets/parts/rack-patch-ch3.png?${V}`
+        `assets/zoom-rack-patch-open.webp?${V}`,
+        `assets/zoom-rack-patch-ch1.webp?${V}`,
+        `assets/zoom-rack-patch-ch2.webp?${V}`,
+        `assets/zoom-rack-patch-ch3.webp?${V}`,
+        `assets/parts/rack-patch-ch1.webp?${V}`,
+        `assets/parts/rack-patch-ch2.webp?${V}`,
+        `assets/parts/rack-patch-ch3.webp?${V}`
       ]);
-      const src = () => state.wired ? `assets/zoom-rack-patch-${state.wired}.jpg?${V}` : `assets/zoom-rack-patch-open.jpg?${V}`;
+      const src = () => state.wired ? `assets/zoom-rack-patch-${state.wired}.webp?${V}` : `assets/zoom-rack-patch-open.webp?${V}`;
       box.innerHTML = `
         <img id="img-patch" class="zoom-photo-img" src="${src()}" alt="オーディオパッチ盤" draggable="false" />
         <button class="zoom-hit guide-corner" data-ch="ch1" style="left:19%; top:57%; width:17%; height:14%;" aria-label="CH-1 IN (0dB)"></button>
@@ -762,19 +762,19 @@
     } else if (id === "deck") {
       // 正面カセットデッキ（操作箇所 4 つ → 極細コーナーブラケット明示）
       warmImages([
-        `assets/zoom-deck-empty.jpg?${V}`,
-        `assets/zoom-deck-high.jpg?${V}`,
-        `assets/zoom-deck-std.jpg?${V}`,
-        `assets/zoom-deck-high-play.jpg?${V}`,
-        `assets/zoom-deck-std-play.jpg?${V}`,
-        `assets/zoom-deck-counter.jpg?${V}`,
-        ...Array.from({ length: 10 }, (_, d) => `assets/digits/d${d}.png?${V}`)
+        `assets/zoom-deck-empty.webp?${V}`,
+        `assets/zoom-deck-high.webp?${V}`,
+        `assets/zoom-deck-std.webp?${V}`,
+        `assets/zoom-deck-high-play.webp?${V}`,
+        `assets/zoom-deck-std-play.webp?${V}`,
+        `assets/zoom-deck-counter.webp?${V}`,
+        ...Array.from({ length: 10 }, (_, d) => `assets/digits/d${d}.webp?${V}`)
       ]);
       const src = () => !state.tapeLoaded
-        ? `assets/zoom-deck-empty.jpg?${V}`
+        ? `assets/zoom-deck-empty.webp?${V}`
         : (state.deckSpeed === "HIGH"
-          ? (state.deckPlaying ? `assets/zoom-deck-high-play.jpg?${V}` : `assets/zoom-deck-high.jpg?${V}`)
-          : (state.deckPlaying ? `assets/zoom-deck-std-play.jpg?${V}` : `assets/zoom-deck-std.jpg?${V}`));
+          ? (state.deckPlaying ? `assets/zoom-deck-high-play.webp?${V}` : `assets/zoom-deck-high.webp?${V}`)
+          : (state.deckPlaying ? `assets/zoom-deck-std-play.webp?${V}` : `assets/zoom-deck-std.webp?${V}`));
       box.innerHTML = `
         <img id="img-deck" class="zoom-photo-img" src="${src()}" alt="カセットデッキ" draggable="false" />
         <button class="zoom-hit guide-corner" data-p="tape" style="left:3%; top:27%; width:39%; height:40%;" aria-label="カセット装填口"></button>
@@ -788,7 +788,7 @@
         dImg.className = "zoom-part-img";
         dImg.draggable = false;
         dImg.alt = "";
-        dImg.src = `assets/digits/d${state.deckCounter[i]}.png?${V}`;
+        dImg.src = `assets/digits/d${state.deckCounter[i]}.webp?${V}`;
         dImg.style.cssText = `left:${leftPct}%; top:31.9%; width:1.7%; height:3.9%;`;
         box.appendChild(dImg);
       });
@@ -839,8 +839,8 @@
         : "業務用カセットデッキ。先に下段の基準信号発生器を校正すると操作できるようになる。");
     } else if (id === "deck_counter") {
       // 3桁機械式カウンター専用マクロ（操作箇所 4 つ → 極細コーナーブラケット明示）
-      warmImages(Array.from({ length: 10 }, (_, d) => `assets/digits/d${d}.png?${V}`));
-      box.innerHTML = `<img class="zoom-photo-img" src="assets/zoom-deck-counter.jpg?${V}" alt="3桁テープカウンター" draggable="false" />`;
+      warmImages(Array.from({ length: 10 }, (_, d) => `assets/digits/d${d}.webp?${V}`));
+      box.innerHTML = `<img class="zoom-photo-img" src="assets/zoom-deck-counter.webp?${V}" alt="3桁テープカウンター" draggable="false" />`;
       const dImgs = [];
       const dBtns = [];
       DECK_COUNTER_MACRO_COLS.forEach((colDef, i) => {
@@ -848,7 +848,7 @@
         dImg.className = "zoom-part-img";
         dImg.draggable = false;
         dImg.alt = "";
-        dImg.src = `assets/digits/d${state.deckCounter[i]}.png?${V}`;
+        dImg.src = `assets/digits/d${state.deckCounter[i]}.webp?${V}`;
         dImg.style.cssText = `left:${colDef.left}%; top:51.818%; width:7.727%; height:17.727%;`;
         box.appendChild(dImg);
         dImgs.push(dImg);
@@ -863,7 +863,7 @@
           if (state.unlocked) { Sound.tap(); setMessage("自動送出ロック中。"); return; }
           if (!state.oscCalibrated) { Sound.error(); errorFx(); setMessage("電源未投入。下段の基準信号発生器を先に校正しよう。"); return; }
           state.deckCounter[i] = (state.deckCounter[i] + 1) % 10;
-          dImg.src = `assets/digits/d${state.deckCounter[i]}.png?${V}`;
+          dImg.src = `assets/digits/d${state.deckCounter[i]}.webp?${V}`;
           colBtn.setAttribute("aria-label", `テープカウンター ${i + 1} 桁目（現在 ${state.deckCounter[i]}）`);
           Sound.dial();
           evaluateInterlock(true);
@@ -884,7 +884,7 @@
         if (!state.oscCalibrated) { Sound.error(); errorFx(); setMessage("電源未投入。下段の基準信号発生器を先に校正しよう。"); return; }
         state.deckCounter = [0, 0, 0];
         dImgs.forEach((imEl, i) => {
-          imEl.src = `assets/digits/d0.png?${V}`;
+          imEl.src = `assets/digits/d0.webp?${V}`;
           dBtns[i].setAttribute("aria-label", `テープカウンター ${i + 1} 桁目（現在 0）`);
         });
         Sound.switchClk();
@@ -897,14 +897,14 @@
     } else if (id === "osc") {
       // 基準信号発生器（操作箇所 11 個 → コンパクトコーナーブラケットで飾り端子と完全区別）
       warmImages([
-        ...Object.keys(OSC_PART_RECTS).map((k) => `assets/parts/osc-${k}.png?${V}`),
-        `assets/parts/osc-crt-weak.png?${V}`,
-        `assets/parts/osc-crt-mid.png?${V}`,
-        `assets/parts/osc-crt-lowfreq.png?${V}`,
-        `assets/parts/osc-crt-highfreq.png?${V}`,
-        `assets/parts/osc-crt-max-ok.png?${V}`
+        ...Object.keys(OSC_PART_RECTS).map((k) => `assets/parts/osc-${k}.webp?${V}`),
+        `assets/parts/osc-crt-weak.webp?${V}`,
+        `assets/parts/osc-crt-mid.webp?${V}`,
+        `assets/parts/osc-crt-lowfreq.webp?${V}`,
+        `assets/parts/osc-crt-highfreq.webp?${V}`,
+        `assets/parts/osc-crt-max-ok.webp?${V}`
       ]);
-      box.innerHTML = `<img id="img-osc" class="zoom-photo-img" src="assets/zoom-osc-base.jpg?${V}" alt="基準信号発生器" draggable="false" />`;
+      box.innerHTML = `<img id="img-osc" class="zoom-photo-img" src="assets/zoom-osc-base.webp?${V}" alt="基準信号発生器" draggable="false" />`;
 
       const partImgs = {};
       Object.entries(OSC_PART_RECTS).forEach(([k, r]) => {
@@ -912,7 +912,7 @@
         pImg.className = "zoom-part-img hidden";
         pImg.draggable = false;
         pImg.alt = "";
-        pImg.src = `assets/parts/osc-${k}.png?${V}`;
+        pImg.src = `assets/parts/osc-${k}.webp?${V}`;
         pImg.style.cssText = `left:${r.left}%; top:${r.top}%; width:${r.width}%; height:${r.height}%;`;
         box.appendChild(pImg);
         partImgs[k] = pImg;
@@ -991,11 +991,11 @@
     } else if (id === "mixer") {
       // 正面正対 4ch ミキサー（操作箇所 4 本 → 極細コーナーブラケット明示＋白基準線入り実写つまみ）
       warmImages([
-        `assets/zoom-mixer-base.jpg?${V}`,
-        `assets/zoom-mixer-base-ok.jpg?${V}`,
+        `assets/zoom-mixer-base.webp?${V}`,
+        `assets/zoom-mixer-base-ok.webp?${V}`,
         ...FADER_COLS.map((c) => c.img)
       ]);
-      const baseSrc = state.unlocked ? `assets/zoom-mixer-base-ok.jpg?${V}` : `assets/zoom-mixer-base.jpg?${V}`;
+      const baseSrc = state.unlocked ? `assets/zoom-mixer-base-ok.webp?${V}` : `assets/zoom-mixer-base.webp?${V}`;
       box.innerHTML = `<img id="img-mixer" class="zoom-photo-img" src="${baseSrc}" alt="アナログミキサー卓" draggable="false" />`;
 
       FADER_COLS.forEach((col) => {

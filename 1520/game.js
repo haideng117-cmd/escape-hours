@@ -25,7 +25,7 @@
   // ウォルフ黒点相対数（3群: A=6, B=5, C=3 計14個 -> R = 10*3 + 14 = 044）
   const TARGET_RACK = [0, 4, 4];
 
-  // ウェイト軸スロット座標（新 3:4 zoom-weight-shaft.jpg 実測値と厳密一致）
+  // ウェイト軸スロット座標（新 3:4 zoom-weight-shaft.webp 実測値と厳密一致）
   const WEIGHT_SLOT_XS = [null, 32.0, 39.8, 47.6, 57.0, 66.8, 78.0];
   const WEIGHT_SLOT_Y = 52.8;
   const WEIGHT_SLOT_HIT_WS = [null, 7.6, 7.8, 8.0, 9.6, 9.8, 13.0];
@@ -46,28 +46,28 @@
       name: "偏光フィルター",
       inspectable: true,
       desc: "円形の光学偏光（CPL）フィルター。ガラス天板にかざして 90° まで回すと、視界の反射グレアを完全に消せる。",
-      img: `assets/item-polarizer.png${V}`
+      img: `assets/item-polarizer.webp${V}`
     },
     eyepiece: {
       id: "eyepiece",
       name: "観測アイピース",
       inspectable: true,
       desc: "重量 1.0kg の太陽観測用アイピース。内部に第2の偏光素子が組み込まれている。外すと鏡筒側が軽くなる。",
-      img: `assets/item-eyepiece.png${V}`
+      img: `assets/item-eyepiece.webp${V}`
     },
     weight_1kg: {
       id: "weight_1kg",
       name: "補助ウェイト",
       inspectable: true,
       desc: "鋳鉄製の 1.0kg バランスウェイト。赤道儀のウェイト軸（溝6の細軸にも対応）へ装着できる。",
-      img: `assets/item-weight-1kg.png${V}`
+      img: `assets/item-weight-1kg.webp${V}`
     },
     safety_pin: {
       id: "safety_pin",
       name: "安全ピン",
       inspectable: true,
       desc: "天頂パーク完了時に赤道儀から排出された赤いT字インターロックピン。スリットレバー盤の穴に差し込める。",
-      img: `assets/item-safety-pin.png${V}`
+      img: `assets/item-safety-pin.webp${V}`
     }
   };
 
@@ -84,41 +84,41 @@
   }
 
   const TIER2_IMAGES = [
-    `assets/scene-dome-parked-open.jpg${V}`,
-    `assets/scene-dome-closed.jpg${V}`,
-    `assets/scene-desk-dark.jpg${V}`,
-    `assets/scene-door-unlocked.jpg${V}`,
-    `assets/parts/part-door-lamp-bal-green.png${V}`,
-    `assets/parts/part-door-lamp-park-green.png${V}`,
-    `assets/zoom-glass-glare.jpg${V}`,
-    `assets/zoom-glass-pol-0.jpg${V}`,
-    `assets/zoom-glass-pol-45.jpg${V}`,
-    `assets/zoom-glass-pol-90.jpg${V}`,
-    `assets/zoom-glass-cross.jpg${V}`,
-    `assets/zoom-sunspot-board.jpg${V}`,
-    `assets/zoom-rack-locked.jpg${V}`,
-    `assets/zoom-rack-empty.jpg${V}`,
-    `assets/layers/layer-rack-weight1kg.png${V}`,
-    `assets/zoom-eyepiece-off.jpg${V}`,
-    `assets/layers/layer-eyepiece-tube.png${V}`,
-    `assets/zoom-weight-shaft.jpg${V}`,
-    `assets/parts/part-weight-lamp-ok.png${V}`,
-    `assets/parts/part-weight-2kg.png${V}`,
-    `assets/parts/part-weight-1kg.png${V}`,
-    `assets/zoom-equatorial-base.jpg${V}`,
-    `assets/zoom-equatorial-parked.jpg${V}`,
-    `assets/layers/layer-eq-safety-pin.png${V}`,
-    `assets/parts/part-dial-ra-h.png${V}`,
-    `assets/parts/part-dial-ra-m.png${V}`,
-    `assets/parts/part-dial-dec.png${V}`,
-    `assets/zoom-lever-locked.jpg${V}`,
-    `assets/zoom-lever-pinned-open.jpg${V}`,
-    `assets/zoom-lever-closed.jpg${V}`,
-    `assets/item-polarizer.png${V}`,
-    `assets/item-eyepiece.png${V}`,
-    `assets/item-weight-1kg.png${V}`,
-    `assets/item-safety-pin.png${V}`,
-    ...Array.from({ length: 10 }, (_, d) => `assets/parts/part-digit-${d}.png${V}`)
+    `assets/scene-dome-parked-open.webp${V}`,
+    `assets/scene-dome-closed.webp${V}`,
+    `assets/scene-desk-dark.webp${V}`,
+    `assets/scene-door-unlocked.webp${V}`,
+    `assets/parts/part-door-lamp-bal-green.webp${V}`,
+    `assets/parts/part-door-lamp-park-green.webp${V}`,
+    `assets/zoom-glass-glare.webp${V}`,
+    `assets/zoom-glass-pol-0.webp${V}`,
+    `assets/zoom-glass-pol-45.webp${V}`,
+    `assets/zoom-glass-pol-90.webp${V}`,
+    `assets/zoom-glass-cross.webp${V}`,
+    `assets/zoom-sunspot-board.webp${V}`,
+    `assets/zoom-rack-locked.webp${V}`,
+    `assets/zoom-rack-empty.webp${V}`,
+    `assets/layers/layer-rack-weight1kg.webp${V}`,
+    `assets/zoom-eyepiece-off.webp${V}`,
+    `assets/layers/layer-eyepiece-tube.webp${V}`,
+    `assets/zoom-weight-shaft.webp${V}`,
+    `assets/parts/part-weight-lamp-ok.webp${V}`,
+    `assets/parts/part-weight-2kg.webp${V}`,
+    `assets/parts/part-weight-1kg.webp${V}`,
+    `assets/zoom-equatorial-base.webp${V}`,
+    `assets/zoom-equatorial-parked.webp${V}`,
+    `assets/layers/layer-eq-safety-pin.webp${V}`,
+    `assets/parts/part-dial-ra-h.webp${V}`,
+    `assets/parts/part-dial-ra-m.webp${V}`,
+    `assets/parts/part-dial-dec.webp${V}`,
+    `assets/zoom-lever-locked.webp${V}`,
+    `assets/zoom-lever-pinned-open.webp${V}`,
+    `assets/zoom-lever-closed.webp${V}`,
+    `assets/item-polarizer.webp${V}`,
+    `assets/item-eyepiece.webp${V}`,
+    `assets/item-weight-1kg.webp${V}`,
+    `assets/item-safety-pin.webp${V}`,
+    ...Array.from({ length: 10 }, (_, d) => `assets/parts/part-digit-${d}.webp${V}`)
   ];
 
   let tier2Started = false;
@@ -341,19 +341,19 @@
 
   function syncWideScenes() {
     const domeSrc = state.slitClosed
-      ? `assets/scene-dome-closed.jpg${V}`
+      ? `assets/scene-dome-closed.webp${V}`
       : state.parked
-      ? `assets/scene-dome-parked-open.jpg${V}`
-      : `assets/scene-dome-open.jpg${V}`;
+      ? `assets/scene-dome-parked-open.webp${V}`
+      : `assets/scene-dome-open.webp${V}`;
     setImgSrc(imgSceneDome, domeSrc);
     if (layerDomePolarizer) {
       layerDomePolarizer.classList.toggle("hidden", state.polarizerTaken || state.parked || state.slitClosed);
     }
 
-    const deskSrc = state.slitClosed ? `assets/scene-desk-dark.jpg${V}` : `assets/scene-desk.jpg${V}`;
+    const deskSrc = state.slitClosed ? `assets/scene-desk-dark.webp${V}` : `assets/scene-desk.webp${V}`;
     setImgSrc(imgSceneDesk, deskSrc);
 
-    const doorSrc = state.slitClosed ? `assets/scene-door-unlocked.jpg${V}` : `assets/scene-door.jpg${V}`;
+    const doorSrc = state.slitClosed ? `assets/scene-door-unlocked.webp${V}` : `assets/scene-door.webp${V}`;
     setImgSrc(imgSceneDoor, doorSrc);
     if (doorLampBal) doorLampBal.classList.toggle("hidden", !state.balanceOk || state.slitClosed);
     if (doorLampPark) doorLampPark.classList.toggle("hidden", !state.parked || state.slitClosed);
@@ -484,11 +484,11 @@
   });
 
   function getGlassZoomSrc() {
-    if (!state.polarizerPlaced) return `assets/zoom-glass-glare.jpg${V}`;
-    if (state.crossNicolUnlocked && state.crossNicolViewing) return `assets/zoom-glass-cross.jpg${V}`;
-    if (state.polarizerAngle >= 90) return `assets/zoom-glass-pol-90.jpg${V}`;
-    if (state.polarizerAngle >= 45) return `assets/zoom-glass-pol-45.jpg${V}`;
-    return `assets/zoom-glass-pol-0.jpg${V}`;
+    if (!state.polarizerPlaced) return `assets/zoom-glass-glare.webp${V}`;
+    if (state.crossNicolUnlocked && state.crossNicolViewing) return `assets/zoom-glass-cross.webp${V}`;
+    if (state.polarizerAngle >= 90) return `assets/zoom-glass-pol-90.webp${V}`;
+    if (state.polarizerAngle >= 45) return `assets/zoom-glass-pol-45.webp${V}`;
+    return `assets/zoom-glass-pol-0.webp${V}`;
   }
 
   function computeTorqueText() {
@@ -523,11 +523,11 @@
     // 1) ガラス天板・運用規定 & 直交偏光（クロスニコル）
     if (zoomId === "glass") {
       warmImages([
-        `assets/zoom-glass-glare.jpg${V}`,
-        `assets/zoom-glass-pol-0.jpg${V}`,
-        `assets/zoom-glass-pol-45.jpg${V}`,
-        `assets/zoom-glass-pol-90.jpg${V}`,
-        `assets/zoom-glass-cross.jpg${V}`
+        `assets/zoom-glass-glare.webp${V}`,
+        `assets/zoom-glass-pol-0.webp${V}`,
+        `assets/zoom-glass-pol-45.webp${V}`,
+        `assets/zoom-glass-pol-90.webp${V}`,
+        `assets/zoom-glass-cross.webp${V}`
       ]);
       const box = document.createElement("div");
       box.className = "zoom-photo-box";
@@ -609,7 +609,7 @@
     if (zoomId === "sunspotBoard") {
       const box = document.createElement("div");
       box.className = "zoom-photo-box";
-      box.innerHTML = `<img class="zoom-photo-img" src="assets/zoom-sunspot-board.jpg${V}" alt="太陽黒点スケッチ" draggable="false" />`;
+      box.innerHTML = `<img class="zoom-photo-img" src="assets/zoom-sunspot-board.webp${V}" alt="太陽黒点スケッチ" draggable="false" />`;
       stageZoomContent.appendChild(box);
       return;
     }
@@ -617,18 +617,18 @@
     // 3) ウェイト保管ラック（3桁ダイヤル錠 -> 044 -> weight_1kg 透過レイヤー制御）
     if (zoomId === "rack") {
       warmImages([
-        `assets/zoom-rack-locked.jpg${V}`,
-        `assets/zoom-rack-empty.jpg${V}`,
-        `assets/layers/layer-rack-weight1kg.png${V}`,
-        ...Array.from({ length: 10 }, (_, d) => `assets/parts/part-digit-${d}.png${V}`)
+        `assets/zoom-rack-locked.webp${V}`,
+        `assets/zoom-rack-empty.webp${V}`,
+        `assets/layers/layer-rack-weight1kg.webp${V}`,
+        ...Array.from({ length: 10 }, (_, d) => `assets/parts/part-digit-${d}.webp${V}`)
       ]);
       const box = document.createElement("div");
       box.className = "zoom-photo-box";
 
       if (state.rackUnlocked) {
         box.innerHTML = `
-          <img class="zoom-photo-img" src="assets/zoom-rack-empty.jpg${V}" alt="ウェイト保管ラック内部" draggable="false" />
-          <img id="layer-rack-weight1kg" class="layer-img ${state.weight1Taken ? "hidden" : ""}" src="assets/layers/layer-rack-weight1kg.png${V}" alt=""
+          <img class="zoom-photo-img" src="assets/zoom-rack-empty.webp${V}" alt="ウェイト保管ラック内部" draggable="false" />
+          <img id="layer-rack-weight1kg" class="layer-img ${state.weight1Taken ? "hidden" : ""}" src="assets/layers/layer-rack-weight1kg.webp${V}" alt=""
             style="left:30.14%; top:23.33%; width:40.42%; height:20.62%;" draggable="false" aria-hidden="true" />
           <button class="zoom-hit" data-part="weight" style="left:26%; top:22%; width:48%; height:22%;" aria-label="補助ウェイトを調べる"></button>
         `;
@@ -651,11 +651,11 @@
 
       const xs = [47.4, 57.5, 67.3];
       box.innerHTML = `
-        <img class="zoom-photo-img" src="assets/zoom-rack-locked.jpg${V}" alt="3桁ダイヤル錠の保管ラック" draggable="false" />
+        <img class="zoom-photo-img" src="assets/zoom-rack-locked.webp${V}" alt="3桁ダイヤル錠の保管ラック" draggable="false" />
         ${xs.map((x, idx) => `
           <div class="rack-dial-mount" style="left:${x}%; top:52.2%; width:5.6%;">
             <div class="rack-dial-clip">
-              <img id="rack-digit-img-${idx}" class="rack-dial-img" src="assets/parts/part-digit-${state.rackDigits[idx]}.png${V}" alt="ダイヤル${idx + 1}" draggable="false" />
+              <img id="rack-digit-img-${idx}" class="rack-dial-img" src="assets/parts/part-digit-${state.rackDigits[idx]}.webp${V}" alt="ダイヤル${idx + 1}" draggable="false" />
             </div>
             <button class="rack-digit-btn up" type="button" data-idx="${idx}" data-dir="1" aria-label="桁${idx + 1}を増やす"></button>
             <button class="rack-digit-btn down" type="button" data-idx="${idx}" data-dir="-1" aria-label="桁${idx + 1}を減らす"></button>
@@ -669,7 +669,7 @@
           const dir = Number(btn.dataset.dir);
           Sound.dial();
           state.rackDigits[idx] = (state.rackDigits[idx] + dir + 10) % 10;
-          box.querySelector(`#rack-digit-img-${idx}`).src = `assets/parts/part-digit-${state.rackDigits[idx]}.png${V}`;
+          box.querySelector(`#rack-digit-img-${idx}`).src = `assets/parts/part-digit-${state.rackDigits[idx]}.webp${V}`;
 
           if (state.rackDigits.every((v, i) => v === TARGET_RACK[i])) {
             state.rackUnlocked = true;
@@ -692,12 +692,12 @@
 
     // 4) 望遠鏡の接眼部（Nano Banana 3 透過レイヤー単一フラグ制御）
     if (zoomId === "eyepiece") {
-      warmImages([`assets/zoom-eyepiece-off.jpg${V}`, `assets/layers/layer-eyepiece-tube.png${V}`]);
+      warmImages([`assets/zoom-eyepiece-off.webp${V}`, `assets/layers/layer-eyepiece-tube.webp${V}`]);
       const box = document.createElement("div");
       box.className = "zoom-photo-box";
       box.innerHTML = `
-        <img class="zoom-photo-img" src="assets/zoom-eyepiece-off.jpg${V}" alt="望遠鏡の接眼部" draggable="false" />
-        <img id="layer-eyepiece-tube" class="layer-img ${state.eyepieceRemoved ? "hidden" : ""}" src="assets/layers/layer-eyepiece-tube.png${V}" alt=""
+        <img class="zoom-photo-img" src="assets/zoom-eyepiece-off.webp${V}" alt="望遠鏡の接眼部" draggable="false" />
+        <img id="layer-eyepiece-tube" class="layer-img ${state.eyepieceRemoved ? "hidden" : ""}" src="assets/layers/layer-eyepiece-tube.webp${V}" alt=""
           style="left:28.61%; top:49.90%; width:27.50%; height:18.96%;" draggable="false" aria-hidden="true" />
         <button class="zoom-hit" data-part="eye" style="left:24%; top:44%; width:36%; height:28%;" aria-label="接眼部アイピース"></button>
       `;
@@ -729,16 +729,16 @@
     // 5) バランスウェイト軸（トルク平衡計算・実写緑灯パッチ＋実写鋳鉄ウェイト透過PNG）
     if (zoomId === "weights") {
       warmImages([
-        `assets/zoom-weight-shaft.jpg${V}`,
-        `assets/parts/part-weight-lamp-ok.png${V}`,
-        `assets/parts/part-weight-2kg.png${V}`,
-        `assets/parts/part-weight-1kg.png${V}`
+        `assets/zoom-weight-shaft.webp${V}`,
+        `assets/parts/part-weight-lamp-ok.webp${V}`,
+        `assets/parts/part-weight-2kg.webp${V}`,
+        `assets/parts/part-weight-1kg.webp${V}`
       ]);
       const box = document.createElement("div");
       box.className = "zoom-photo-box";
       box.innerHTML = `
-        <img class="zoom-photo-img" src="assets/zoom-weight-shaft.jpg${V}" alt="バランスウェイト軸" draggable="false" />
-        <img id="weight-lamp-ok" class="layer-img ${state.balanceOk ? "" : "hidden"}" src="assets/parts/part-weight-lamp-ok.png${V}" alt=""
+        <img class="zoom-photo-img" src="assets/zoom-weight-shaft.webp${V}" alt="バランスウェイト軸" draggable="false" />
+        <img id="weight-lamp-ok" class="layer-img ${state.balanceOk ? "" : "hidden"}" src="assets/parts/part-weight-lamp-ok.webp${V}" alt=""
           style="left:57.50%; top:6.67%; width:7.78%; height:5.83%;" draggable="false" aria-hidden="true" />
         ${[1, 2, 3, 4, 5, 6].map((slot) => `
           <button class="weight-slot-hit" type="button" data-slot="${slot}"
@@ -746,11 +746,11 @@
         `).join("")}
         <button id="token-w2" class="weight-token-btn ${state.selectedWeight === 2 ? "selected" : ""}" type="button"
           style="left:${WEIGHT_SLOT_XS[state.w2Slot]}%; top:${WEIGHT_SLOT_Y}%; width:12.0%; aspect-ratio:240/246;" aria-label="2.0kg ウェイト">
-          <img src="assets/parts/part-weight-2kg.png${V}" alt="2.0kg" draggable="false" />
+          <img src="assets/parts/part-weight-2kg.webp${V}" alt="2.0kg" draggable="false" />
         </button>
         <button id="token-w1" class="weight-token-btn ${state.w1Slot === 0 ? "hidden" : ""} ${state.selectedWeight === 1 ? "selected" : ""}" type="button"
           style="left:${WEIGHT_SLOT_XS[state.w1Slot || 1]}%; top:${WEIGHT_SLOT_Y}%; width:8.6%; aspect-ratio:149/195;" aria-label="1.0kg ウェイト">
-          <img src="assets/parts/part-weight-1kg.png${V}" alt="1.0kg" draggable="false" />
+          <img src="assets/parts/part-weight-1kg.webp${V}" alt="1.0kg" draggable="false" />
         </button>
       `;
 
@@ -870,35 +870,35 @@
     // 6) 赤道儀・目盛環（1,440通り + 安全ピン排出 透過レイヤー制御）
     if (zoomId === "equatorial") {
       warmImages([
-        `assets/zoom-equatorial-base.jpg${V}`,
-        `assets/zoom-equatorial-parked.jpg${V}`,
-        `assets/layers/layer-eq-safety-pin.png${V}`,
-        `assets/parts/part-dial-ra-h.png${V}`,
-        `assets/parts/part-dial-ra-m.png${V}`,
-        `assets/parts/part-dial-dec.png${V}`
+        `assets/zoom-equatorial-base.webp${V}`,
+        `assets/zoom-equatorial-parked.webp${V}`,
+        `assets/layers/layer-eq-safety-pin.webp${V}`,
+        `assets/parts/part-dial-ra-h.webp${V}`,
+        `assets/parts/part-dial-ra-m.webp${V}`,
+        `assets/parts/part-dial-dec.webp${V}`
       ]);
       const box = document.createElement("div");
       box.className = "zoom-photo-box";
       const bgSrc = state.parked
-        ? `assets/zoom-equatorial-parked.jpg${V}`
-        : `assets/zoom-equatorial-base.jpg${V}`;
+        ? `assets/zoom-equatorial-parked.webp${V}`
+        : `assets/zoom-equatorial-base.webp${V}`;
 
       box.innerHTML = `
         <img id="img-zoom-eq" class="zoom-photo-img" src="${bgSrc}" alt="赤道儀の目盛環パネル" draggable="false" />
-        <img id="layer-eq-safety-pin" class="layer-img ${state.parked && !state.pinTaken ? "" : "hidden"}" src="assets/layers/layer-eq-safety-pin.png${V}" alt=""
+        <img id="layer-eq-safety-pin" class="layer-img ${state.parked && !state.pinTaken ? "" : "hidden"}" src="assets/layers/layer-eq-safety-pin.webp${V}" alt=""
           style="left:64.03%; top:19.06%; width:25.00%; height:19.69%;" draggable="false" aria-hidden="true" />
         <div id="eq-dial-ra-h" class="eq-dial-mount" style="left:29.8%; top:50.0%; width:30.4%;">
-          <img id="img-dial-ra-h" class="eq-dial-img" src="assets/parts/part-dial-ra-h.png${V}" alt="赤経 RA 時目盛環" draggable="false" />
+          <img id="img-dial-ra-h" class="eq-dial-img" src="assets/parts/part-dial-ra-h.webp${V}" alt="赤経 RA 時目盛環" draggable="false" />
           <button class="eq-dial-half ccw" type="button" data-dial="raH" data-dir="-1" aria-label="赤経の時目盛を左に回す"></button>
           <button class="eq-dial-half cw"  type="button" data-dial="raH" data-dir="1"  aria-label="赤経の時目盛を右に回す"></button>
         </div>
         <div id="eq-dial-dec" class="eq-dial-mount" style="left:70.1%; top:50.0%; width:30.4%;">
-          <img id="img-dial-dec" class="eq-dial-img" src="assets/parts/part-dial-dec.png${V}" alt="赤緯 DEC 目盛環" draggable="false" />
+          <img id="img-dial-dec" class="eq-dial-img" src="assets/parts/part-dial-dec.webp${V}" alt="赤緯 DEC 目盛環" draggable="false" />
           <button class="eq-dial-half ccw" type="button" data-dial="dec" data-dir="-1" aria-label="赤緯目盛を左に回す"></button>
           <button class="eq-dial-half cw"  type="button" data-dial="dec" data-dir="1"  aria-label="赤緯目盛を右に回す"></button>
         </div>
         <div id="eq-dial-ra-m" class="eq-dial-mount" style="left:49.9%; top:76.2%; width:21.0%;">
-          <img id="img-dial-ra-m" class="eq-dial-img" src="assets/parts/part-dial-ra-m.png${V}" alt="赤経 RA 分ノブ" draggable="false" />
+          <img id="img-dial-ra-m" class="eq-dial-img" src="assets/parts/part-dial-ra-m.webp${V}" alt="赤経 RA 分ノブ" draggable="false" />
           <button class="eq-dial-single" type="button" data-dial="raM" data-dir="1" aria-label="赤経の分ノブを切り替える"></button>
         </div>
         <button id="eq-pin-hit" class="zoom-hit ${state.parked && !state.pinTaken ? "" : "hidden"}"
@@ -966,7 +966,7 @@
 
           if (state.raHIndex === TARGET_RA_H && state.raMIndex === TARGET_RA_M_IDX && state.decIndex === TARGET_DEC_IDX) {
             state.parked = true;
-            imgBg.src = `assets/zoom-equatorial-parked.jpg${V}`;
+            imgBg.src = `assets/zoom-equatorial-parked.webp${V}`;
             pinLayer.classList.remove("hidden");
             pinHit.classList.remove("hidden");
             syncWideScenes();
@@ -987,17 +987,17 @@
     // 7) スリット開閉レバー盤（安全ピン挿入 → CLOSE）
     if (zoomId === "lever") {
       warmImages([
-        `assets/zoom-lever-locked.jpg${V}`,
-        `assets/zoom-lever-pinned-open.jpg${V}`,
-        `assets/zoom-lever-closed.jpg${V}`
+        `assets/zoom-lever-locked.webp${V}`,
+        `assets/zoom-lever-pinned-open.webp${V}`,
+        `assets/zoom-lever-closed.webp${V}`
       ]);
       const box = document.createElement("div");
       box.className = "zoom-photo-box";
       const src = state.slitClosed
-        ? `assets/zoom-lever-closed.jpg${V}`
+        ? `assets/zoom-lever-closed.webp${V}`
         : state.pinInserted
-        ? `assets/zoom-lever-pinned-open.jpg${V}`
-        : `assets/zoom-lever-locked.jpg${V}`;
+        ? `assets/zoom-lever-pinned-open.webp${V}`
+        : `assets/zoom-lever-locked.webp${V}`;
       box.innerHTML = `
         <img id="img-zoom-lever" class="zoom-photo-img" src="${src}" alt="スリット開閉レバー盤" draggable="false" />
         <button class="zoom-hit" data-part="socket" style="left:19%; top:41%; width:20%; height:16%;" aria-label="安全ピン挿入穴"></button>
@@ -1013,7 +1013,7 @@
           Sound.metalClink();
           state.pinInserted = true;
           removeItem("safety_pin");
-          imgEl.src = `assets/zoom-lever-pinned-open.jpg${V}`;
+          imgEl.src = `assets/zoom-lever-pinned-open.webp${V}`;
           saveState();
           setMessage("赤い安全ピンを左のロック穴に差し込んだ！これでレバーを CLOSE へ倒せる。");
           return true;
@@ -1058,7 +1058,7 @@
         setTimeout(() => Sound.slide(), 80);
         setTimeout(() => Sound.unlock(), 280);
         state.slitClosed = true;
-        imgEl.src = `assets/zoom-lever-closed.jpg${V}`;
+        imgEl.src = `assets/zoom-lever-closed.webp${V}`;
         syncWideScenes();
         saveState();
         Sound.updateEnvironment({ room: state.room, slitClosed: true, cleared: false });

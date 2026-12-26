@@ -33,44 +33,44 @@
       name: "マッチ箱",
       inspectable: true,
       desc: "理科実験用の赤頭マッチ。アルコールランプの点火に使えそうだ。",
-      img: "assets/item-matchbox.jpg"
+      img: "assets/item-matchbox.webp"
     },
     paperBlank: {
       id: "paperBlank",
       name: "白紙の実験紙",
       inspectable: true,
       desc: "一見なにも書かれていないクリーム色の実験用紙。わずかに酸っぱい柑橘の匂いがする。",
-      img: "assets/item-paper-blank.jpg"
+      img: "assets/item-paper-blank.webp"
     },
     paperRevealed: {
       id: "paperRevealed",
       name: "炙り出したメモ",
       inspectable: true,
       openOnFirstClick: true,
-      inspectDocImg: "assets/memo-revealed.jpg?v=2",
+      inspectDocImg: "assets/memo-revealed.webp?v=2",
       desc: "アルコールランプの熱で焦げ茶色の図と文字が浮かび上がった。",
-      img: "assets/item-paper-revealed.jpg"
+      img: "assets/item-paper-revealed.webp"
     },
     metalBlock: {
       id: "metalBlock",
       name: "金属片",
       inspectable: true,
       desc: "密度測定実験に使うずっしりした銀色の円柱金属片。沈めやすいよう細い糸が結んである。",
-      img: "assets/item-metal-block.jpg"
+      img: "assets/item-metal-block.webp"
     },
     slide: {
       id: "slide",
       name: "プレパラート",
       inspectable: true,
       desc: "カバーガラスの下に極小の暗色結晶繊維が封入された標本プレパラート。肉眼では小さすぎて測れない。",
-      img: "assets/item-slide.jpg"
+      img: "assets/item-slide.webp"
     },
     doorKey: {
       id: "doorKey",
       name: "廊下側の鍵",
       inspectable: true,
       desc: "鍵保管庫から取り出した古びた真鍮の合鍵。廊下側の木製引き戸に合いそうだ。",
-      img: "assets/item-door-key.jpg"
+      img: "assets/item-door-key.webp"
     }
   };
 
@@ -87,47 +87,47 @@
   }
 
   const TIER1_IMAGES = [
-    "assets/scene-bench-dim.jpg",
-    "assets/scene-cabinet-dim.jpg",
-    "assets/scene-window-closed.jpg"
+    "assets/scene-bench-dim.webp",
+    "assets/scene-cabinet-dim.webp",
+    "assets/scene-window-closed.webp"
   ];
 
   const TIER2_IMAGES = [
-    "assets/scene-bench-sun.jpg",
-    "assets/scene-cabinet-sun.jpg",
-    "assets/scene-window-open.jpg",
-    "assets/zoom-drawer-open.jpg",
-    "assets/zoom-drawer-empty.jpg",
-    "assets/zoom-shelf-111.jpg",
-    "assets/zoom-shelf-000.jpg",
-    "assets/zoom-lamp-capped.jpg",
-    "assets/zoom-lamp-uncapped.jpg",
-    "assets/zoom-lamp-lit.jpg",
-    "assets/zoom-lamp-reveal.jpg",
-    "assets/zoom-balance-empty.jpg",
-    "assets/zoom-balance-left.jpg",
-    "assets/zoom-balance-level.jpg",
-    "assets/zoom-balance-right.jpg",
-    "assets/zoom-cylinder-empty.jpg",
-    "assets/zoom-cylinder-50.jpg",
-    "assets/zoom-cylinder-71.jpg?v=2",
-    "assets/zoom-meniscus-50.jpg",
-    "assets/zoom-meniscus-72.jpg",
-    "assets/zoom-microscope-empty.jpg",
-    "assets/zoom-microscope-slide.jpg",
-    "assets/eyepiece-micrometer.jpg",
-    "assets/memo-revealed.jpg?v=2",
-    "assets/zoom-safe-keypad.jpg",
-    "assets/zoom-safe-open.jpg",
-    "assets/zoom-safe-empty.jpg",
-    "assets/zoom-blackboard.jpg?v=2",
-    "assets/zoom-trash.jpg",
-    "assets/item-matchbox.jpg",
-    "assets/item-paper-blank.jpg",
-    "assets/item-paper-revealed.jpg",
-    "assets/item-metal-block.jpg",
-    "assets/item-slide.jpg",
-    "assets/item-door-key.jpg"
+    "assets/scene-bench-sun.webp",
+    "assets/scene-cabinet-sun.webp",
+    "assets/scene-window-open.webp",
+    "assets/zoom-drawer-open.webp",
+    "assets/zoom-drawer-empty.webp",
+    "assets/zoom-shelf-111.webp",
+    "assets/zoom-shelf-000.webp",
+    "assets/zoom-lamp-capped.webp",
+    "assets/zoom-lamp-uncapped.webp",
+    "assets/zoom-lamp-lit.webp",
+    "assets/zoom-lamp-reveal.webp",
+    "assets/zoom-balance-empty.webp",
+    "assets/zoom-balance-left.webp",
+    "assets/zoom-balance-level.webp",
+    "assets/zoom-balance-right.webp",
+    "assets/zoom-cylinder-empty.webp",
+    "assets/zoom-cylinder-50.webp",
+    "assets/zoom-cylinder-71.webp?v=2",
+    "assets/zoom-meniscus-50.webp",
+    "assets/zoom-meniscus-72.webp",
+    "assets/zoom-microscope-empty.webp",
+    "assets/zoom-microscope-slide.webp",
+    "assets/eyepiece-micrometer.webp",
+    "assets/memo-revealed.webp?v=2",
+    "assets/zoom-safe-keypad.webp",
+    "assets/zoom-safe-open.webp",
+    "assets/zoom-safe-empty.webp",
+    "assets/zoom-blackboard.webp?v=2",
+    "assets/zoom-trash.webp",
+    "assets/item-matchbox.webp",
+    "assets/item-paper-blank.webp",
+    "assets/item-paper-revealed.webp",
+    "assets/item-metal-block.webp",
+    "assets/item-slide.webp",
+    "assets/item-door-key.webp"
   ];
 
   let tier2Started = false;
@@ -291,9 +291,9 @@
   }
 
   function syncWideScenes() {
-    const bSrc = state.curtainOpen ? "assets/scene-bench-sun.jpg" : "assets/scene-bench-dim.jpg";
-    const cSrc = state.curtainOpen ? "assets/scene-cabinet-sun.jpg" : "assets/scene-cabinet-dim.jpg";
-    const wSrc = state.curtainOpen ? "assets/scene-window-open.jpg" : "assets/scene-window-closed.jpg";
+    const bSrc = state.curtainOpen ? "assets/scene-bench-sun.webp" : "assets/scene-bench-dim.webp";
+    const cSrc = state.curtainOpen ? "assets/scene-cabinet-sun.webp" : "assets/scene-cabinet-dim.webp";
+    const wSrc = state.curtainOpen ? "assets/scene-window-open.webp" : "assets/scene-window-closed.webp";
     if (!imgSceneBench.src.endsWith(bSrc)) imgSceneBench.src = bSrc;
     if (!imgSceneCabinet.src.endsWith(cSrc)) imgSceneCabinet.src = cSrc;
     if (!imgSceneWindow.src.endsWith(wSrc)) imgSceneWindow.src = wSrc;
@@ -429,11 +429,11 @@
 
   // 1. 実験台の引き出し（マッチ箱）
   function drawerImgSrc() {
-    return state.matchTaken ? "assets/zoom-drawer-empty.jpg" : "assets/zoom-drawer-open.jpg";
+    return state.matchTaken ? "assets/zoom-drawer-empty.webp" : "assets/zoom-drawer-open.webp";
   }
 
   function openDrawerZoom() {
-    warmImages(["assets/zoom-drawer-open.jpg", "assets/zoom-drawer-empty.jpg"]);
+    warmImages(["assets/zoom-drawer-open.webp", "assets/zoom-drawer-empty.webp"]);
     Sound.drawer();
     openZoom("drawer", `
       <div class="zoom-photo-box">
@@ -464,7 +464,7 @@
     const b0 = state.metalTaken ? 0 : 1;
     const b1 = state.paperTaken ? 0 : 1;
     const b2 = state.slideTaken ? 0 : 1;
-    return `assets/zoom-shelf-${b0}${b1}${b2}.jpg`;
+    return `assets/zoom-shelf-${b0}${b1}${b2}.webp`;
   }
 
   function syncShelfUi() {
@@ -474,10 +474,10 @@
 
   function openShelfZoom() {
     warmImages([
-      "assets/zoom-shelf-111.jpg", "assets/zoom-shelf-011.jpg",
-      "assets/zoom-shelf-101.jpg", "assets/zoom-shelf-110.jpg",
-      "assets/zoom-shelf-001.jpg", "assets/zoom-shelf-010.jpg",
-      "assets/zoom-shelf-100.jpg", "assets/zoom-shelf-000.jpg"
+      "assets/zoom-shelf-111.webp", "assets/zoom-shelf-011.webp",
+      "assets/zoom-shelf-101.webp", "assets/zoom-shelf-110.webp",
+      "assets/zoom-shelf-001.webp", "assets/zoom-shelf-010.webp",
+      "assets/zoom-shelf-100.webp", "assets/zoom-shelf-000.webp"
     ]);
     openZoom("shelf", `
       <div class="zoom-photo-box">
@@ -538,17 +538,17 @@
 
   // 3. アルコールランプ（キャップ外し→マッチ点火→炙り出し）
   function lampImgSrc() {
-    if (state.lampState === "lit") return "assets/zoom-lamp-lit.jpg";
-    if (state.lampState === "uncapped") return "assets/zoom-lamp-uncapped.jpg";
-    return "assets/zoom-lamp-capped.jpg";
+    if (state.lampState === "lit") return "assets/zoom-lamp-lit.webp";
+    if (state.lampState === "uncapped") return "assets/zoom-lamp-uncapped.webp";
+    return "assets/zoom-lamp-capped.webp";
   }
 
   function openLampZoom() {
     warmImages([
-      "assets/zoom-lamp-capped.jpg",
-      "assets/zoom-lamp-uncapped.jpg",
-      "assets/zoom-lamp-lit.jpg",
-      "assets/zoom-lamp-reveal.jpg"
+      "assets/zoom-lamp-capped.webp",
+      "assets/zoom-lamp-uncapped.webp",
+      "assets/zoom-lamp-lit.webp",
+      "assets/zoom-lamp-reveal.webp"
     ]);
     openZoom("lamp", `
       <div class="zoom-photo-box">
@@ -585,7 +585,7 @@
       } else if (state.lampState === "lit") {
         if (state.selectedItem === "paperBlank") {
           Sound.paper();
-          syncLamp("assets/zoom-lamp-reveal.jpg");
+          syncLamp("assets/zoom-lamp-reveal.webp");
           state.paperRevealed = true;
           replaceItem("paperBlank", "paperRevealed");
           setMessage("白紙の実験紙を炎の上にかざすと、焦げ茶色の図と文字が浮かび上がった！");
@@ -622,11 +622,11 @@
 
   // 4. 上皿天秤（実物分銅計測ミニゲーム：63g = 50+10+2+1、インプレースDOM更新）
   function balanceImgSrc() {
-    if (!state.balanceHasMetal) return "assets/zoom-balance-empty.jpg";
+    if (!state.balanceHasMetal) return "assets/zoom-balance-empty.webp";
     const total = currentWeightsSum();
-    if (total === TARGET_MASS) return "assets/zoom-balance-level.jpg";
-    if (total < TARGET_MASS) return "assets/zoom-balance-left.jpg";
-    return "assets/zoom-balance-right.jpg";
+    if (total === TARGET_MASS) return "assets/zoom-balance-level.webp";
+    if (total < TARGET_MASS) return "assets/zoom-balance-left.webp";
+    return "assets/zoom-balance-right.webp";
   }
 
   function syncBalanceUi() {
@@ -648,10 +648,10 @@
 
   function openBalanceZoom() {
     warmImages([
-      "assets/zoom-balance-empty.jpg",
-      "assets/zoom-balance-left.jpg",
-      "assets/zoom-balance-level.jpg",
-      "assets/zoom-balance-right.jpg"
+      "assets/zoom-balance-empty.webp",
+      "assets/zoom-balance-left.webp",
+      "assets/zoom-balance-level.webp",
+      "assets/zoom-balance-right.webp"
     ]);
 
     const weightsHtml = WEIGHT_VALUES.map((w) =>
@@ -728,9 +728,9 @@
 
   // 5. 流し・100mLメスシリンダー（排水法：50mL → 72mL = Δ22cm³、水平マクロ読取対応）
   function cylinderImgSrc() {
-    if (state.cylinderState === "71" || state.cylinderState === "72") return "assets/zoom-cylinder-71.jpg?v=2";
-    if (state.cylinderState === "50") return "assets/zoom-cylinder-50.jpg";
-    return "assets/zoom-cylinder-empty.jpg";
+    if (state.cylinderState === "71" || state.cylinderState === "72") return "assets/zoom-cylinder-71.webp?v=2";
+    if (state.cylinderState === "50") return "assets/zoom-cylinder-50.webp";
+    return "assets/zoom-cylinder-empty.webp";
   }
 
   function syncCylinderUi() {
@@ -740,8 +740,8 @@
 
   function openMeniscusZoom() {
     const isSubmerged = state.cylinderState === "71" || state.cylinderState === "72";
-    const src = isSubmerged ? "assets/zoom-meniscus-72.jpg" : "assets/zoom-meniscus-50.jpg";
-    warmImages(["assets/zoom-meniscus-50.jpg", "assets/zoom-meniscus-72.jpg"]);
+    const src = isSubmerged ? "assets/zoom-meniscus-72.webp" : "assets/zoom-meniscus-50.webp";
+    warmImages(["assets/zoom-meniscus-50.webp", "assets/zoom-meniscus-72.webp"]);
     openZoom("meniscus", `
       <div class="zoom-photo-box">
         <img class="zoom-photo-img" src="${src}" alt="メスシリンダー水平目盛" draggable="false" />
@@ -754,11 +754,11 @@
 
   function openCylinderZoom() {
     warmImages([
-      "assets/zoom-cylinder-empty.jpg",
-      "assets/zoom-cylinder-50.jpg",
-      "assets/zoom-cylinder-71.jpg?v=2",
-      "assets/zoom-meniscus-50.jpg",
-      "assets/zoom-meniscus-72.jpg"
+      "assets/zoom-cylinder-empty.webp",
+      "assets/zoom-cylinder-50.webp",
+      "assets/zoom-cylinder-71.webp?v=2",
+      "assets/zoom-meniscus-50.webp",
+      "assets/zoom-meniscus-72.webp"
     ]);
     openZoom("cylinder", `
       <div class="zoom-photo-box">
@@ -834,14 +834,14 @@
 
   // 6. 光学顕微鏡 & 接眼レンズ（西日の暗幕開閉＋連続ピント調整ミニゲーム）
   function microscopeImgSrc() {
-    return state.slideMounted ? "assets/zoom-microscope-slide.jpg" : "assets/zoom-microscope-empty.jpg";
+    return state.slideMounted ? "assets/zoom-microscope-slide.webp" : "assets/zoom-microscope-empty.webp";
   }
 
   function openMicroscopeZoom() {
     warmImages([
-      "assets/zoom-microscope-empty.jpg",
-      "assets/zoom-microscope-slide.jpg",
-      "assets/eyepiece-micrometer.jpg"
+      "assets/zoom-microscope-empty.webp",
+      "assets/zoom-microscope-slide.webp",
+      "assets/eyepiece-micrometer.webp"
     ]);
     openZoom("microscope", `
       <div class="zoom-photo-box">
@@ -916,7 +916,7 @@
 
     openZoom("eyepiece", `
       <div class="zoom-photo-box">
-        <img id="img-eyepiece" class="eyepiece-img" src="assets/eyepiece-micrometer.jpg" alt="顕微鏡の視野" draggable="false" />
+        <img id="img-eyepiece" class="eyepiece-img" src="assets/eyepiece-micrometer.webp" alt="顕微鏡の視野" draggable="false" />
         <div class="micro-controls" data-dev-label="ピントねじ">
           <span class="micro-label">FOCUS</span>
           <button id="micro-dec" class="micro-step-btn" type="button" aria-label="ピントを下げる">−</button>
@@ -951,9 +951,9 @@
 
   // 7. 鍵保管庫（全画面マクロキーパッド → 解錠で扉オープン → 物理「廊下側の鍵」取得）
   function safeImgSrc() {
-    if (!state.safeUnlocked) return "assets/zoom-safe-keypad.jpg";
-    if (!state.keyTaken) return "assets/zoom-safe-open.jpg";
-    return "assets/zoom-safe-empty.jpg";
+    if (!state.safeUnlocked) return "assets/zoom-safe-keypad.webp";
+    if (!state.keyTaken) return "assets/zoom-safe-open.webp";
+    return "assets/zoom-safe-empty.webp";
   }
 
   function syncSafeLcd(isErr = false) {
@@ -974,9 +974,9 @@
   function openSafeZoom() {
     detachSafeKeydown();
     warmImages([
-      "assets/zoom-safe-keypad.jpg",
-      "assets/zoom-safe-open.jpg",
-      "assets/zoom-safe-empty.jpg"
+      "assets/zoom-safe-keypad.webp",
+      "assets/zoom-safe-open.webp",
+      "assets/zoom-safe-empty.webp"
     ]);
 
     if (state.safeUnlocked) {
@@ -1012,7 +1012,7 @@
 
     openZoom("safe", `
       <div class="zoom-photo-box">
-        <img id="img-zoom-safe" class="zoom-photo-img" src="assets/zoom-safe-keypad.jpg" alt="鍵保管庫キーパッド" draggable="false" />
+        <img id="img-zoom-safe" class="zoom-photo-img" src="assets/zoom-safe-keypad.webp" alt="鍵保管庫キーパッド" draggable="false" />
         <div id="safe-lcd" class="safe-lcd">${state.safeInput.padEnd(4, "·")}</div>
         <div class="safe-key-grid">${btnsHtml}</div>
         <button id="safe-handle-hit" class="zoom-hit" type="button" data-dev-label="金庫ハンドル"
@@ -1100,7 +1100,7 @@
   function openBlackboardZoom() {
     openZoom("blackboard", `
       <div class="zoom-photo-box">
-        <img class="zoom-photo-img" src="assets/zoom-blackboard.jpg?v=2" alt="黒板" draggable="false" />
+        <img class="zoom-photo-img" src="assets/zoom-blackboard.webp?v=2" alt="黒板" draggable="false" />
       </div>
     `);
     setMessage("チョークで「物質の密度」の公式と、試料番号ごとの密度表が書かれている。");
@@ -1109,7 +1109,7 @@
   function openTrashZoom() {
     openZoom("trash", `
       <div class="zoom-photo-box">
-        <img class="zoom-photo-img" src="assets/zoom-trash.jpg" alt="ゴミ箱" draggable="false" />
+        <img class="zoom-photo-img" src="assets/zoom-trash.webp" alt="ゴミ箱" draggable="false" />
       </div>
     `);
     setMessage("丸めたろ紙とちり紙が数枚入っているだけだ。手がかりになりそうなものはない。");

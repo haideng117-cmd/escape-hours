@@ -251,7 +251,7 @@ html, body {
   animation: pendulum-swing 1.7s ease-in-out infinite;
 }
 
-/* 実写真鍮ドラム数字（assets/parts/d0..d9.png） */
+/* 実写真鍮ドラム数字（assets/parts/d0..d9.webp） */
 .drum-digit-img {
   position: absolute;
   object-fit: fill;
@@ -260,7 +260,7 @@ html, body {
   z-index: 4;
 }
 
-/* オルゴール実写進行インジケーター球（assets/parts/note-lamp-on.png） */
+/* オルゴール実写進行インジケーター球（assets/parts/note-lamp-on.webp） */
 .note-lamp-img {
   position: absolute;
   top: 38.90%;

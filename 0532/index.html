@@ -21,14 +21,14 @@
   <meta name="twitter:title" content="AM 5:32 の映写室" />
   <meta name="twitter:description" content="午前5時32分、夜明け前の35mm映写室からの短編脱出ゲーム（3〜5分）。" />
   <meta name="twitter:image" content="https://escape-hours.ellan-hub.workers.dev/0532/assets/ogp.jpg?v=1" />
-  <link rel="stylesheet" href="style.css?v=3" />
+  <link rel="stylesheet" href="style.css?v=4" />
 </head>
 <body>
   <div id="app">
     <!-- タイトル画面 -->
     <section id="title-screen" class="screen active">
       <div class="cover-frame">
-        <img class="cover-bg-img" src="assets/title-bg.jpg" alt="AM 5:32 の映写室" />
+        <img class="cover-bg-img" src="assets/title-bg.webp" alt="AM 5:32 の映写室" />
         <div class="cover-vignette"></div>
         <div class="cover-inner">
           <p class="cover-meta">05:32 &nbsp;·&nbsp; PROJECTION BOOTH</p>
@@ -63,7 +63,7 @@
         <div id="stage" class="stage">
           <!-- Room 0: 映写機・覗き窓 -->
           <div id="scene-projector" class="scene-layer active">
-            <img id="img-scene-projector" class="scene-img" src="assets/scene-projector.jpg" alt="映写機・覗き窓" draggable="false" />
+            <img id="img-scene-projector" class="scene-img" src="assets/scene-projector.webp" alt="映写機・覗き窓" draggable="false" />
             <button class="hotspot" data-action="projector" data-dev-id="P1" data-dev-label="35mm映写機"
               style="left:36%; top:24%; width:30%; height:70%;" aria-label="35mm映写機"></button>
             <button class="hotspot" data-action="port" data-dev-id="P2" data-dev-label="覗き窓"
@@ -74,7 +74,7 @@
 
           <!-- Room 1: 巻戻し台・フィルム棚 -->
           <div id="scene-bench" class="scene-layer">
-            <img id="img-scene-bench" class="scene-img" src="assets/scene-bench.jpg" alt="巻戻し台・フィルム棚" draggable="false" />
+            <img id="img-scene-bench" class="scene-img" src="assets/scene-bench.webp" alt="巻戻し台・フィルム棚" draggable="false" />
             <button class="hotspot" data-action="cans" data-dev-id="B1" data-dev-label="フィルム缶棚"
               style="left:16%; top:19%; width:42%; height:16%;" aria-label="フィルム缶棚"></button>
             <button class="hotspot" data-action="rewinder" data-dev-id="B2" data-dev-label="フィルム巻戻し機"
@@ -85,7 +85,7 @@
 
           <!-- Room 2: 鉄扉・操作盤 -->
           <div id="scene-door" class="scene-layer">
-            <img id="img-scene-door" class="scene-img" src="assets/scene-door.jpg" alt="鉄扉・操作盤" draggable="false" />
+            <img id="img-scene-door" class="scene-img" src="assets/scene-door.webp" alt="鉄扉・操作盤" draggable="false" />
             <button class="hotspot" data-action="door" data-dev-id="D1" data-dev-label="鉄扉"
               style="left:8%; top:9%; width:30%; height:85%;" aria-label="鉄扉"></button>
             <button class="hotspot" data-action="keypad" data-dev-id="D2" data-dev-label="キーパッド"
@@ -145,7 +145,7 @@
     <!-- クリア画面 -->
     <section id="clear-screen" class="screen">
       <div class="cover-frame clear-cover">
-        <img class="cover-bg-img clear-bg-img" src="assets/title-bg.jpg" alt="" />
+        <img class="cover-bg-img clear-bg-img" src="assets/title-bg.webp" alt="" />
         <div class="cover-vignette clear-vignette"></div>
         <div class="cover-inner clear-content">
           <p class="cover-meta">ESCAPED</p>
@@ -187,8 +187,8 @@
     </div>
   </div>
 
-  <script src="sound.js?v=2"></script>
-  <script src="game.js?v=4"></script>
-  <script src="devmode.js?v=1"></script>
+  <script src="sound.js?v=3"></script>
+  <script src="game.js?v=5"></script>
+  <script src="devmode.js?v=2"></script>
 </body>
 </html>

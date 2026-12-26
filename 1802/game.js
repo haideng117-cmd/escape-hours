@@ -24,7 +24,7 @@
     { index: 3, color: "白", role: "閉塞", left: 55, width: 16 }
   ];
 
-  // 実測スロット座標（720×960 基準・assets/parts/d0..d9.png）
+  // 実測スロット座標（720×960 基準・assets/parts/d0..d9.webp）
   const DRAWER_DRUM_LEFT_PCT = [23.61, 44.86, 66.11];
   const DRAWER_HIT_BOXES = [
     { left: 19, width: 19 },
@@ -34,13 +34,13 @@
 
   // Nano Banana 3 レイヤー分解・自動トリム座標（manifest.json 完全一致）
   const LAYERS = {
-    drawerTablet: { src: `assets/layers/layer-drawer-tablet.png${V}`, style: "left:14.58%; top:39.06%; width:31.81%; height:25.42%;" },
-    drawerMirror: { src: `assets/layers/layer-drawer-mirror.png${V}`, style: "left:58.06%; top:21.35%; width:31.94%; height:62.29%;" },
-    toolboxPunch: { src: `assets/layers/layer-toolbox-punch.png${V}`, style: "left:29.03%; top:62.71%; width:42.50%; height:13.65%;" },
-    keyboxKey:    { src: `assets/layers/layer-keybox-key.png${V}`,    style: "left:47.64%; top:51.46%; width:8.47%; height:17.50%;" },
-    tabletInSlot: { src: `assets/layers/layer-tablet-in-slot.png${V}`,style: "left:46.53%; top:21.67%; width:6.94%; height:28.23%;" },
-    panelTablet:  { src: `assets/layers/layer-panel-tablet-inserted.png${V}`, style: "left:73.89%; top:38.75%; width:6.39%; height:7.50%;" },
-    gaugePlate:   { src: `assets/layers/layer-gauge-plate.png${V}`,   left: "24.72%", width: "49.31%", height: "23.12%", topIdle: "15.83%", topMatched: "28.54%" }
+    drawerTablet: { src: `assets/layers/layer-drawer-tablet.webp${V}`, style: "left:14.58%; top:39.06%; width:31.81%; height:25.42%;" },
+    drawerMirror: { src: `assets/layers/layer-drawer-mirror.webp${V}`, style: "left:58.06%; top:21.35%; width:31.94%; height:62.29%;" },
+    toolboxPunch: { src: `assets/layers/layer-toolbox-punch.webp${V}`, style: "left:29.03%; top:62.71%; width:42.50%; height:13.65%;" },
+    keyboxKey:    { src: `assets/layers/layer-keybox-key.webp${V}`,    style: "left:47.64%; top:51.46%; width:8.47%; height:17.50%;" },
+    tabletInSlot: { src: `assets/layers/layer-tablet-in-slot.webp${V}`,style: "left:46.53%; top:21.67%; width:6.94%; height:28.23%;" },
+    panelTablet:  { src: `assets/layers/layer-panel-tablet-inserted.webp${V}`, style: "left:73.89%; top:38.75%; width:6.39%; height:7.50%;" },
+    gaugePlate:   { src: `assets/layers/layer-gauge-plate.webp${V}`,   left: "24.72%", width: "49.31%", height: "23.12%", topIdle: "15.83%", topMatched: "28.54%" }
   };
 
   const ROOMS = [
@@ -53,25 +53,25 @@
     inspection_mirror: {
       id: "inspection_mirror",
       name: "保守用点検鏡",
-      img: `assets/item-inspection-mirror.png${V}`,
+      img: `assets/item-inspection-mirror.webp${V}`,
       desc: "角度の付いた丸い点検鏡。柄尻が四角凸（忍び錠キー）の形をしている。"
     },
     brass_tablet: {
       id: "brass_tablet",
       name: "真鍮通票（□）",
-      img: `assets/item-brass-tablet.png${V}`,
+      img: `assets/item-brass-tablet.webp${V}`,
       desc: "第3閉塞区間用の真鍮通票。中央に大きな正方形（□）の穴が空いている。"
     },
     ticket_punch: {
       id: "ticket_punch",
       name: "駅務用改札鋏",
-      img: `assets/item-ticket-punch.png${V}`,
+      img: `assets/item-ticket-punch.webp${V}`,
       desc: "駅長決裁で使う金属製の改札鋏。刃先が「凸型（山型）」になっている。"
     },
     platform_key: {
       id: "platform_key",
       name: "ホーム本鍵",
-      img: `assets/item-platform-key.png${V}`,
+      img: `assets/item-platform-key.webp${V}`,
       desc: "ホーム扉の解錠に使う真鍮製の本鍵。赤いベークライトの札が付いている。"
     }
   };
@@ -168,41 +168,41 @@
 
   function preloadBackground() {
     const queue = [
-      `assets/scene-desk.jpg${V}`,
-      `assets/scene-door.jpg${V}`,
-      `assets/scene-desk-unlocked.jpg${V}`,
-      `assets/scene-panel-locked.jpg${V}`,
-      `assets/zoom-clock-memo.jpg${V}`,
-      `assets/zoom-desk-docs.jpg${V}`,
-      `assets/zoom-ticket-gauge-bg.jpg${V}`,
+      `assets/scene-desk.webp${V}`,
+      `assets/scene-door.webp${V}`,
+      `assets/scene-desk-unlocked.webp${V}`,
+      `assets/scene-panel-locked.webp${V}`,
+      `assets/zoom-clock-memo.webp${V}`,
+      `assets/zoom-desk-docs.webp${V}`,
+      `assets/zoom-ticket-gauge-bg.webp${V}`,
       LAYERS.gaugePlate.src,
-      `assets/zoom-drawer-lock.jpg${V}`,
-      `assets/zoom-drawer-open-bg.jpg${V}`,
+      `assets/zoom-drawer-lock.webp${V}`,
+      `assets/zoom-drawer-open-bg.webp${V}`,
       LAYERS.drawerTablet.src,
       LAYERS.drawerMirror.src,
-      `assets/zoom-wiring.jpg${V}`,
-      `assets/zoom-panel-0.jpg${V}`,
-      `assets/zoom-panel-1.jpg${V}`,
-      `assets/zoom-panel-2.jpg${V}`,
-      `assets/zoom-panel-3.jpg${V}`,
-      `assets/zoom-panel-4.jpg${V}`,
+      `assets/zoom-wiring.webp${V}`,
+      `assets/zoom-panel-0.webp${V}`,
+      `assets/zoom-panel-1.webp${V}`,
+      `assets/zoom-panel-2.webp${V}`,
+      `assets/zoom-panel-3.webp${V}`,
+      `assets/zoom-panel-4.webp${V}`,
       LAYERS.panelTablet.src,
-      `assets/zoom-tablet-lock-bg.jpg${V}`,
+      `assets/zoom-tablet-lock-bg.webp${V}`,
       LAYERS.tabletInSlot.src,
-      `assets/parts/tablet-dial-ring.png${V}`,
-      `assets/zoom-panel-mirror.jpg${V}`,
-      `assets/zoom-toolbox-closed.jpg${V}`,
-      `assets/zoom-toolbox-open-bg.jpg${V}`,
-      `assets/zoom-toolbox-plate.jpg${V}`,
+      `assets/parts/tablet-dial-ring.webp${V}`,
+      `assets/zoom-panel-mirror.webp${V}`,
+      `assets/zoom-toolbox-closed.webp${V}`,
+      `assets/zoom-toolbox-open-bg.webp${V}`,
+      `assets/zoom-toolbox-plate.webp${V}`,
       LAYERS.toolboxPunch.src,
-      `assets/zoom-keybox-locked.jpg${V}`,
-      `assets/zoom-keybox-open-bg.jpg${V}`,
+      `assets/zoom-keybox-locked.webp${V}`,
+      `assets/zoom-keybox-open-bg.webp${V}`,
       LAYERS.keyboxKey.src,
-      ...Array.from({ length: 10 }, (_, i) => `assets/parts/d${i}.png${V}`),
-      `assets/item-inspection-mirror.png${V}`,
-      `assets/item-brass-tablet.png${V}`,
-      `assets/item-ticket-punch.png${V}`,
-      `assets/item-platform-key.png${V}`
+      ...Array.from({ length: 10 }, (_, i) => `assets/parts/d${i}.webp${V}`),
+      `assets/item-inspection-mirror.webp${V}`,
+      `assets/item-brass-tablet.webp${V}`,
+      `assets/item-ticket-punch.webp${V}`,
+      `assets/item-platform-key.webp${V}`
     ];
     let idx = 0;
     const pump = () => {
@@ -382,11 +382,11 @@
 
   function syncSceneImages() {
     imgScenePanel.src = state.panelLocked
-      ? `assets/scene-panel-locked.jpg${V}`
-      : `assets/scene-panel.jpg${V}`;
+      ? `assets/scene-panel-locked.webp${V}`
+      : `assets/scene-panel.webp${V}`;
     imgSceneDesk.src = state.panelLocked
-      ? `assets/scene-desk-unlocked.jpg${V}`
-      : `assets/scene-desk.jpg${V}`;
+      ? `assets/scene-desk-unlocked.webp${V}`
+      : `assets/scene-desk.webp${V}`;
   }
 
   function setRoom(idx, playMoveSe = false) {
@@ -503,12 +503,12 @@
 
     if (type === "clock") {
       state.sawClock = true;
-      renderSimpleZoom(`assets/zoom-clock-memo.jpg${V}`, "壁時計と点検札");
+      renderSimpleZoom(`assets/zoom-clock-memo.webp${V}`, "壁時計と点検札");
       setMessage("時計は 18:02。点検札に「進み誤差 +2分」——実時刻は 18:00 だ。", true);
       Sound.paper();
     } else if (type === "docs") {
       state.sawDocs = true;
-      renderSimpleZoom(`assets/zoom-desk-docs.jpg${V}`, "運行図表と付番規則");
+      renderSimpleZoom(`assets/zoom-desk-docs.webp${V}`, "運行図表と付番規則");
       setMessage("運行図表と付番規則。実時刻 18:00 の直前通過便を割り出せそうだ。", true);
       Sound.paper();
     } else if (type === "gauge") {
@@ -518,26 +518,26 @@
       renderDrawerZoom();
     } else if (type === "wiring") {
       state.sawWiring = true;
-      renderSimpleZoom(`assets/zoom-wiring.jpg${V}`, "構内配線図");
+      renderSimpleZoom(`assets/zoom-wiring.webp${V}`, "構内配線図");
       setMessage("構内配線図（青▲=場内 / 黄◆=転轍 / 赤●=出発 / 白■=閉塞）。", true);
     } else if (type === "panel") {
       warmImages([
-        `assets/zoom-panel-1.jpg${V}`,
-        `assets/zoom-panel-2.jpg${V}`,
-        `assets/zoom-panel-3.jpg${V}`,
-        `assets/zoom-panel-4.jpg${V}`,
+        `assets/zoom-panel-1.webp${V}`,
+        `assets/zoom-panel-2.webp${V}`,
+        `assets/zoom-panel-3.webp${V}`,
+        `assets/zoom-panel-4.webp${V}`,
         LAYERS.panelTablet.src,
-        `assets/zoom-tablet-lock-bg.jpg${V}`,
+        `assets/zoom-tablet-lock-bg.webp${V}`,
         LAYERS.tabletInSlot.src,
-        `assets/parts/tablet-dial-ring.png${V}`,
-        `assets/zoom-panel-mirror.jpg${V}`
+        `assets/parts/tablet-dial-ring.webp${V}`,
+        `assets/zoom-panel-mirror.webp${V}`
       ]);
       renderPanelZoom();
     } else if (type === "tablet") {
       renderTabletZoom();
     } else if (type === "mirror") {
       state.sawMirrorPlate = true;
-      renderSimpleZoom(`assets/zoom-panel-mirror.jpg${V}`, "点検鏡に映った下部銘板");
+      renderSimpleZoom(`assets/zoom-panel-mirror.webp${V}`, "点検鏡に映った下部銘板");
       setMessage("銘板が映った。『通票ノッチ設定値 ＝ 対象番線 ＋ 通票の角数（引込線：□穴）』", true);
       Sound.metalClink();
     } else if (type === "toolbox") {
@@ -569,7 +569,7 @@
   function renderGaugeZoom() {
     const box = document.createElement("div");
     box.className = "zoom-photo-box";
-    box.appendChild(makeImg(`assets/zoom-ticket-gauge-bg.jpg${V}`, "臨時運転通告券と入鋏確認ゲージ"));
+    box.appendChild(makeImg(`assets/zoom-ticket-gauge-bg.webp${V}`, "臨時運転通告券と入鋏確認ゲージ"));
 
     const plate = makeImg(
       LAYERS.gaugePlate.src,
@@ -617,14 +617,14 @@
     box.className = "zoom-photo-box";
 
     if (!state.drawerUnlocked) {
-      warmImages(Array.from({ length: 10 }, (_, i) => `assets/parts/d${i}.png${V}`));
-      warmImages([`assets/zoom-drawer-open-bg.jpg${V}`, LAYERS.drawerTablet.src, LAYERS.drawerMirror.src]);
-      box.appendChild(makeImg(`assets/zoom-drawer-lock.jpg${V}`, "卓上引き出しのダイヤル錠"));
+      warmImages(Array.from({ length: 10 }, (_, i) => `assets/parts/d${i}.webp${V}`));
+      warmImages([`assets/zoom-drawer-open-bg.webp${V}`, LAYERS.drawerTablet.src, LAYERS.drawerMirror.src]);
+      box.appendChild(makeImg(`assets/zoom-drawer-lock.webp${V}`, "卓上引き出しのダイヤル錠"));
 
       const drumImgs = [];
       for (let i = 0; i < 3; i++) {
         const dImg = makeImg(
-          `assets/parts/d${state.drawerDigits[i]}.png${V}`,
+          `assets/parts/d${state.drawerDigits[i]}.webp${V}`,
           String(state.drawerDigits[i]),
           "drawer-drum-img",
           `left:${DRAWER_DRUM_LEFT_PCT[i]}%;`
@@ -640,7 +640,7 @@
         btn.addEventListener("click", () => {
           state.drawerDigits[i] = (state.drawerDigits[i] + 1) % 10;
           const v = state.drawerDigits[i];
-          dImg.src = `assets/parts/d${v}.png${V}`;
+          dImg.src = `assets/parts/d${v}.webp${V}`;
           dImg.alt = String(v);
           btn.setAttribute("aria-label", `ダイヤル ${i + 1} 桁目（現在 ${v}）`);
           Sound.tap();
@@ -661,7 +661,7 @@
     }
 
     // 開放後：Layer 1（空引き出し）＋ 個別取得可能な透過レイヤー2枚
-    box.appendChild(makeImg(`assets/zoom-drawer-open-bg.jpg${V}`, "開いた卓上引き出し"));
+    box.appendChild(makeImg(`assets/zoom-drawer-open-bg.webp${V}`, "開いた卓上引き出し"));
 
     const tabletImg = makeImg(LAYERS.drawerTablet.src, "真鍮通票（□）", "layer-img", LAYERS.drawerTablet.style);
     if (state.tabletTaken) tabletImg.classList.add("hidden");
@@ -730,8 +730,8 @@
     box.className = "zoom-photo-box";
 
     if (!state.toolboxUnlocked) {
-      warmImages([`assets/zoom-toolbox-open-bg.jpg${V}`, `assets/zoom-toolbox-plate.jpg${V}`, LAYERS.toolboxPunch.src]);
-      box.appendChild(makeImg(`assets/zoom-toolbox-closed.jpg${V}`, "保守具ボックス"));
+      warmImages([`assets/zoom-toolbox-open-bg.webp${V}`, `assets/zoom-toolbox-plate.webp${V}`, LAYERS.toolboxPunch.src]);
+      box.appendChild(makeImg(`assets/zoom-toolbox-closed.webp${V}`, "保守具ボックス"));
 
       const hit = document.createElement("button");
       hit.type = "button";
@@ -760,7 +760,7 @@
     }
 
     // 開放後：改札鋏レイヤーは plateUnbolted 前後どちらでも独立切替可能（矛盾ゼロ！）
-    const bgSrc = state.plateUnbolted ? `assets/zoom-toolbox-plate.jpg${V}` : `assets/zoom-toolbox-open-bg.jpg${V}`;
+    const bgSrc = state.plateUnbolted ? `assets/zoom-toolbox-plate.webp${V}` : `assets/zoom-toolbox-open-bg.webp${V}`;
     const bgImg = makeImg(bgSrc, state.plateUnbolted ? "連動保安原則プレート" : "開いた保守具ボックス");
     box.appendChild(bgImg);
     if (state.plateUnbolted) state.sawRulePlate = true;
@@ -800,7 +800,7 @@
         if (state.selectedItem === "brass_tablet") {
           state.plateUnbolted = true;
           state.sawRulePlate = true;
-          bgImg.src = `assets/zoom-toolbox-plate.jpg${V}`;
+          bgImg.src = `assets/zoom-toolbox-plate.webp${V}`;
           bgImg.alt = "連動保安原則プレート";
           boltHit.remove();
           Sound.metalClink();
@@ -832,13 +832,13 @@
     stageZoomContent.innerHTML = "";
     const box = document.createElement("div");
     box.className = "zoom-photo-box";
-    box.appendChild(makeImg(`assets/zoom-tablet-lock-bg.jpg${V}`, "通票鎖錠器"));
+    box.appendChild(makeImg(`assets/zoom-tablet-lock-bg.webp${V}`, "通票鎖錠器"));
 
     const insertedImg = makeImg(LAYERS.tabletInSlot.src, "装填中の真鍮通票", "layer-img", LAYERS.tabletInSlot.style);
     if (!state.tabletInserted) insertedImg.classList.add("hidden");
     box.appendChild(insertedImg);
 
-    const ring = makeImg(`assets/parts/tablet-dial-ring.png${V}`, "ノッチダイヤル", "tablet-dial-ring");
+    const ring = makeImg(`assets/parts/tablet-dial-ring.webp${V}`, "ノッチダイヤル", "tablet-dial-ring");
     ring.style.transform = `rotate(${-state.tabletDial * 36}deg)`;
     box.appendChild(ring);
 
@@ -909,7 +909,7 @@
     const box = document.createElement("div");
     box.className = "zoom-photo-box";
 
-    const img = makeImg(`assets/zoom-panel-${state.leverStep}.jpg${V}`, "手動信号連動盤");
+    const img = makeImg(`assets/zoom-panel-${state.leverStep}.webp${V}`, "手動信号連動盤");
     box.appendChild(img);
 
     const slotPatch = makeImg(LAYERS.panelTablet.src, "", "layer-img", LAYERS.panelTablet.style);
@@ -972,7 +972,7 @@
         const expected = CORRECT_ORDER[state.leverStep];
         if (lv.index === expected) {
           state.leverStep += 1;
-          img.src = `assets/zoom-panel-${state.leverStep}.jpg${V}`;
+          img.src = `assets/zoom-panel-${state.leverStep}.webp${V}`;
           slotPatch.classList.toggle("hidden", !(state.tabletInserted && state.leverStep < 4));
           if (state.leverStep === CORRECT_ORDER.length) {
             if (state.tabletDial === TABLET_DIAL_ANSWER) {
@@ -983,7 +983,7 @@
               setMessage("4本すべて停止・鎖錠！駅務机の鍵受渡箱の電気鎖錠が外れた。", true);
             } else {
               state.leverStep = 0;
-              img.src = `assets/zoom-panel-0.jpg${V}`;
+              img.src = `assets/zoom-panel-0.webp${V}`;
               slotPatch.classList.toggle("hidden", !state.tabletInserted);
               Sound.trip();
               triggerErrorFeedback();
@@ -996,7 +996,7 @@
           }
         } else {
           state.leverStep = 0;
-          img.src = `assets/zoom-panel-0.jpg${V}`;
+          img.src = `assets/zoom-panel-0.webp${V}`;
           slotPatch.classList.toggle("hidden", !state.tabletInserted);
           Sound.trip();
           triggerErrorFeedback();
@@ -1023,13 +1023,13 @@
     box.className = "zoom-photo-box";
 
     if (!state.panelLocked) {
-      box.appendChild(makeImg(`assets/zoom-keybox-locked.jpg${V}`, "鍵受渡箱（電気鎖錠中）"));
+      box.appendChild(makeImg(`assets/zoom-keybox-locked.webp${V}`, "鍵受渡箱（電気鎖錠中）"));
       stageZoomContent.appendChild(box);
       setMessage("ガラス小窓越しにホーム本鍵が見える。連動盤の全鎖錠完了まで電気鎖錠されている。");
       return;
     }
 
-    box.appendChild(makeImg(`assets/zoom-keybox-open-bg.jpg${V}`, "開いた鍵受渡箱"));
+    box.appendChild(makeImg(`assets/zoom-keybox-open-bg.webp${V}`, "開いた鍵受渡箱"));
     const keyImg = makeImg(LAYERS.keyboxKey.src, "ホーム本鍵", "layer-img", LAYERS.keyboxKey.style);
     if (state.hasKey) keyImg.classList.add("hidden");
     box.appendChild(keyImg);

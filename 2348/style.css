@@ -231,7 +231,7 @@ html, body {
   z-index: 3;
 }
 
-/* 広角シーンは照明ごとにネイティブ実写パッチ（*-safe.png / *-off.png）へ切り替えるため CSS filter 不使用 */
+/* 広角シーンは照明ごとにネイティブ実写パッチ（*-safe.webp / *-off.webp）へ切り替えるため CSS filter 不使用 */
 
 /* 拡大時の照明トーン：背景＋透過レイヤーを .zoom-art 内で先に通常RGB合成してから一括フィルタ適用（半透明エッジや透明カップの二重フィルタ浮きゼロ） */
 .zoom-canvas {
@@ -412,7 +412,7 @@ html, body {
 .focus-wheel-strip {
   position: absolute;
   inset: 0;
-  background-image: url("assets/parts/focus-wheel.png?v=3");
+  background-image: url("assets/parts/focus-wheel.webp?v=3");
   background-repeat: repeat-y;
   background-size: 100% auto;
   background-position: 0 var(--knurl-shift, 0px);

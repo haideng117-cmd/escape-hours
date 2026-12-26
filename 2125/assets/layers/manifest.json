@@ -1,7 +1,7 @@
 {
-  "layer-scene-tree-walnut.png": {
-    "file": "layer-scene-tree-walnut.png",
-    "source": "layer-scene-tree-walnut.png",
+  "layer-scene-tree-walnut.webp": {
+    "file": "layer-scene-tree-walnut.webp",
+    "source": "layer-scene-tree-walnut.webp",
     "canvas": [
       720,
       960
@@ -17,9 +17,9 @@
     "height": 10.521,
     "style": "left:45.14%; top:38.23%; width:9.72%; height:10.52%;"
   },
-  "layer-zoom-tree-walnut.png": {
-    "file": "layer-zoom-tree-walnut.png",
-    "source": "layer-zoom-tree-walnut.png",
+  "layer-zoom-tree-walnut.webp": {
+    "file": "layer-zoom-tree-walnut.webp",
+    "source": "layer-zoom-tree-walnut.webp",
     "canvas": [
       720,
       960
@@ -35,9 +35,9 @@
     "height": 15.313,
     "style": "left:43.06%; top:34.27%; width:13.89%; height:15.31%;"
   },
-  "layer-clock-pendulum.png": {
-    "file": "layer-clock-pendulum.png",
-    "source": "layer-clock-pendulum.png",
+  "layer-clock-pendulum.webp": {
+    "file": "layer-clock-pendulum.webp",
+    "source": "layer-clock-pendulum.webp",
     "canvas": [
       720,
       960
@@ -53,9 +53,9 @@
     "height": 15.937,
     "style": "left:42.22%; top:76.56%; width:15.56%; height:15.94%;"
   },
-  "layer-clock-key.png": {
-    "file": "layer-clock-key.png",
-    "source": "layer-clock-key.png",
+  "layer-clock-key.webp": {
+    "file": "layer-clock-key.webp",
+    "source": "layer-clock-key.webp",
     "canvas": [
       720,
       960
@@ -71,9 +71,9 @@
     "height": 6.771,
     "style": "left:73.47%; top:52.60%; width:7.22%; height:6.77%;"
   },
-  "layer-santa-musickey.png": {
-    "file": "layer-santa-musickey.png",
-    "source": "layer-santa-musickey.png",
+  "layer-santa-musickey.webp": {
+    "file": "layer-santa-musickey.webp",
+    "source": "layer-santa-musickey.webp",
     "canvas": [
       720,
       960
@@ -89,9 +89,9 @@
     "height": 26.562,
     "style": "left:55.97%; top:44.17%; width:16.53%; height:26.56%;"
   },
-  "layer-musicbox-key.png": {
-    "file": "layer-musicbox-key.png",
-    "source": "layer-musicbox-key.png",
+  "layer-musicbox-key.webp": {
+    "file": "layer-musicbox-key.webp",
+    "source": "layer-musicbox-key.webp",
     "canvas": [
       720,
       960
@@ -107,9 +107,9 @@
     "height": 6.146,
     "style": "left:79.03%; top:45.94%; width:10.97%; height:6.15%;"
   },
-  "layer-board-candle.png": {
-    "file": "layer-board-candle.png",
-    "source": "layer-board-candle.png",
+  "layer-board-candle.webp": {
+    "file": "layer-board-candle.webp",
+    "source": "layer-board-candle.webp",
     "canvas": [
       720,
       960

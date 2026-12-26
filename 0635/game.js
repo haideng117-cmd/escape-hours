@@ -45,56 +45,56 @@
       name: "黒漆の短刀",
       inspectable: true,
       desc: "床の間の武具台座に置かれていた黒漆鞘の短刀。水屋の刀狩り奉納籠に納められそうだ。",
-      img: `assets/item-tanto-1.png${V}`
+      img: `assets/item-tanto-1.webp${V}`
     },
     tanto_2: {
       id: "tanto_2",
       name: "白木の短刀",
       inspectable: true,
       desc: "竹熊手の柄に仕込まれていた白木鞘の短刀。柄元に白竹の目釘が打たれている。",
-      img: `assets/item-tanto-2.png${V}`
+      img: `assets/item-tanto-2.webp${V}`
     },
     tanto_3: {
       id: "tanto_3",
       name: "錦袋の短刀",
       inspectable: true,
       desc: "盆栽棚の引き出しに収められていた短刀。藍と金の錦袋で丁寧に包まれている。",
-      img: `assets/item-tanto-3.png${V}`
+      img: `assets/item-tanto-3.webp${V}`
     },
     hammer: {
       id: "hammer",
       name: "鉄槌",
       inspectable: true,
       desc: "刀狩り奉納籠の引き出しから現れたずっしりと重い鍛鉄の槌。固い素焼きも砕けそうだ。",
-      img: `assets/item-hammer.png${V}`
+      img: `assets/item-hammer.webp${V}`
     },
     flint: {
       id: "flint",
       name: "火打石",
       inspectable: true,
       desc: "素焼きのホトトギス陶像の中から現れた火打石と火打金の組み。火鉢の炭に着火できる。",
-      img: `assets/item-flint.png${V}`
+      img: `assets/item-flint.webp${V}`
     },
     kettle_empty: {
       id: "kettle_empty",
       name: "鳥笛やかん",
       inspectable: true,
       desc: "注ぎ口に真鍮の鳥笛が付いた古い茶釜やかん。今は空だ。冷たい水を汲める。",
-      img: `assets/item-kettle-empty.png${V}`
+      img: `assets/item-kettle-empty.webp${V}`
     },
     kettle_water: {
       id: "kettle_water",
       name: "水入りやかん",
       inspectable: true,
       desc: "手水鉢の冷たい清水が満ちた鳥笛やかん。火鉢にかければ沸かせるだろう。",
-      img: `assets/item-kettle-water.png${V}`
+      img: `assets/item-kettle-water.webp${V}`
     },
     kettle_hot: {
       id: "kettle_hot",
       name: "熱湯やかん",
       inspectable: true,
       desc: "鳥笛を鳴らして沸騰させた熱湯入りのやかん。薄氷を溶かせそうだ。",
-      img: `assets/item-kettle-hot.png${V}`
+      img: `assets/item-kettle-hot.webp${V}`
     }
   };
 
@@ -111,58 +111,58 @@
   }
 
   const TIER2_IMAGES = [
-    `assets/scene-mizuya.jpg${V}`,
-    `assets/scene-mizuya-lit.jpg${V}`,
-    `assets/scene-mizuya-out.jpg${V}`,
-    `assets/layers/layer-mizuya-kettle.png${V}`,
-    `assets/scene-engawa.jpg${V}`,
-    `assets/layers/layer-toko-tanto1.png${V}`,
-    `assets/layers/layer-toko-hammer.png${V}`,
-    `assets/layers/layer-toko-statue-broken.png${V}`,
-    `assets/layers/layer-toko-door-open.png${V}`,
-    `assets/zoom-pedestal-empty.jpg${V}`,
-    `assets/zoom-pedestal-sealed.jpg${V}`,
-    `assets/layers/layer-ped-tanto1.png${V}`,
-    `assets/zoom-statue-intact.jpg${V}`,
-    `assets/zoom-statue-broken-empty.jpg${V}`,
-    `assets/layers/layer-statue-flint.png${V}`,
-    `assets/zoom-door-locked.jpg${V}`,
-    `assets/zoom-door-left-only.jpg${V}`,
-    `assets/zoom-door-right-only.jpg${V}`,
-    `assets/zoom-door-open.jpg${V}`,
-    `assets/zoom-tools-full.jpg${V}`,
-    `assets/zoom-tools-drawn.jpg${V}`,
-    `assets/zoom-offering-empty.jpg${V}`,
-    `assets/zoom-offering-drawer-open.jpg${V}`,
-    `assets/zoom-offering-drawer-empty.jpg${V}`,
-    `assets/layers/layer-off-tanto1.png${V}`,
-    `assets/layers/layer-off-tanto2.png${V}`,
-    `assets/layers/layer-off-tanto3.png${V}`,
-    `assets/zoom-hibachi-unlit-kettle.jpg${V}`,
-    `assets/zoom-hibachi-unlit-empty.jpg${V}`,
-    `assets/zoom-hibachi-lit-empty.jpg${V}`,
-    `assets/zoom-hibachi-lit-boiling.jpg${V}`,
-    `assets/zoom-hibachi-extinguished.jpg${V}`,
-    `assets/zoom-scroll.jpg${V}`,
-    ...BONSAI_PERMS.map((p) => `assets/zoom-bonsai-${p}.jpg${V}`),
-    `assets/zoom-bonsai-drawer-open.jpg${V}`,
-    `assets/zoom-bonsai-drawer-empty.jpg${V}`,
-    `assets/zoom-tsukubai.jpg${V}`,
-    `assets/zoom-shishi-frozen.jpg${V}`,
-    `assets/zoom-shishi-fill-1.jpg${V}`,
-    `assets/zoom-shishi-fill-2.jpg${V}`,
-    `assets/zoom-shishi-fill-3.jpg${V}`,
-    `assets/zoom-shishi-struck.jpg${V}`,
-    `assets/zoom-box-open.jpg${V}`,
-    `assets/item-tanto-1.png${V}`,
-    `assets/item-tanto-2.png${V}`,
-    `assets/item-tanto-3.png${V}`,
-    `assets/item-hammer.png${V}`,
-    `assets/item-flint.png${V}`,
-    `assets/item-kettle-empty.png${V}`,
-    `assets/item-kettle-water.png${V}`,
-    `assets/item-kettle-hot.png${V}`,
-    ...Array.from({ length: 10 }, (_, d) => `assets/parts/part-digit-${d}.png${V}`)
+    `assets/scene-mizuya.webp${V}`,
+    `assets/scene-mizuya-lit.webp${V}`,
+    `assets/scene-mizuya-out.webp${V}`,
+    `assets/layers/layer-mizuya-kettle.webp${V}`,
+    `assets/scene-engawa.webp${V}`,
+    `assets/layers/layer-toko-tanto1.webp${V}`,
+    `assets/layers/layer-toko-hammer.webp${V}`,
+    `assets/layers/layer-toko-statue-broken.webp${V}`,
+    `assets/layers/layer-toko-door-open.webp${V}`,
+    `assets/zoom-pedestal-empty.webp${V}`,
+    `assets/zoom-pedestal-sealed.webp${V}`,
+    `assets/layers/layer-ped-tanto1.webp${V}`,
+    `assets/zoom-statue-intact.webp${V}`,
+    `assets/zoom-statue-broken-empty.webp${V}`,
+    `assets/layers/layer-statue-flint.webp${V}`,
+    `assets/zoom-door-locked.webp${V}`,
+    `assets/zoom-door-left-only.webp${V}`,
+    `assets/zoom-door-right-only.webp${V}`,
+    `assets/zoom-door-open.webp${V}`,
+    `assets/zoom-tools-full.webp${V}`,
+    `assets/zoom-tools-drawn.webp${V}`,
+    `assets/zoom-offering-empty.webp${V}`,
+    `assets/zoom-offering-drawer-open.webp${V}`,
+    `assets/zoom-offering-drawer-empty.webp${V}`,
+    `assets/layers/layer-off-tanto1.webp${V}`,
+    `assets/layers/layer-off-tanto2.webp${V}`,
+    `assets/layers/layer-off-tanto3.webp${V}`,
+    `assets/zoom-hibachi-unlit-kettle.webp${V}`,
+    `assets/zoom-hibachi-unlit-empty.webp${V}`,
+    `assets/zoom-hibachi-lit-empty.webp${V}`,
+    `assets/zoom-hibachi-lit-boiling.webp${V}`,
+    `assets/zoom-hibachi-extinguished.webp${V}`,
+    `assets/zoom-scroll.webp${V}`,
+    ...BONSAI_PERMS.map((p) => `assets/zoom-bonsai-${p}.webp${V}`),
+    `assets/zoom-bonsai-drawer-open.webp${V}`,
+    `assets/zoom-bonsai-drawer-empty.webp${V}`,
+    `assets/zoom-tsukubai.webp${V}`,
+    `assets/zoom-shishi-frozen.webp${V}`,
+    `assets/zoom-shishi-fill-1.webp${V}`,
+    `assets/zoom-shishi-fill-2.webp${V}`,
+    `assets/zoom-shishi-fill-3.webp${V}`,
+    `assets/zoom-shishi-struck.webp${V}`,
+    `assets/zoom-box-open.webp${V}`,
+    `assets/item-tanto-1.webp${V}`,
+    `assets/item-tanto-2.webp${V}`,
+    `assets/item-tanto-3.webp${V}`,
+    `assets/item-hammer.webp${V}`,
+    `assets/item-flint.webp${V}`,
+    `assets/item-kettle-empty.webp${V}`,
+    `assets/item-kettle-water.webp${V}`,
+    `assets/item-kettle-hot.webp${V}`,
+    ...Array.from({ length: 10 }, (_, d) => `assets/parts/part-digit-${d}.webp${V}`)
   ];
 
   let tier2Started = false;
@@ -401,13 +401,13 @@
     if (activeZoom !== "shishi") return;
     const img = stageZoomContent.querySelector("#img-shishi-main");
     if (!img) return;
-    let src = `assets/zoom-shishi-frozen.jpg${V}`;
+    let src = `assets/zoom-shishi-frozen.webp${V}`;
     if (state.shishiState === "struck") {
-      src = `assets/zoom-shishi-struck.jpg${V}`;
+      src = `assets/zoom-shishi-struck.webp${V}`;
     } else if (state.shishiState === "waiting") {
-      if (shishiPhase <= 1) src = `assets/zoom-shishi-fill-1.jpg${V}`;
-      else if (shishiPhase === 2) src = `assets/zoom-shishi-fill-2.jpg${V}`;
-      else src = `assets/zoom-shishi-fill-3.jpg${V}`;
+      if (shishiPhase <= 1) src = `assets/zoom-shishi-fill-1.webp${V}`;
+      else if (shishiPhase === 2) src = `assets/zoom-shishi-fill-2.webp${V}`;
+      else src = `assets/zoom-shishi-fill-3.webp${V}`;
     }
     if (img.getAttribute("src") !== src) img.src = src;
 
@@ -500,11 +500,11 @@
     layerTokoDoorOpen.classList.toggle("hidden", !isBothSealsReleased());
 
     // 盤面B 照明差分＋やかん着脱レイヤー単一フラグ制御
-    let mizuyaSrc = `assets/scene-mizuya.jpg${V}`;
+    let mizuyaSrc = `assets/scene-mizuya.webp${V}`;
     if (state.hibachiExtinguished) {
-      mizuyaSrc = `assets/scene-mizuya-out.jpg${V}`;
+      mizuyaSrc = `assets/scene-mizuya-out.webp${V}`;
     } else if (state.hibachiLit) {
-      mizuyaSrc = `assets/scene-mizuya-lit.jpg${V}`;
+      mizuyaSrc = `assets/scene-mizuya-lit.webp${V}`;
     }
     if (imgSceneMizuya.getAttribute("src") !== mizuyaSrc) {
       imgSceneMizuya.src = mizuyaSrc;
@@ -603,11 +603,11 @@
 
     // --- A1: 武具台座 ---
     if (kind === "pedestal") {
-      warmImages([`assets/zoom-pedestal-empty.jpg${V}`, `assets/zoom-pedestal-sealed.jpg${V}`, `assets/layers/layer-ped-tanto1.png${V}`]);
+      warmImages([`assets/zoom-pedestal-empty.webp${V}`, `assets/zoom-pedestal-sealed.webp${V}`, `assets/layers/layer-ped-tanto1.webp${V}`]);
       const bg = document.createElement("img");
       bg.className = "zoom-photo-img";
       bg.id = "img-pedestal-bg";
-      bg.src = state.pedestalSealed ? `assets/zoom-pedestal-sealed.jpg${V}` : `assets/zoom-pedestal-empty.jpg${V}`;
+      bg.src = state.pedestalSealed ? `assets/zoom-pedestal-sealed.webp${V}` : `assets/zoom-pedestal-empty.webp${V}`;
       bg.alt = "武具台座";
       bg.draggable = false;
       stageZoomContent.appendChild(bg);
@@ -615,7 +615,7 @@
       const tantoLayer = document.createElement("img");
       tantoLayer.className = "layer-img";
       tantoLayer.id = "layer-ped-tanto1";
-      tantoLayer.src = `assets/layers/layer-ped-tanto1.png${V}`;
+      tantoLayer.src = `assets/layers/layer-ped-tanto1.webp${V}`;
       tantoLayer.style.cssText = "left:4.72%; top:38.96%; width:94.17%; height:12.50%;";
       tantoLayer.alt = "";
       tantoLayer.draggable = false;
@@ -660,7 +660,7 @@
           state.pedestalSealed = true;
           Sound.sealClack();
           setTimeout(() => Sound.unlock(), 240);
-          bg.src = `assets/zoom-pedestal-sealed.jpg${V}`;
+          bg.src = `assets/zoom-pedestal-sealed.webp${V}`;
           renderScenes();
           saveState();
           setMessage("『武具を収めよ』に従い鉄槌を武具台座へ納めた！木札が反転して【砕けた鳥：七（7）】が現れ、鉄桟が一本外れた！");
@@ -682,11 +682,11 @@
 
     // --- A2: ホトトギス陶像 ---
     if (kind === "statue") {
-      warmImages([`assets/zoom-statue-intact.jpg${V}`, `assets/zoom-statue-broken-empty.jpg${V}`, `assets/layers/layer-statue-flint.png${V}`]);
+      warmImages([`assets/zoom-statue-intact.webp${V}`, `assets/zoom-statue-broken-empty.webp${V}`, `assets/layers/layer-statue-flint.webp${V}`]);
       const bg = document.createElement("img");
       bg.className = "zoom-photo-img";
       bg.id = "img-statue-bg";
-      bg.src = state.statueBroken ? `assets/zoom-statue-broken-empty.jpg${V}` : `assets/zoom-statue-intact.jpg${V}`;
+      bg.src = state.statueBroken ? `assets/zoom-statue-broken-empty.webp${V}` : `assets/zoom-statue-intact.webp${V}`;
       bg.alt = "ホトトギスの陶像";
       bg.draggable = false;
       stageZoomContent.appendChild(bg);
@@ -694,7 +694,7 @@
       const flintLayer = document.createElement("img");
       flintLayer.className = "layer-img";
       flintLayer.id = "layer-statue-flint";
-      flintLayer.src = `assets/layers/layer-statue-flint.png${V}`;
+      flintLayer.src = `assets/layers/layer-statue-flint.webp${V}`;
       flintLayer.style.cssText = "left:35.97%; top:64.90%; width:31.67%; height:12.40%;";
       flintLayer.alt = "";
       flintLayer.draggable = false;
@@ -713,7 +713,7 @@
           if (state.selectedItem === "hammer") {
             state.statueBroken = true;
             Sound.ceramicBreak();
-            bg.src = `assets/zoom-statue-broken-empty.jpg${V}`;
+            bg.src = `assets/zoom-statue-broken-empty.webp${V}`;
             flintLayer.classList.remove("hidden");
             renderScenes();
             saveState();
@@ -747,20 +747,20 @@
     // --- A3: からくり桟戸（銘板・二重鉄桟・3桁木製ドラム） ---
     if (kind === "door") {
       warmImages([
-        `assets/zoom-door-locked.jpg${V}`,
-        `assets/zoom-door-left-only.jpg${V}`,
-        `assets/zoom-door-right-only.jpg${V}`,
-        `assets/zoom-door-open.jpg${V}`,
-        ...Array.from({ length: 10 }, (_, d) => `assets/parts/part-digit-${d}.png${V}`)
+        `assets/zoom-door-locked.webp${V}`,
+        `assets/zoom-door-left-only.webp${V}`,
+        `assets/zoom-door-right-only.webp${V}`,
+        `assets/zoom-door-open.webp${V}`,
+        ...Array.from({ length: 10 }, (_, d) => `assets/parts/part-digit-${d}.webp${V}`)
       ]);
       const bg = document.createElement("img");
       bg.className = "zoom-photo-img";
       bg.id = "img-door-bg";
       const updateDoorBg = () => {
-        if (isBothSealsReleased()) bg.src = `assets/zoom-door-open.jpg${V}`;
-        else if (state.pedestalSealed && !state.hibachiExtinguished) bg.src = `assets/zoom-door-left-only.jpg${V}`;
-        else if (!state.pedestalSealed && state.hibachiExtinguished) bg.src = `assets/zoom-door-right-only.jpg${V}`;
-        else bg.src = `assets/zoom-door-locked.jpg${V}`;
+        if (isBothSealsReleased()) bg.src = `assets/zoom-door-open.webp${V}`;
+        else if (state.pedestalSealed && !state.hibachiExtinguished) bg.src = `assets/zoom-door-left-only.webp${V}`;
+        else if (!state.pedestalSealed && state.hibachiExtinguished) bg.src = `assets/zoom-door-right-only.webp${V}`;
+        else bg.src = `assets/zoom-door-locked.webp${V}`;
       };
       updateDoorBg();
       bg.alt = "からくり桟戸";
@@ -801,7 +801,7 @@
       for (let col = 0; col < 3; col += 1) {
         const dImg = document.createElement("img");
         dImg.className = "digit-drum-img";
-        dImg.src = `assets/parts/part-digit-${state.dialDigits[col]}.png${V}`;
+        dImg.src = `assets/parts/part-digit-${state.dialDigits[col]}.webp${V}`;
         dImg.style.left = `${(DIAL_CENTERS[col] - 3.61).toFixed(2)}%`;
         dImg.style.top = "50.31%";
         dImg.style.width = "7.22%";
@@ -837,10 +837,10 @@
 
     // --- B1: 古農具掛け ---
     if (kind === "tools") {
-      warmImages([`assets/zoom-tools-full.jpg${V}`, `assets/zoom-tools-drawn.jpg${V}`]);
+      warmImages([`assets/zoom-tools-full.webp${V}`, `assets/zoom-tools-drawn.webp${V}`]);
       const bg = document.createElement("img");
       bg.className = "zoom-photo-img";
-      bg.src = state.tanto2Taken ? `assets/zoom-tools-drawn.jpg${V}` : `assets/zoom-tools-full.jpg${V}`;
+      bg.src = state.tanto2Taken ? `assets/zoom-tools-drawn.webp${V}` : `assets/zoom-tools-full.webp${V}`;
       bg.alt = "古農具掛け";
       bg.draggable = false;
       stageZoomContent.appendChild(bg);
@@ -873,7 +873,7 @@
           Sound.slide();
           setTimeout(() => Sound.pickup(), 180);
           addItem("tanto_2");
-          bg.src = `assets/zoom-tools-drawn.jpg${V}`;
+          bg.src = `assets/zoom-tools-drawn.webp${V}`;
           setMessage("柄元の白竹目釘を外すと、竹熊手の中から白木の仕込み短刀が現れた！");
         });
         stageZoomContent.appendChild(b);
@@ -884,20 +884,20 @@
     // --- B2: 刀狩り奉納籠・検分札・下部隠し引き出し ---
     if (kind === "offering") {
       warmImages([
-        `assets/zoom-offering-empty.jpg${V}`,
-        `assets/zoom-offering-drawer-open.jpg${V}`,
-        `assets/zoom-offering-drawer-empty.jpg${V}`,
-        `assets/layers/layer-off-tanto1.png${V}`,
-        `assets/layers/layer-off-tanto2.png${V}`,
-        `assets/layers/layer-off-tanto3.png${V}`
+        `assets/zoom-offering-empty.webp${V}`,
+        `assets/zoom-offering-drawer-open.webp${V}`,
+        `assets/zoom-offering-drawer-empty.webp${V}`,
+        `assets/layers/layer-off-tanto1.webp${V}`,
+        `assets/layers/layer-off-tanto2.webp${V}`,
+        `assets/layers/layer-off-tanto3.webp${V}`
       ]);
       const bg = document.createElement("img");
       bg.className = "zoom-photo-img";
       bg.id = "img-offering-bg";
       const updateOffBg = () => {
-        if (!state.offeringDrawerOpen) bg.src = `assets/zoom-offering-empty.jpg${V}`;
-        else if (!state.hammerTaken) bg.src = `assets/zoom-offering-drawer-open.jpg${V}`;
-        else bg.src = `assets/zoom-offering-drawer-empty.jpg${V}`;
+        if (!state.offeringDrawerOpen) bg.src = `assets/zoom-offering-empty.webp${V}`;
+        else if (!state.hammerTaken) bg.src = `assets/zoom-offering-drawer-open.webp${V}`;
+        else bg.src = `assets/zoom-offering-drawer-empty.webp${V}`;
       };
       updateOffBg();
       bg.alt = "刀狩り奉納籠";
@@ -905,9 +905,9 @@
       stageZoomContent.appendChild(bg);
 
       const tLayers = {
-        tanto_1: { src: `assets/layers/layer-off-tanto1.png${V}`, style: "left:18.89%; top:32.19%; width:63.89%; height:10.94%;" },
-        tanto_2: { src: `assets/layers/layer-off-tanto2.png${V}`, style: "left:25.42%; top:42.29%; width:53.19%; height:6.88%;" },
-        tanto_3: { src: `assets/layers/layer-off-tanto3.png${V}`, style: "left:25.42%; top:48.96%; width:54.58%; height:11.15%;" }
+        tanto_1: { src: `assets/layers/layer-off-tanto1.webp${V}`, style: "left:18.89%; top:32.19%; width:63.89%; height:10.94%;" },
+        tanto_2: { src: `assets/layers/layer-off-tanto2.webp${V}`, style: "left:25.42%; top:42.29%; width:53.19%; height:6.88%;" },
+        tanto_3: { src: `assets/layers/layer-off-tanto3.webp${V}`, style: "left:25.42%; top:48.96%; width:54.58%; height:11.15%;" }
       };
       const layerEls = {};
       Object.entries(tLayers).forEach(([id, info]) => {
@@ -1014,20 +1014,20 @@
     // --- B3: 銅火鉢と鳥笛やかん ---
     if (kind === "hibachi") {
       warmImages([
-        `assets/zoom-hibachi-unlit-kettle.jpg${V}`,
-        `assets/zoom-hibachi-unlit-empty.jpg${V}`,
-        `assets/zoom-hibachi-lit-empty.jpg${V}`,
-        `assets/zoom-hibachi-lit-boiling.jpg${V}`,
-        `assets/zoom-hibachi-extinguished.jpg${V}`
+        `assets/zoom-hibachi-unlit-kettle.webp${V}`,
+        `assets/zoom-hibachi-unlit-empty.webp${V}`,
+        `assets/zoom-hibachi-lit-empty.webp${V}`,
+        `assets/zoom-hibachi-lit-boiling.webp${V}`,
+        `assets/zoom-hibachi-extinguished.webp${V}`
       ]);
       const bg = document.createElement("img");
       bg.className = "zoom-photo-img";
       const updateHibachiBg = () => {
-        if (state.hibachiExtinguished) bg.src = `assets/zoom-hibachi-extinguished.jpg${V}`;
-        else if (state.hibachiLit && state.kettleOnHibachi === "hot") bg.src = `assets/zoom-hibachi-lit-boiling.jpg${V}`;
-        else if (state.hibachiLit) bg.src = `assets/zoom-hibachi-lit-empty.jpg${V}`;
-        else if (state.kettleOnHibachi !== "none") bg.src = `assets/zoom-hibachi-unlit-kettle.jpg${V}`;
-        else bg.src = `assets/zoom-hibachi-unlit-empty.jpg${V}`;
+        if (state.hibachiExtinguished) bg.src = `assets/zoom-hibachi-extinguished.webp${V}`;
+        else if (state.hibachiLit && state.kettleOnHibachi === "hot") bg.src = `assets/zoom-hibachi-lit-boiling.webp${V}`;
+        else if (state.hibachiLit) bg.src = `assets/zoom-hibachi-lit-empty.webp${V}`;
+        else if (state.kettleOnHibachi !== "none") bg.src = `assets/zoom-hibachi-unlit-kettle.webp${V}`;
+        else bg.src = `assets/zoom-hibachi-unlit-empty.webp${V}`;
       };
       updateHibachiBg();
       bg.alt = "銅火鉢と鳥笛やかん";
@@ -1162,7 +1162,7 @@
     if (kind === "scroll") {
       const bg = document.createElement("img");
       bg.className = "zoom-photo-img";
-      bg.src = `assets/zoom-scroll.jpg${V}`;
+      bg.src = `assets/zoom-scroll.webp${V}`;
       bg.alt = "早朝の掛軸";
       bg.draggable = false;
       stageZoomContent.appendChild(bg);
@@ -1182,9 +1182,9 @@
     // --- C2: 豆盆栽3鉢＋引き出し（全6順列の実写差分切替で切り抜き合成感ゼロ） ---
     if (kind === "bonsai") {
       warmImages([
-        ...BONSAI_PERMS.map((p) => `assets/zoom-bonsai-${p}.jpg${V}`),
-        `assets/zoom-bonsai-drawer-open.jpg${V}`,
-        `assets/zoom-bonsai-drawer-empty.jpg${V}`
+        ...BONSAI_PERMS.map((p) => `assets/zoom-bonsai-${p}.webp${V}`),
+        `assets/zoom-bonsai-drawer-open.webp${V}`,
+        `assets/zoom-bonsai-drawer-empty.webp${V}`
       ]);
       const bg = document.createElement("img");
       bg.className = "zoom-photo-img";
@@ -1193,11 +1193,11 @@
         if (!state.bonsaiDrawerOpen) {
           const permKey = state.bonsaiOrder.join("-");
           const safeKey = BONSAI_PERMS.includes(permKey) ? permKey : "matsu-ume-take";
-          bg.src = `assets/zoom-bonsai-${safeKey}.jpg${V}`;
+          bg.src = `assets/zoom-bonsai-${safeKey}.webp${V}`;
         } else if (!state.tanto3Taken) {
-          bg.src = `assets/zoom-bonsai-drawer-open.jpg${V}`;
+          bg.src = `assets/zoom-bonsai-drawer-open.webp${V}`;
         } else {
-          bg.src = `assets/zoom-bonsai-drawer-empty.jpg${V}`;
+          bg.src = `assets/zoom-bonsai-drawer-empty.webp${V}`;
         }
       };
       updateBonsaiBg();
@@ -1290,7 +1290,7 @@
     if (kind === "tsukubai") {
       const bg = document.createElement("img");
       bg.className = "zoom-photo-img";
-      bg.src = `assets/zoom-tsukubai.jpg${V}`;
+      bg.src = `assets/zoom-tsukubai.webp${V}`;
       bg.alt = "石の手水鉢";
       bg.draggable = false;
       stageZoomContent.appendChild(bg);
@@ -1322,12 +1322,12 @@
     // --- C4: 竹ししおどし ＋ 寄木からくり箱 ---
     if (kind === "shishi") {
       warmImages([
-        `assets/zoom-shishi-frozen.jpg${V}`,
-        `assets/zoom-shishi-fill-1.jpg${V}`,
-        `assets/zoom-shishi-fill-2.jpg${V}`,
-        `assets/zoom-shishi-fill-3.jpg${V}`,
-        `assets/zoom-shishi-struck.jpg${V}`,
-        `assets/zoom-box-open.jpg${V}`
+        `assets/zoom-shishi-frozen.webp${V}`,
+        `assets/zoom-shishi-fill-1.webp${V}`,
+        `assets/zoom-shishi-fill-2.webp${V}`,
+        `assets/zoom-shishi-fill-3.webp${V}`,
+        `assets/zoom-shishi-struck.webp${V}`,
+        `assets/zoom-box-open.webp${V}`
       ]);
       const bg = document.createElement("img");
       bg.className = "zoom-photo-img";
@@ -1416,7 +1416,7 @@
     if (kind === "boxOpen") {
       const bg = document.createElement("img");
       bg.className = "zoom-photo-img";
-      bg.src = `assets/zoom-box-open.jpg${V}`;
+      bg.src = `assets/zoom-box-open.webp${V}`;
       bg.alt = "開いた寄木からくり箱";
       bg.draggable = false;
       stageZoomContent.appendChild(bg);
@@ -1438,7 +1438,7 @@
     state.dialDigits[col] = (state.dialDigits[col] + delta + 10) % 10;
     const d = state.dialDigits[col];
     const img = digitImgs[col];
-    img.src = `assets/parts/part-digit-${d}.png${V}`;
+    img.src = `assets/parts/part-digit-${d}.webp${V}`;
     img.alt = String(d);
     Sound.dial();
     saveState();
@@ -1805,7 +1805,7 @@
   renderInventory();
   // Tier1 起動直後の先行ウォーム
   warmImages([
-    `assets/scene-mizuya.jpg${V}`,
-    `assets/scene-engawa.jpg${V}`
+    `assets/scene-mizuya.webp${V}`,
+    `assets/scene-engawa.webp${V}`
   ]);
 })();

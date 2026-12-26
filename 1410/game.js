@@ -12,10 +12,10 @@
   const SCENE_IDS = ["scene-catalog", "scene-stacks", "scene-door"];
 
   const DRUM_DAYS = [
-    { date: "10/13", jp: "月曜日", en: "MON", img: "assets/zoom-hygro-drum-0.jpg?v=2" },
-    { date: "10/14", jp: "火曜日", en: "TUE", img: "assets/zoom-hygro-drum-1.jpg?v=2" },
-    { date: "10/15", jp: "水曜日", en: "WED", img: "assets/zoom-hygro-drum-2.jpg?v=2" },
-    { date: "10/16", jp: "木曜日", en: "THU", img: "assets/zoom-hygro-drum-3.jpg?v=2" }
+    { date: "10/13", jp: "月曜日", en: "MON", img: "assets/zoom-hygro-drum-0.webp?v=2" },
+    { date: "10/14", jp: "火曜日", en: "TUE", img: "assets/zoom-hygro-drum-1.webp?v=2" },
+    { date: "10/15", jp: "水曜日", en: "WED", img: "assets/zoom-hygro-drum-2.webp?v=2" },
+    { date: "10/16", jp: "木曜日", en: "THU", img: "assets/zoom-hygro-drum-3.webp?v=2" }
   ];
 
   const ZOOM_LABELS = {
@@ -41,30 +41,30 @@
       name: "真鍮の押さえ棒",
       inspectable: true,
       desc: "木製カード目録の引き出しから抜き取った細長い真鍮棒。狭い隙間にも差し込めそうだ。",
-      img: "assets/item-brass-rod.jpg"
+      img: "assets/item-brass-rod.webp"
     },
     kickstool: {
       id: "kickstool",
       name: "キックスツール",
       inspectable: true,
       desc: "書庫備え付けの丸型踏み台。体重を掛けると固定され、高い段の本にも手が届く。",
-      img: "assets/item-kickstool.jpg"
+      img: "assets/item-kickstool.webp"
     },
     book524: {
       id: "book524",
       name: "日本建築構造図譜",
       inspectable: true,
       openOnFirstClick: true,
-      inspectDocImg: "assets/doc-book-endpaper.jpg?v=2",
+      inspectDocImg: "assets/doc-book-endpaper.webp?v=2",
       desc: "請求記号 524 / タ / 2 の蔵書。見返しに返却・点検記録票（最終点検 10.14(火) 14:00）と図書カード（登録番号 No. 04-83）が収められている。",
-      img: "assets/item-book524.jpg"
+      img: "assets/item-book524.webp"
     },
     emergencyKey: {
       id: "emergencyKey",
       name: "書庫非常鍵",
       inspectable: true,
       desc: "非常鍵保管ボックスから取り出した真鍮のマスターキー。防火扉の鍵穴に合いそうだ。",
-      img: "assets/item-emergency-key.jpg"
+      img: "assets/item-emergency-key.webp"
     }
   };
 
@@ -81,49 +81,49 @@
   }
 
   const TIER1_IMAGES = [
-    "assets/scene-catalog-stool.jpg",
-    "assets/scene-stacks-pos1.jpg?v=2",
-    "assets/scene-door.jpg"
+    "assets/scene-catalog-stool.webp",
+    "assets/scene-stacks-pos1.webp?v=2",
+    "assets/scene-door.webp"
   ];
 
   const TIER2_IMAGES = [
-    "assets/scene-catalog-nostool.jpg",
-    "assets/scene-stacks-pos2.jpg?v=2",
-    "assets/scene-stacks-pos2-clear.jpg?v=2",
-    "assets/scene-stacks-pos2-stool.jpg?v=2",
-    "assets/scene-stacks-pos2-clear-stool.jpg?v=2",
-    "assets/scene-stacks-pos3.jpg?v=2",
-    "assets/zoom-catalog-closed.jpg",
-    "assets/zoom-catalog-book.jpg",
-    "assets/zoom-catalog-admin-locked.jpg",
-    "assets/zoom-catalog-admin-pulled.jpg",
-    "assets/zoom-ndc.jpg",
-    "assets/zoom-trash.jpg",
-    "assets/zoom-aisle1.jpg",
-    "assets/zoom-handle1-locked.jpg",
-    "assets/zoom-handle1-unlocked.jpg",
-    "assets/zoom-rail-jammed.jpg",
-    "assets/zoom-rail-clear.jpg",
-    "assets/zoom-aisle2-low.jpg",
-    "assets/zoom-aisle2-stool.jpg",
-    "assets/zoom-aisle2-top.jpg",
-    "assets/zoom-aisle2-top-taken.jpg",
-    "assets/zoom-hygro-closed.jpg",
-    "assets/zoom-hygro-open.jpg",
-    "assets/zoom-hygro-drum-0.jpg?v=2",
-    "assets/zoom-hygro-drum-1.jpg?v=2",
-    "assets/zoom-hygro-drum-2.jpg?v=2",
-    "assets/zoom-hygro-drum-3.jpg?v=2",
-    "assets/zoom-desk.jpg",
-    "assets/doc-book-endpaper.jpg?v=2",
-    "assets/zoom-keybox-closed.jpg",
-    "assets/zoom-keybox-open.jpg",
-    "assets/zoom-keybox-empty.jpg",
-    "assets/dial-strip.jpg",
-    "assets/item-brass-rod.jpg",
-    "assets/item-kickstool.jpg",
-    "assets/item-book524.jpg",
-    "assets/item-emergency-key.jpg"
+    "assets/scene-catalog-nostool.webp",
+    "assets/scene-stacks-pos2.webp?v=2",
+    "assets/scene-stacks-pos2-clear.webp?v=2",
+    "assets/scene-stacks-pos2-stool.webp?v=2",
+    "assets/scene-stacks-pos2-clear-stool.webp?v=2",
+    "assets/scene-stacks-pos3.webp?v=2",
+    "assets/zoom-catalog-closed.webp",
+    "assets/zoom-catalog-book.webp",
+    "assets/zoom-catalog-admin-locked.webp",
+    "assets/zoom-catalog-admin-pulled.webp",
+    "assets/zoom-ndc.webp",
+    "assets/zoom-trash.webp",
+    "assets/zoom-aisle1.webp",
+    "assets/zoom-handle1-locked.webp",
+    "assets/zoom-handle1-unlocked.webp",
+    "assets/zoom-rail-jammed.webp",
+    "assets/zoom-rail-clear.webp",
+    "assets/zoom-aisle2-low.webp",
+    "assets/zoom-aisle2-stool.webp",
+    "assets/zoom-aisle2-top.webp",
+    "assets/zoom-aisle2-top-taken.webp",
+    "assets/zoom-hygro-closed.webp",
+    "assets/zoom-hygro-open.webp",
+    "assets/zoom-hygro-drum-0.webp?v=2",
+    "assets/zoom-hygro-drum-1.webp?v=2",
+    "assets/zoom-hygro-drum-2.webp?v=2",
+    "assets/zoom-hygro-drum-3.webp?v=2",
+    "assets/zoom-desk.webp",
+    "assets/doc-book-endpaper.webp?v=2",
+    "assets/zoom-keybox-closed.webp",
+    "assets/zoom-keybox-open.webp",
+    "assets/zoom-keybox-empty.webp",
+    "assets/dial-strip.webp",
+    "assets/item-brass-rod.webp",
+    "assets/item-kickstool.webp",
+    "assets/item-book524.webp",
+    "assets/item-emergency-key.webp"
   ];
 
   let tier2Started = false;
@@ -330,25 +330,25 @@
   }
 
   function getPos2SceneSrc() {
-    if (state.railCleared && state.stoolPlaced) return "assets/scene-stacks-pos2-clear-stool.jpg?v=2";
-    if (state.railCleared) return "assets/scene-stacks-pos2-clear.jpg?v=2";
-    if (state.stoolPlaced) return "assets/scene-stacks-pos2-stool.jpg?v=2";
-    return "assets/scene-stacks-pos2.jpg?v=2";
+    if (state.railCleared && state.stoolPlaced) return "assets/scene-stacks-pos2-clear-stool.webp?v=2";
+    if (state.railCleared) return "assets/scene-stacks-pos2-clear.webp?v=2";
+    if (state.stoolPlaced) return "assets/scene-stacks-pos2-stool.webp?v=2";
+    return "assets/scene-stacks-pos2.webp?v=2";
   }
 
   function syncWideScenes() {
     const catSrc = state.kickstoolTaken
-      ? "assets/scene-catalog-nostool.jpg"
-      : "assets/scene-catalog-stool.jpg";
+      ? "assets/scene-catalog-nostool.webp"
+      : "assets/scene-catalog-stool.webp";
     if (!imgSceneCatalog.src.endsWith(catSrc)) imgSceneCatalog.src = catSrc;
     hsKickstool.classList.toggle("hidden", state.kickstoolTaken);
 
     const stackSrc =
       state.aislePos === 1
-        ? "assets/scene-stacks-pos1.jpg?v=2"
+        ? "assets/scene-stacks-pos1.webp?v=2"
         : state.aislePos === 2
         ? getPos2SceneSrc()
-        : "assets/scene-stacks-pos3.jpg?v=2";
+        : "assets/scene-stacks-pos3.webp?v=2";
     if (!imgSceneStacks.src.endsWith(stackSrc)) imgSceneStacks.src = stackSrc;
     renderStacksHotspots();
   }
@@ -505,14 +505,14 @@
 
     if (zoomId === "catalog") {
       warmImages([
-        "assets/zoom-catalog-book.jpg",
-        "assets/zoom-catalog-admin-locked.jpg",
-        "assets/zoom-catalog-admin-pulled.jpg"
+        "assets/zoom-catalog-book.webp",
+        "assets/zoom-catalog-admin-locked.webp",
+        "assets/zoom-catalog-admin-pulled.webp"
       ]);
       const box = document.createElement("div");
       box.className = "zoom-photo-box";
       box.innerHTML = `
-        <img class="zoom-photo-img" src="assets/zoom-catalog-closed.jpg" alt="木製カード目録" draggable="false" />
+        <img class="zoom-photo-img" src="assets/zoom-catalog-closed.webp" alt="木製カード目録" draggable="false" />
         <button class="zoom-hit" data-drawer="asa" style="left:4%; top:5%; width:44%; height:43%;" aria-label="ア–サの引き出し"></button>
         <button class="zoom-hit" data-drawer="taha" style="left:52%; top:5%; width:44%; height:43%;" aria-label="タ–ハの引き出し"></button>
         <button class="zoom-hit" data-drawer="mawa" style="left:4%; top:53%; width:44%; height:43%;" aria-label="マ–ワの引き出し"></button>
@@ -550,7 +550,7 @@
       const box = document.createElement("div");
       box.className = "zoom-photo-box";
       box.innerHTML = `
-        <img class="zoom-photo-img" src="assets/zoom-catalog-book.jpg" alt="図書目録カード（タ–ハ）" draggable="false" />
+        <img class="zoom-photo-img" src="assets/zoom-catalog-book.webp" alt="図書目録カード（タ–ハ）" draggable="false" />
         <button class="zoom-hit" data-part="card" style="left:16%; top:20%; width:68%; height:55%;" aria-label="図書目録カード"></button>
       `;
       box.querySelector('[data-part="card"]').addEventListener("click", () => {
@@ -565,8 +565,8 @@
       const box = document.createElement("div");
       box.className = "zoom-photo-box";
       const imgSrc = state.brassRodTaken
-        ? "assets/zoom-catalog-admin-pulled.jpg"
-        : "assets/zoom-catalog-admin-locked.jpg";
+        ? "assets/zoom-catalog-admin-pulled.webp"
+        : "assets/zoom-catalog-admin-locked.webp";
       box.innerHTML = `
         <img id="img-zoom-admin" class="zoom-photo-img" src="${imgSrc}" alt="書庫管理カード" draggable="false" />
         <button class="zoom-hit" data-part="card" style="left:18%; top:12%; width:64%; height:48%;" aria-label="管理カード"></button>
@@ -587,7 +587,7 @@
           setTimeout(() => Sound.pickup(), 120);
           state.brassRodTaken = true;
           addItem("brassRod");
-          imgEl.src = "assets/zoom-catalog-admin-pulled.jpg";
+          imgEl.src = "assets/zoom-catalog-admin-pulled.webp";
           // P1-13: 抜いた直後に4桁規定もすぐ読めるメッセージにする
           setMessage("「真鍮の押さえ棒」を引き抜いた。裏面には『前半2桁：点検書の登録番号下2桁／後半2桁：最終点検日14:00の書庫湿度(%)』とある。");
         } else {
@@ -604,7 +604,7 @@
       box.className = "zoom-photo-box";
       // P1-13: タップで文字要約を再確認可能に
       box.innerHTML = `
-        <img class="zoom-photo-img" src="assets/zoom-ndc.jpg" alt="NDC分類一覧表" draggable="false" />
+        <img class="zoom-photo-img" src="assets/zoom-ndc.webp" alt="NDC分類一覧表" draggable="false" />
         <button class="zoom-hit" data-part="board" style="left:10%; top:10%; width:80%; height:80%;" aria-label="NDC分類一覧表を読む"></button>
       `;
       box.querySelector('[data-part="board"]').addEventListener("click", () => {
@@ -618,7 +618,7 @@
     if (zoomId === "trash") {
       const box = document.createElement("div");
       box.className = "zoom-photo-box";
-      box.innerHTML = `<img class="zoom-photo-img" src="assets/zoom-trash.jpg" alt="ゴミ箱" draggable="false" />`;
+      box.innerHTML = `<img class="zoom-photo-img" src="assets/zoom-trash.webp" alt="ゴミ箱" draggable="false" />`;
       stageZoomContent.appendChild(box);
       return;
     }
@@ -626,18 +626,18 @@
     if (zoomId === "aisle1") {
       const box = document.createElement("div");
       box.className = "zoom-photo-box";
-      box.innerHTML = `<img class="zoom-photo-img" src="assets/zoom-aisle1.jpg" alt="通路1（0–2類）" draggable="false" />`;
+      box.innerHTML = `<img class="zoom-photo-img" src="assets/zoom-aisle1.webp" alt="通路1（0–2類）" draggable="false" />`;
       stageZoomContent.appendChild(box);
       return;
     }
 
     if (zoomId === "handle1") {
-      warmImages(["assets/zoom-handle1-locked.jpg", "assets/zoom-handle1-unlocked.jpg"]);
+      warmImages(["assets/zoom-handle1-locked.webp", "assets/zoom-handle1-unlocked.webp"]);
       const box = document.createElement("div");
       box.className = "zoom-photo-box";
       const src = state.handle1Unlocked
-        ? "assets/zoom-handle1-unlocked.jpg"
-        : "assets/zoom-handle1-locked.jpg";
+        ? "assets/zoom-handle1-unlocked.webp"
+        : "assets/zoom-handle1-locked.webp";
       box.innerHTML = `
         <img id="img-zoom-handle1" class="zoom-photo-img" src="${src}" alt="第1移動書架ハンドル" draggable="false" />
         <button class="zoom-hit" data-part="wheel" style="left:20%; top:20%; width:60%; height:74%;" aria-label="回転ハンドルを回す"></button>
@@ -679,7 +679,7 @@
         if (!state.handle1Unlocked) {
           Sound.lockToggle();
           state.handle1Unlocked = true;
-          imgEl.src = "assets/zoom-handle1-unlocked.jpg";
+          imgEl.src = "assets/zoom-handle1-unlocked.webp";
           saveState();
           setMessage("安全ロックを解除した（緑）。ハンドルをタップすると書架を動かせる。");
         } else {
@@ -692,10 +692,10 @@
     }
 
     if (zoomId === "rail") {
-      warmImages(["assets/zoom-rail-jammed.jpg", "assets/zoom-rail-clear.jpg"]);
+      warmImages(["assets/zoom-rail-jammed.webp", "assets/zoom-rail-clear.webp"]);
       const box = document.createElement("div");
       box.className = "zoom-photo-box";
-      const src = state.railCleared ? "assets/zoom-rail-clear.jpg" : "assets/zoom-rail-jammed.jpg";
+      const src = state.railCleared ? "assets/zoom-rail-clear.webp" : "assets/zoom-rail-jammed.webp";
       // P1-13: 判定を広く確保（15%..85%, 18%..82%）
       box.innerHTML = `
         <img id="img-zoom-rail" class="zoom-photo-img" src="${src}" alt="床レール" draggable="false" />
@@ -715,7 +715,7 @@
           state.selectedItem = null;
           renderInventory();
           saveState();
-          imgEl.src = "assets/zoom-rail-clear.jpg";
+          imgEl.src = "assets/zoom-rail-clear.webp";
           setMessage("真鍮の押さえ棒を差し込み、レール溝に噛んでいた曲がったブックエンドを押し出した。");
         } else {
           Sound.metalClink();
@@ -728,14 +728,14 @@
 
     if (zoomId === "aisle2") {
       warmImages([
-        "assets/zoom-aisle2-low.jpg",
-        "assets/zoom-aisle2-stool.jpg",
-        "assets/zoom-aisle2-top.jpg",
-        "assets/zoom-aisle2-top-taken.jpg"
+        "assets/zoom-aisle2-low.webp",
+        "assets/zoom-aisle2-stool.webp",
+        "assets/zoom-aisle2-top.webp",
+        "assets/zoom-aisle2-top-taken.webp"
       ]);
       const box = document.createElement("div");
       box.className = "zoom-photo-box";
-      const src = state.stoolPlaced ? "assets/zoom-aisle2-stool.jpg" : "assets/zoom-aisle2-low.jpg";
+      const src = state.stoolPlaced ? "assets/zoom-aisle2-stool.webp" : "assets/zoom-aisle2-low.webp";
       box.innerHTML = `
         <img id="img-zoom-aisle2" class="zoom-photo-img" src="${src}" alt="通路2（5類書棚）" draggable="false" />
         <button class="zoom-hit" data-part="top" style="left:5%; top:12%; width:90%; height:24%;" aria-label="5類 最上段"></button>
@@ -747,7 +747,7 @@
         Sound.slide();
         state.stoolPlaced = true;
         removeItem("kickstool");
-        imgEl.src = "assets/zoom-aisle2-stool.jpg";
+        imgEl.src = "assets/zoom-aisle2-stool.webp";
         setMessage("キックスツールを5類書棚の前に置いた。最上段をタップすると乗って調べられる（床のスツールをタップすると片付けられる）。");
       };
 
@@ -787,7 +787,7 @@
           state.selectedItem = null;
           renderInventory();
           saveState();
-          imgEl.src = "assets/zoom-aisle2-low.jpg";
+          imgEl.src = "assets/zoom-aisle2-low.webp";
           setMessage("キックスツールを片付けて手元に戻した。これで移動書架を動かせる。");
         }
       });
@@ -799,8 +799,8 @@
       const box = document.createElement("div");
       box.className = "zoom-photo-box";
       const src = state.book524Taken
-        ? "assets/zoom-aisle2-top-taken.jpg"
-        : "assets/zoom-aisle2-top.jpg";
+        ? "assets/zoom-aisle2-top-taken.webp"
+        : "assets/zoom-aisle2-top.webp";
       box.innerHTML = `
         <img id="img-zoom-top" class="zoom-photo-img" src="${src}" alt="5類 最上段" draggable="false" />
         <button class="zoom-hit" data-book="other" style="left:10%; top:22%; width:38%; height:66%;" aria-label="521–523の蔵書"></button>
@@ -818,7 +818,7 @@
         setTimeout(() => Sound.paper(), 150);
         state.book524Taken = true;
         addItem("book524");
-        imgEl.src = "assets/zoom-aisle2-top-taken.jpg";
+        imgEl.src = "assets/zoom-aisle2-top-taken.webp";
         setMessage("『日本建築構造図譜』（524 / タ / 2）を抜き取った。アイテム欄から開いて見返しを調べられる。");
       });
       const onOther = () => {
@@ -833,16 +833,16 @@
 
     if (zoomId === "hygro") {
       warmImages([
-        "assets/zoom-hygro-closed.jpg",
-        "assets/zoom-hygro-open.jpg",
-        "assets/zoom-hygro-drum-0.jpg?v=2",
-        "assets/zoom-hygro-drum-1.jpg?v=2",
-        "assets/zoom-hygro-drum-2.jpg?v=2",
-        "assets/zoom-hygro-drum-3.jpg?v=2"
+        "assets/zoom-hygro-closed.webp",
+        "assets/zoom-hygro-open.webp",
+        "assets/zoom-hygro-drum-0.webp?v=2",
+        "assets/zoom-hygro-drum-1.webp?v=2",
+        "assets/zoom-hygro-drum-2.webp?v=2",
+        "assets/zoom-hygro-drum-3.webp?v=2"
       ]);
       const box = document.createElement("div");
       box.className = "zoom-photo-box";
-      const src = state.hygroOpen ? "assets/zoom-hygro-open.jpg" : "assets/zoom-hygro-closed.jpg";
+      const src = state.hygroOpen ? "assets/zoom-hygro-open.webp" : "assets/zoom-hygro-closed.webp";
       // P2-15: clasp 判定をスマホ44px以上に拡大
       box.innerHTML = `
         <img id="img-zoom-hygro" class="zoom-photo-img" src="${src}" alt="自記温湿度計" draggable="false" />
@@ -855,7 +855,7 @@
         setTimeout(() => Sound.drawer(), 120);
         state.hygroOpen = true;
         saveState();
-        imgEl.src = "assets/zoom-hygro-open.jpg";
+        imgEl.src = "assets/zoom-hygro-open.webp";
         setMessage("真鍮の留め金を外してアクリルカバーを開けた。記録ドラムをタップすると拡大して回せる。");
       };
       box.querySelector('[data-part="clasp"]').addEventListener("click", () => {
@@ -931,7 +931,7 @@
       box.className = "zoom-photo-box";
       // P1-13: タップで点検票テキストを再表示可能に
       box.innerHTML = `
-        <img class="zoom-photo-img" src="assets/zoom-desk.jpg" alt="閲覧机の特別点検票" draggable="false" />
+        <img class="zoom-photo-img" src="assets/zoom-desk.webp" alt="閲覧机の特別点検票" draggable="false" />
         <button class="zoom-hit" data-part="slip" style="left:16%; top:10%; width:54%; height:80%;" aria-label="特別点検票を読む"></button>
       `;
       box.querySelector('[data-part="slip"]').addEventListener("click", () => {
@@ -944,16 +944,16 @@
 
     if (zoomId === "keybox") {
       warmImages([
-        "assets/zoom-keybox-closed.jpg",
-        "assets/zoom-keybox-open.jpg",
-        "assets/zoom-keybox-empty.jpg",
-        "assets/dial-strip.jpg"
+        "assets/zoom-keybox-closed.webp",
+        "assets/zoom-keybox-open.webp",
+        "assets/zoom-keybox-empty.webp",
+        "assets/dial-strip.webp"
       ]);
       const box = document.createElement("div");
       box.className = "zoom-photo-box";
 
       if (state.keyboxUnlocked) {
-        const src = state.keyTaken ? "assets/zoom-keybox-empty.jpg" : "assets/zoom-keybox-open.jpg";
+        const src = state.keyTaken ? "assets/zoom-keybox-empty.webp" : "assets/zoom-keybox-open.webp";
         box.innerHTML = `
           <img id="img-zoom-keybox" class="zoom-photo-img" src="${src}" alt="非常鍵保管ボックス（開）" draggable="false" />
           <button class="zoom-hit" data-part="key" style="left:38%; top:26%; width:24%; height:44%;" aria-label="書庫非常鍵"></button>
@@ -968,7 +968,7 @@
           Sound.pickup();
           state.keyTaken = true;
           addItem("emergencyKey");
-          imgEl.src = "assets/zoom-keybox-empty.jpg";
+          imgEl.src = "assets/zoom-keybox-empty.webp";
           setMessage("「書庫非常鍵」を手に入れた。これで防火扉を開けられる。");
         });
         stageZoomContent.appendChild(box);
@@ -989,7 +989,7 @@
       }).join("");
 
       box.innerHTML = `
-        <img class="zoom-photo-img" src="assets/zoom-keybox-closed.jpg" alt="非常鍵保管ボックス" draggable="false" />
+        <img class="zoom-photo-img" src="assets/zoom-keybox-closed.webp" alt="非常鍵保管ボックス" draggable="false" />
         <div class="dial-row" id="keybox-dials">${slotsHtml}</div>
         <button class="zoom-hit" data-part="latch" style="left:71%; top:35%; width:14%; height:33%;" aria-label="解錠ラッチ"></button>
       `;

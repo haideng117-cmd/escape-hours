@@ -362,7 +362,7 @@ html, body {
 /* ========== 覗き窓（映写スクリーン光学投影 & 実機操作パネル） ========== */
 .port-screen-clip {
   position: absolute;
-  /* Exact cinema screen bounds in zoom-port-dark.jpg (avoids upper black valance) */
+  /* Exact cinema screen bounds in zoom-port-dark.webp (avoids upper black valance) */
   left: 49.2%;
   top: 24.4%;
   width: 31.8%;
@@ -416,14 +416,14 @@ html, body {
   width: 100%;
   height: 100%;
   flex-shrink: 0;
-  background-image: url("assets/proj-screen-chart.jpg?v=2");
+  background-image: url("assets/proj-screen-chart.webp?v=2");
   background-size: 100% 100%;
   background-position: center;
   background-repeat: no-repeat;
 }
 
 .port-proj-stack.is-tail .port-proj-frame {
-  background-image: url("assets/proj-screen-end.jpg");
+  background-image: url("assets/proj-screen-end.webp");
 }
 
 .port-proj-frameline {

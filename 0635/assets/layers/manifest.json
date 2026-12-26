@@ -1,7 +1,7 @@
 {
-  "layer-toko-tanto1.png": {
-    "file": "layer-toko-tanto1.png",
-    "source": "layer-toko-tanto1.png",
+  "layer-toko-tanto1.webp": {
+    "file": "layer-toko-tanto1.webp",
+    "source": "layer-toko-tanto1.webp",
     "canvas": [
       720,
       960
@@ -17,9 +17,9 @@
     "height": 3.542,
     "style": "left:7.08%; top:67.71%; width:25.56%; height:3.54%;"
   },
-  "layer-toko-hammer.png": {
-    "file": "layer-toko-hammer.png",
-    "source": "layer-toko-hammer.png",
+  "layer-toko-hammer.webp": {
+    "file": "layer-toko-hammer.webp",
+    "source": "layer-toko-hammer.webp",
     "canvas": [
       720,
       960
@@ -35,9 +35,9 @@
     "height": 15.313,
     "style": "left:6.94%; top:64.58%; width:25.56%; height:15.31%;"
   },
-  "layer-toko-statue-broken.png": {
-    "file": "layer-toko-statue-broken.png",
-    "source": "layer-toko-statue-broken.png",
+  "layer-toko-statue-broken.webp": {
+    "file": "layer-toko-statue-broken.webp",
+    "source": "layer-toko-statue-broken.webp",
     "canvas": [
       720,
       960
@@ -53,9 +53,9 @@
     "height": 9.271,
     "style": "left:32.50%; top:70.62%; width:15.28%; height:9.27%;"
   },
-  "layer-toko-door-open.png": {
-    "file": "layer-toko-door-open.png",
-    "source": "layer-toko-door-open.png",
+  "layer-toko-door-open.webp": {
+    "file": "layer-toko-door-open.webp",
+    "source": "layer-toko-door-open.webp",
     "canvas": [
       720,
       960
@@ -71,9 +71,9 @@
     "height": 13.958,
     "style": "left:61.11%; top:46.04%; width:25.97%; height:13.96%;"
   },
-  "layer-ped-tanto1.png": {
-    "file": "layer-ped-tanto1.png",
-    "source": "layer-ped-tanto1.png",
+  "layer-ped-tanto1.webp": {
+    "file": "layer-ped-tanto1.webp",
+    "source": "layer-ped-tanto1.webp",
     "canvas": [
       720,
       960
@@ -89,9 +89,9 @@
     "height": 12.5,
     "style": "left:4.72%; top:38.96%; width:94.17%; height:12.50%;"
   },
-  "layer-statue-flint.png": {
-    "file": "layer-statue-flint.png",
-    "source": "layer-statue-flint.png",
+  "layer-statue-flint.webp": {
+    "file": "layer-statue-flint.webp",
+    "source": "layer-statue-flint.webp",
     "canvas": [
       720,
       960
@@ -107,9 +107,9 @@
     "height": 12.396,
     "style": "left:35.97%; top:64.90%; width:31.67%; height:12.40%;"
   },
-  "layer-off-tanto1.png": {
-    "file": "layer-off-tanto1.png",
-    "source": "layer-off-tanto1.png",
+  "layer-off-tanto1.webp": {
+    "file": "layer-off-tanto1.webp",
+    "source": "layer-off-tanto1.webp",
     "canvas": [
       720,
       960
@@ -125,9 +125,9 @@
     "height": 10.938,
     "style": "left:18.89%; top:32.19%; width:63.89%; height:10.94%;"
   },
-  "layer-off-tanto2.png": {
-    "file": "layer-off-tanto2.png",
-    "source": "layer-off-tanto2.png",
+  "layer-off-tanto2.webp": {
+    "file": "layer-off-tanto2.webp",
+    "source": "layer-off-tanto2.webp",
     "canvas": [
       720,
       960
@@ -143,9 +143,9 @@
     "height": 6.875,
     "style": "left:25.42%; top:42.29%; width:53.19%; height:6.88%;"
   },
-  "layer-off-tanto3.png": {
-    "file": "layer-off-tanto3.png",
-    "source": "layer-off-tanto3.png",
+  "layer-off-tanto3.webp": {
+    "file": "layer-off-tanto3.webp",
+    "source": "layer-off-tanto3.webp",
     "canvas": [
       720,
       960
@@ -161,9 +161,9 @@
     "height": 11.146,
     "style": "left:25.42%; top:48.96%; width:54.58%; height:11.15%;"
   },
-  "layer-mizuya-kettle.png": {
-    "file": "layer-mizuya-kettle.png",
-    "source": "layer-mizuya-kettle.png",
+  "layer-mizuya-kettle.webp": {
+    "file": "layer-mizuya-kettle.webp",
+    "source": "layer-mizuya-kettle.webp",
     "canvas": [
       720,
       960

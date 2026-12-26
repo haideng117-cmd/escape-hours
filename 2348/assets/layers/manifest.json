@@ -1,7 +1,7 @@
 {
-  "layer-sink-fixer.png": {
-    "file": "layer-sink-fixer.png",
-    "source": "layer-sink-fixer.png",
+  "layer-sink-fixer.webp": {
+    "file": "layer-sink-fixer.webp",
+    "source": "layer-sink-fixer.webp",
     "canvas": [
       720,
       960
@@ -17,9 +17,9 @@
     "height": 9.792,
     "style": "left:78.19%; top:35.00%; width:8.61%; height:9.79%;"
   },
-  "layer-bottle-fixer.png": {
-    "file": "layer-bottle-fixer.png",
-    "source": "layer-bottle-fixer.png",
+  "layer-bottle-fixer.webp": {
+    "file": "layer-bottle-fixer.webp",
+    "source": "layer-bottle-fixer.webp",
     "canvas": [
       720,
       960
@@ -35,9 +35,9 @@
     "height": 26.146,
     "style": "left:54.58%; top:36.67%; width:20.83%; height:26.15%;"
   },
-  "layer-rack-beaker.png": {
-    "file": "layer-rack-beaker.png",
-    "source": "layer-rack-beaker.png",
+  "layer-rack-beaker.webp": {
+    "file": "layer-rack-beaker.webp",
+    "source": "layer-rack-beaker.webp",
     "canvas": [
       720,
       960
@@ -53,8 +53,8 @@
     "height": 16.562,
     "style": "left:35.00%; top:33.85%; width:20.56%; height:16.56%;"
   },
-  "layer-filmbox-negative.png": {
-    "file": "layer-filmbox-negative.png",
+  "layer-filmbox-negative.webp": {
+    "file": "layer-filmbox-negative.webp",
     "canvas": [
       720,
       960

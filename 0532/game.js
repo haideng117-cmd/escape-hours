@@ -29,35 +29,35 @@
       name: "15Aヒューズ",
       inspectable: true,
       desc: "ガラス管に入った15A定格の正常なヒューズ。内部の金属線がしっかり繋がっている。",
-      img: "assets/item-fuse-15a.jpg"
+      img: "assets/item-fuse-15a.webp"
     },
     fuse5a: {
       id: "fuse5a",
       name: "5Aヒューズ",
       inspectable: true,
       desc: "作業灯の回路に入っていた5A定格の細いガラス管ヒューズ。",
-      img: "assets/item-fuse-5a.jpg"
+      img: "assets/item-fuse-5a.webp"
     },
     fuseBlown: {
       id: "fuseBlown",
       name: "切れた15Aヒューズ",
       inspectable: true,
       desc: "内部が黒く焦げて断線した15Aガラス管ヒューズ。もう通電しない。",
-      img: "assets/item-fuse-blown.jpg"
+      img: "assets/item-fuse-blown.webp"
     },
     reelTail: {
       id: "reelTail",
       name: "テストフィルム",
       inspectable: true,
       desc: "「TEST」とテープが貼られた35mmフィルムリール。外側の先端が少し緩んで飛び出している。",
-      img: "assets/item-reel-tail.jpg"
+      img: "assets/item-reel-tail.webp"
     },
     reelRewound: {
       id: "reelRewound",
       name: "テストフィルム（頭出し済）",
       inspectable: true,
       desc: "巻戻し機で頭出しまで綺麗に巻き直した35mmテストリール。",
-      img: "assets/item-reel-rewound.jpg"
+      img: "assets/item-reel-rewound.webp"
     }
   };
 
@@ -74,41 +74,41 @@
   }
 
   const TIER1_IMAGES = [
-    "assets/scene-projector.jpg",
-    "assets/scene-bench.jpg",
-    "assets/scene-door.jpg"
+    "assets/scene-projector.webp",
+    "assets/scene-bench.webp",
+    "assets/scene-door.webp"
   ];
 
   const TIER2_IMAGES = [
-    "assets/scene-projector-loaded.jpg",
-    "assets/zoom-projector-empty.jpg",
-    "assets/zoom-projector-loaded.jpg",
-    "assets/zoom-projector-lit.jpg",
-    "assets/zoom-port-bright.jpg",
-    "assets/zoom-port-dark.jpg",
-    "assets/proj-screen-chart.jpg?v=2",
-    "assets/proj-screen-end.jpg",
-    "assets/zoom-cans.jpg",
-    "assets/zoom-cans-open.jpg",
-    "assets/zoom-cans-empty.jpg",
-    "assets/zoom-rewinder-empty.jpg",
-    "assets/zoom-rewinder-tail.jpg",
-    "assets/zoom-rewinder-done.jpg",
-    "assets/zoom-trash.jpg",
-    "assets/zoom-switches-110.jpg",
-    "assets/zoom-switches-010.jpg",
-    "assets/zoom-switches-000.jpg",
-    "assets/zoom-switches-001.jpg",
-    "assets/zoom-fusebox-ibi.jpg",
-    "assets/zoom-fusebox-iei.jpg",
-    "assets/zoom-fusebox-iee.jpg",
-    "assets/zoom-fusebox-iie.jpg",
-    "assets/zoom-keypad.jpg",
-    "assets/item-fuse-15a.jpg",
-    "assets/item-fuse-5a.jpg",
-    "assets/item-fuse-blown.jpg",
-    "assets/item-reel-tail.jpg",
-    "assets/item-reel-rewound.jpg"
+    "assets/scene-projector-loaded.webp",
+    "assets/zoom-projector-empty.webp",
+    "assets/zoom-projector-loaded.webp",
+    "assets/zoom-projector-lit.webp",
+    "assets/zoom-port-bright.webp",
+    "assets/zoom-port-dark.webp",
+    "assets/proj-screen-chart.webp?v=2",
+    "assets/proj-screen-end.webp",
+    "assets/zoom-cans.webp",
+    "assets/zoom-cans-open.webp",
+    "assets/zoom-cans-empty.webp",
+    "assets/zoom-rewinder-empty.webp",
+    "assets/zoom-rewinder-tail.webp",
+    "assets/zoom-rewinder-done.webp",
+    "assets/zoom-trash.webp",
+    "assets/zoom-switches-110.webp",
+    "assets/zoom-switches-010.webp",
+    "assets/zoom-switches-000.webp",
+    "assets/zoom-switches-001.webp",
+    "assets/zoom-fusebox-ibi.webp",
+    "assets/zoom-fusebox-iei.webp",
+    "assets/zoom-fusebox-iee.webp",
+    "assets/zoom-fusebox-iie.webp",
+    "assets/zoom-keypad.webp",
+    "assets/item-fuse-15a.webp",
+    "assets/item-fuse-5a.webp",
+    "assets/item-fuse-blown.webp",
+    "assets/item-reel-tail.webp",
+    "assets/item-reel-rewound.webp"
   ];
 
   let tier2Started = false;
@@ -288,7 +288,7 @@
   }
 
   function syncWideScenes() {
-    const projSrc = state.projectorReel ? "assets/scene-projector-loaded.jpg" : "assets/scene-projector.jpg";
+    const projSrc = state.projectorReel ? "assets/scene-projector-loaded.webp" : "assets/scene-projector.webp";
     if (!imgSceneProjector.src.endsWith(projSrc)) {
       imgSceneProjector.src = projSrc;
     }
@@ -430,7 +430,7 @@
     const b0 = state.swHvac ? 1 : 0;
     const b1 = state.swHouse ? 1 : 0;
     const b2 = state.swProj ? 1 : 0;
-    return `assets/zoom-switches-${b0}${b1}${b2}.jpg`;
+    return `assets/zoom-switches-${b0}${b1}${b2}.webp`;
   }
 
   function syncSwitchesUi() {
@@ -441,10 +441,10 @@
 
   function openSwitchesZoom() {
     warmImages([
-      "assets/zoom-switches-000.jpg", "assets/zoom-switches-001.jpg",
-      "assets/zoom-switches-010.jpg", "assets/zoom-switches-011.jpg",
-      "assets/zoom-switches-100.jpg", "assets/zoom-switches-101.jpg",
-      "assets/zoom-switches-110.jpg", "assets/zoom-switches-111.jpg"
+      "assets/zoom-switches-000.webp", "assets/zoom-switches-001.webp",
+      "assets/zoom-switches-010.webp", "assets/zoom-switches-011.webp",
+      "assets/zoom-switches-100.webp", "assets/zoom-switches-101.webp",
+      "assets/zoom-switches-110.webp", "assets/zoom-switches-111.webp"
     ]);
     openZoom("switches", `
       <div class="zoom-photo-box">
@@ -514,7 +514,7 @@
   }
 
   function fuseboxImgSrc() {
-    return `assets/zoom-fusebox-${fuseChar(state.fuseLight)}${fuseChar(state.fuseProj)}${fuseChar(state.fuseHvac)}.jpg`;
+    return `assets/zoom-fusebox-${fuseChar(state.fuseLight)}${fuseChar(state.fuseProj)}${fuseChar(state.fuseHvac)}.webp`;
   }
 
   function syncFuseboxUi() {
@@ -525,9 +525,9 @@
 
   function openFuseboxZoom() {
     warmImages([
-      "assets/zoom-fusebox-ibi.jpg", "assets/zoom-fusebox-iei.jpg",
-      "assets/zoom-fusebox-ibe.jpg", "assets/zoom-fusebox-iee.jpg",
-      "assets/zoom-fusebox-iie.jpg"
+      "assets/zoom-fusebox-ibi.webp", "assets/zoom-fusebox-iei.webp",
+      "assets/zoom-fusebox-ibe.webp", "assets/zoom-fusebox-iee.webp",
+      "assets/zoom-fusebox-iie.webp"
     ]);
     openZoom("fusebox", `
       <div class="zoom-photo-box">
@@ -638,9 +638,9 @@
 
   // 3. フィルム缶棚
   function cansImgSrc() {
-    if (!state.testCanOpen) return "assets/zoom-cans.jpg";
-    if (!state.testReelTaken) return "assets/zoom-cans-open.jpg";
-    return "assets/zoom-cans-empty.jpg";
+    if (!state.testCanOpen) return "assets/zoom-cans.webp";
+    if (!state.testReelTaken) return "assets/zoom-cans-open.webp";
+    return "assets/zoom-cans-empty.webp";
   }
 
   function syncCansUi() {
@@ -649,7 +649,7 @@
   }
 
   function openCansZoom() {
-    warmImages(["assets/zoom-cans.jpg", "assets/zoom-cans-open.jpg", "assets/zoom-cans-empty.jpg"]);
+    warmImages(["assets/zoom-cans.webp", "assets/zoom-cans-open.webp", "assets/zoom-cans-empty.webp"]);
     openZoom("cans", `
       <div class="zoom-photo-box">
         <img id="img-zoom-cans" class="zoom-photo-img" src="${cansImgSrc()}" alt="フィルム缶棚" draggable="false" />
@@ -694,9 +694,9 @@
 
   // 4. 手回しフィルム巻戻し機
   function rewinderImgSrc() {
-    if (state.rewinderState === "empty") return "assets/zoom-rewinder-empty.jpg";
-    if (state.rewinderState === "done") return "assets/zoom-rewinder-done.jpg";
-    return "assets/zoom-rewinder-tail.jpg";
+    if (state.rewinderState === "empty") return "assets/zoom-rewinder-empty.webp";
+    if (state.rewinderState === "done") return "assets/zoom-rewinder-done.webp";
+    return "assets/zoom-rewinder-tail.webp";
   }
 
   function syncRewinderUi() {
@@ -705,7 +705,7 @@
   }
 
   function openRewinderZoom() {
-    warmImages(["assets/zoom-rewinder-empty.jpg", "assets/zoom-rewinder-tail.jpg", "assets/zoom-rewinder-done.jpg"]);
+    warmImages(["assets/zoom-rewinder-empty.webp", "assets/zoom-rewinder-tail.webp", "assets/zoom-rewinder-done.webp"]);
     openZoom("rewinder", `
       <div class="zoom-photo-box">
         <img id="img-zoom-rewinder" class="zoom-photo-img" src="${rewinderImgSrc()}" alt="フィルム巻戻し機" draggable="false" />
@@ -759,8 +759,8 @@
 
   // 5. 35mm 映写機
   function projectorZoomImgSrc() {
-    if (!state.projectorReel) return "assets/zoom-projector-empty.jpg";
-    return isProjectorPowered() ? "assets/zoom-projector-lit.jpg" : "assets/zoom-projector-loaded.jpg";
+    if (!state.projectorReel) return "assets/zoom-projector-empty.webp";
+    return isProjectorPowered() ? "assets/zoom-projector-lit.webp" : "assets/zoom-projector-loaded.webp";
   }
 
   function syncProjectorUi() {
@@ -772,9 +772,9 @@
 
   function openProjectorZoom() {
     warmImages([
-      "assets/zoom-projector-empty.jpg",
-      "assets/zoom-projector-loaded.jpg",
-      "assets/zoom-projector-lit.jpg"
+      "assets/zoom-projector-empty.webp",
+      "assets/zoom-projector-loaded.webp",
+      "assets/zoom-projector-lit.webp"
     ]);
     openZoom("projector", `
       <div class="zoom-photo-box">
@@ -850,7 +850,7 @@
     const frameSlider = document.getElementById("port-frame-slider");
 
     if (bgImg) {
-      bgImg.src = state.swHouse ? "assets/zoom-port-bright.jpg" : "assets/zoom-port-dark.jpg";
+      bgImg.src = state.swHouse ? "assets/zoom-port-bright.webp" : "assets/zoom-port-dark.webp";
     }
     const powered = isProjectorPowered();
     const hasFilm = Boolean(state.projectorReel);
@@ -919,10 +919,10 @@
   }
 
   function openPortZoom() {
-    warmImages(["assets/zoom-port-bright.jpg", "assets/zoom-port-dark.jpg", "assets/proj-screen-chart.jpg?v=2", "assets/proj-screen-end.jpg"]);
+    warmImages(["assets/zoom-port-bright.webp", "assets/zoom-port-dark.webp", "assets/proj-screen-chart.webp?v=2", "assets/proj-screen-end.webp"]);
     openZoom("port", `
       <div class="zoom-photo-box">
-        <img id="img-zoom-port" class="zoom-photo-img" src="${state.swHouse ? "assets/zoom-port-bright.jpg" : "assets/zoom-port-dark.jpg"}" alt="覗き窓" draggable="false" />
+        <img id="img-zoom-port" class="zoom-photo-img" src="${state.swHouse ? "assets/zoom-port-bright.webp" : "assets/zoom-port-dark.webp"}" alt="覗き窓" draggable="false" />
         <div id="port-screen-clip" class="port-screen-clip hidden">
           <div id="port-screen-aperture" class="port-screen-aperture">
             <div id="port-screen-blank" class="port-screen-blank hidden"></div>
@@ -1016,7 +1016,7 @@
   function openTrashZoom() {
     openZoom("trash", `
       <div class="zoom-photo-box">
-        <img class="zoom-photo-img" src="assets/zoom-trash.jpg" alt="ゴミ箱" draggable="false" />
+        <img class="zoom-photo-img" src="assets/zoom-trash.webp" alt="ゴミ箱" draggable="false" />
       </div>
     `);
     setMessage("黒いフィルムリーダーの切れ端と埃が入っているだけだ。使えそうなものは何もない。");
@@ -1036,7 +1036,7 @@
 
   function openKeypadZoom() {
     detachKeypadKeydown();
-    warmImages(["assets/zoom-keypad.jpg"]);
+    warmImages(["assets/zoom-keypad.webp"]);
     const keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "CLR", "0", "OK"];
     const btnsHtml = keys.map((k) =>
       `<button class="keypad-hit-btn" type="button" data-key="${k}" aria-label="キー ${k}"></button>`
@@ -1044,7 +1044,7 @@
 
     openZoom("keypad", `
       <div class="zoom-photo-box">
-        <img class="zoom-photo-img" src="assets/zoom-keypad.jpg" alt="キーパッド" draggable="false" />
+        <img class="zoom-photo-img" src="assets/zoom-keypad.webp" alt="キーパッド" draggable="false" />
         <div id="keypad-lcd" class="keypad-overlay-lcd">${state.keypadInput.padEnd(6, "·")}</div>
         <div class="keypad-hit-grid">${btnsHtml}</div>
       </div>

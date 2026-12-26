@@ -38,85 +38,85 @@
   };
 
   const ASSETS = {
-    sceneSink: a("assets/scene-sink.jpg"),
-    sceneSinkSafe: a("assets/scene-sink-safe.jpg"),
-    sceneSinkOff: a("assets/scene-sink-off.jpg"),
-    layerSinkFixer: a("assets/layers/layer-sink-fixer.png"),
-    patchSinkFixerSafe: a("assets/parts/scene-sink-fixer-safe.png"),
-    patchSinkFixerOff: a("assets/parts/scene-sink-fixer-off.png"),
-    patchSinkTray3Filled: a("assets/parts/scene-sink-tray3-filled.png"),
-    patchSinkTray3Safe: a("assets/parts/scene-sink-tray3-filled-safe.png"),
-    patchSinkTray3Off: a("assets/parts/scene-sink-tray3-filled-off.png"),
+    sceneSink: a("assets/scene-sink.webp"),
+    sceneSinkSafe: a("assets/scene-sink-safe.webp"),
+    sceneSinkOff: a("assets/scene-sink-off.webp"),
+    layerSinkFixer: a("assets/layers/layer-sink-fixer.webp"),
+    patchSinkFixerSafe: a("assets/parts/scene-sink-fixer-safe.webp"),
+    patchSinkFixerOff: a("assets/parts/scene-sink-fixer-off.webp"),
+    patchSinkTray3Filled: a("assets/parts/scene-sink-tray3-filled.webp"),
+    patchSinkTray3Safe: a("assets/parts/scene-sink-tray3-filled-safe.webp"),
+    patchSinkTray3Off: a("assets/parts/scene-sink-tray3-filled-off.webp"),
 
-    sceneEnlarger: a("assets/scene-enlarger.jpg"),
-    sceneEnlargerSafe: a("assets/scene-enlarger-safe.jpg"),
-    sceneEnlargerOff: a("assets/scene-enlarger-off.jpg"),
-    patchEnlargerOpen: a("assets/parts/scene-enlarger-filmbox-open.png"),
-    patchEnlargerOpenSafe: a("assets/parts/scene-enlarger-filmbox-open-safe.png"),
-    patchEnlargerOpenOff: a("assets/parts/scene-enlarger-filmbox-open-off.png"),
+    sceneEnlarger: a("assets/scene-enlarger.webp"),
+    sceneEnlargerSafe: a("assets/scene-enlarger-safe.webp"),
+    sceneEnlargerOff: a("assets/scene-enlarger-off.webp"),
+    patchEnlargerOpen: a("assets/parts/scene-enlarger-filmbox-open.webp"),
+    patchEnlargerOpenSafe: a("assets/parts/scene-enlarger-filmbox-open-safe.webp"),
+    patchEnlargerOpenOff: a("assets/parts/scene-enlarger-filmbox-open-off.webp"),
 
-    sceneDoor: a("assets/scene-door.jpg"),
-    sceneDoorSafe: a("assets/scene-door-safe.jpg"),
-    sceneDoorOff: a("assets/scene-door-off.jpg"),
-    patchDoorBeaker: a("assets/parts/scene-door-beaker.png"),
-    patchDoorBeakerSafe: a("assets/parts/scene-door-beaker-safe.png"),
-    patchDoorBeakerOff: a("assets/parts/scene-door-beaker-off.png"),
+    sceneDoor: a("assets/scene-door.webp"),
+    sceneDoorSafe: a("assets/scene-door-safe.webp"),
+    sceneDoorOff: a("assets/scene-door-off.webp"),
+    patchDoorBeaker: a("assets/parts/scene-door-beaker.webp"),
+    patchDoorBeakerSafe: a("assets/parts/scene-door-beaker-safe.webp"),
+    patchDoorBeakerOff: a("assets/parts/scene-door-beaker-off.webp"),
 
-    zoomBottles: a("assets/zoom-bottles.jpg"),
-    layerBottleFixer: a("assets/layers/layer-bottle-fixer.png"),
-    zoomDrying: a("assets/zoom-drying.jpg"),
-    zoomDrain: a("assets/zoom-drain.jpg"),
+    zoomBottles: a("assets/zoom-bottles.webp"),
+    layerBottleFixer: a("assets/layers/layer-bottle-fixer.webp"),
+    zoomDrying: a("assets/zoom-drying.webp"),
+    zoomDrain: a("assets/zoom-drain.webp"),
 
-    zoomTrays: a("assets/zoom-trays.jpg"),
-    trayFaucet: a("assets/parts/tray-faucet-water.png"),
-    tray3Half: a("assets/parts/tray3-half.png"),
-    tray3Full: a("assets/parts/tray3-full.png"),
-    tray1Dev: a("assets/parts/tray1-dev.png"),
-    tray1DevWhite: a("assets/parts/tray1-dev-white.png"),
-    tray1DevBlack: a("assets/parts/tray1-dev-black.png"),
-    tray2Stop: a("assets/parts/tray2-stop.png"),
-    tray3Fix: a("assets/parts/tray3-fix.png"),
+    zoomTrays: a("assets/zoom-trays.webp"),
+    trayFaucet: a("assets/parts/tray-faucet-water.webp"),
+    tray3Half: a("assets/parts/tray3-half.webp"),
+    tray3Full: a("assets/parts/tray3-full.webp"),
+    tray1Dev: a("assets/parts/tray1-dev.webp"),
+    tray1DevWhite: a("assets/parts/tray1-dev-white.webp"),
+    tray1DevBlack: a("assets/parts/tray1-dev-black.webp"),
+    tray2Stop: a("assets/parts/tray2-stop.webp"),
+    tray3Fix: a("assets/parts/tray3-fix.webp"),
 
-    zoomEnlarger: a("assets/zoom-enlarger.jpg"),
-    zoomEnlargerNeg: a("assets/zoom-enlarger-neg.jpg"),
-    zoomEnlargerReady: a("assets/zoom-enlarger-ready.jpg"),
-    zoomEnlargerExpSharp: a("assets/zoom-enlarger-exposing-sharp.jpg"),
-    zoomEnlargerExpBlur: a("assets/zoom-enlarger-exposing-blur.jpg"),
+    zoomEnlarger: a("assets/zoom-enlarger.webp"),
+    zoomEnlargerNeg: a("assets/zoom-enlarger-neg.webp"),
+    zoomEnlargerReady: a("assets/zoom-enlarger-ready.webp"),
+    zoomEnlargerExpSharp: a("assets/zoom-enlarger-exposing-sharp.webp"),
+    zoomEnlargerExpBlur: a("assets/zoom-enlarger-exposing-blur.webp"),
 
-    zoomTimer: a("assets/zoom-timer.jpg"),
-    timerDial2: a("assets/parts/timer-dial-2s.png"),
-    timerDial4: a("assets/parts/timer-dial-4s.png"),
-    timerDial8: a("assets/parts/timer-dial-8s.png"),
-    timerDial16: a("assets/parts/timer-dial-16s.png"),
+    zoomTimer: a("assets/zoom-timer.webp"),
+    timerDial2: a("assets/parts/timer-dial-2s.webp"),
+    timerDial4: a("assets/parts/timer-dial-4s.webp"),
+    timerDial8: a("assets/parts/timer-dial-8s.webp"),
+    timerDial16: a("assets/parts/timer-dial-16s.webp"),
 
-    zoomEaselFocus: a("assets/zoom-easel-focus.jpg"),
-    focusNegProj: a("assets/focus-negative-proj.jpg"),
-    focusWheel: a("assets/parts/focus-wheel.png"),
+    zoomEaselFocus: a("assets/zoom-easel-focus.webp"),
+    focusNegProj: a("assets/focus-negative-proj.webp"),
+    focusWheel: a("assets/parts/focus-wheel.webp"),
 
-    zoomPaperbox: a("assets/zoom-paperbox.jpg"),
-    zoomPaperboxOpen: a("assets/zoom-paperbox-open.jpg"),
+    zoomPaperbox: a("assets/zoom-paperbox.webp"),
+    zoomPaperboxOpen: a("assets/zoom-paperbox-open.webp"),
 
-    zoomFilmboxClosed: a("assets/zoom-filmbox-closed.jpg"),
-    zoomFilmboxOpen: a("assets/zoom-filmbox-open.jpg"),
-    layerFilmboxNeg: a("assets/layers/layer-filmbox-negative.png"),
+    zoomFilmboxClosed: a("assets/zoom-filmbox-closed.webp"),
+    zoomFilmboxOpen: a("assets/zoom-filmbox-open.webp"),
+    layerFilmboxNeg: a("assets/layers/layer-filmbox-negative.webp"),
 
-    zoomPadlock: a("assets/zoom-padlock.jpg"),
+    zoomPadlock: a("assets/zoom-padlock.webp"),
 
-    zoomStool: a("assets/zoom-stool.jpg"),
-    zoomMemoWhite: a("assets/zoom-memo-white.jpg"),
-    zoomMemoSafe: a("assets/zoom-memo-safe.jpg"),
+    zoomStool: a("assets/zoom-stool.webp"),
+    zoomMemoWhite: a("assets/zoom-memo-white.webp"),
+    zoomMemoSafe: a("assets/zoom-memo-safe.webp"),
 
-    zoomSwitches: a("assets/zoom-switches.jpg"),
-    swWhiteOff: a("assets/parts/sw-white-off.png"),
-    swSafeOn: a("assets/parts/sw-safe-on.png"),
+    zoomSwitches: a("assets/zoom-switches.webp"),
+    swWhiteOff: a("assets/parts/sw-white-off.webp"),
+    swSafeOn: a("assets/parts/sw-safe-on.webp"),
 
-    zoomKeypad: a("assets/zoom-keypad.jpg"),
+    zoomKeypad: a("assets/zoom-keypad.webp"),
 
-    zoomRack: a("assets/zoom-rack.jpg"),
-    layerRackBeaker: a("assets/layers/layer-rack-beaker.png"),
+    zoomRack: a("assets/zoom-rack.webp"),
+    layerRackBeaker: a("assets/layers/layer-rack-beaker.webp"),
 
-    photoSharp: a("assets/developed-photo-sharp.jpg"),
-    photoBlur: a("assets/developed-photo-blur.jpg")
+    photoSharp: a("assets/developed-photo-sharp.webp"),
+    photoBlur: a("assets/developed-photo-blur.webp")
   };
 
   // trim_layers.py / parts manifest 実測配置座標（720x960基準・ズレ0px）
@@ -134,13 +134,13 @@
   };
 
   const KP_DIGITS = {};
-  "0123456789".split("").forEach((ch) => { KP_DIGITS[ch] = a(`assets/digits/kp-${ch}.png`); });
-  KP_DIGITS["-"] = a("assets/digits/kp-dash.png");
+  "0123456789".split("").forEach((ch) => { KP_DIGITS[ch] = a(`assets/digits/kp-${ch}.webp`); });
+  KP_DIGITS["-"] = a("assets/digits/kp-dash.webp");
 
   const LED_DIGITS = {};
-  "0123456789s".split("").forEach((ch) => { LED_DIGITS[ch] = a(`assets/digits/led-${ch}.png`); });
+  "0123456789s".split("").forEach((ch) => { LED_DIGITS[ch] = a(`assets/digits/led-${ch}.webp`); });
 
-  const DIAL_TILES = Array.from({ length: 10 }, (_, i) => a(`assets/parts/dial-${i}.png`));
+  const DIAL_TILES = Array.from({ length: 10 }, (_, i) => a(`assets/parts/dial-${i}.webp`));
   const TIMER_DIALS = {
     2: ASSETS.timerDial2,
     4: ASSETS.timerDial4,
@@ -154,56 +154,56 @@
       name: "定着原液(1:1)",
       inspectable: true,
       desc: "茶色い遮光瓶に入った定着液の濃縮原液。ラベルに「1:1」とある。同量の水で薄めて使う必要がある。",
-      img: a("assets/item-fixer.png")
+      img: a("assets/item-fixer.webp")
     },
     beakerEmpty: {
       id: "beakerEmpty",
       name: "計量カップ",
       inspectable: false,
       desc: "備品ラックから取った暗室用の計量カップ。蛇口から水を汲めそうだ。",
-      img: a("assets/item-beaker-empty.png")
+      img: a("assets/item-beaker-empty.webp")
     },
     beakerWater: {
       id: "beakerWater",
       name: "水入りカップ",
       inspectable: false,
       desc: "シンクの蛇口で水を汲んだ計量カップ。定着原液を1:1に薄めるのに使える。",
-      img: a("assets/item-beaker-water.png")
+      img: a("assets/item-beaker-water.webp")
     },
     negative: {
       id: "negative",
       name: "ネガフィルム",
       inspectable: true,
       desc: "キャリアに収まった35mmネガフィルム。肉眼では小さすぎて内容が読み取れない。",
-      img: a("assets/item-negative.png")
+      img: a("assets/item-negative.webp")
     },
     paperRaw: {
       id: "paperRaw",
       name: "未露光の印画紙",
       inspectable: false,
       desc: "遮光箱から取り出した未使用の印画紙。白灯を点けると感光してしまう。",
-      img: a("assets/item-paper.png")
+      img: a("assets/item-paper.webp")
     },
     paperExposed: {
       id: "paperExposed",
       name: "露光済み印画紙",
       inspectable: false,
       desc: "引き伸ばし機で露光した印画紙。白灯を点ける前に現像シンクへ通そう。",
-      img: a("assets/item-paper.png")
+      img: a("assets/item-paper.webp")
     },
     paperDeveloping: {
       id: "paperDeveloping",
       name: "現像中の印画紙",
       inspectable: false,
       desc: "現像液に通した印画紙。像が浮かび上がっている。進行を止める必要がある。",
-      img: a("assets/item-paper.png")
+      img: a("assets/item-paper.webp")
     },
     paperStopped: {
       id: "paperStopped",
       name: "停止済みの印画紙",
       inspectable: false,
       desc: "停止液に通した印画紙。最後に定着液へ浸せば白灯の下でも見られる。",
-      img: a("assets/item-paper.png")
+      img: a("assets/item-paper.webp")
     },
     photoBlur: {
       id: "photoBlur",
@@ -211,7 +211,7 @@
       inspectable: true,
       openOnFirstClick: true,
       desc: "現像はできたが、引き伸ばし機のピントが合っておらず全体がぼやけて判読できない。",
-      img: a("assets/item-photo.png")
+      img: a("assets/item-photo.webp")
     },
     photo: {
       id: "photo",
@@ -219,7 +219,7 @@
       inspectable: true,
       openOnFirstClick: true,
       desc: "ピントも露出も鮮明に焼き付いたモノクロ写真。壁のキーパッドと管理シールが写っている。",
-      img: a("assets/item-photo.png")
+      img: a("assets/item-photo.webp")
     }
   };
 

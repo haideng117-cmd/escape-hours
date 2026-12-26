@@ -1,7 +1,7 @@
 {
-  "layer-clock-hand-normal.png": {
-    "file": "layer-clock-hand-normal.png",
-    "source": "layer-clock-hand-normal.png",
+  "layer-clock-hand-normal.webp": {
+    "file": "layer-clock-hand-normal.webp",
+    "source": "layer-clock-hand-normal.webp",
     "canvas": [
       720,
       960
@@ -17,9 +17,9 @@
     "height": 6.562,
     "style": "left:42.22%; top:46.04%; width:39.58%; height:6.56%;"
   },
-  "layer-clock-hand-uv.png": {
-    "file": "layer-clock-hand-uv.png",
-    "source": "layer-clock-hand-uv.png",
+  "layer-clock-hand-uv.webp": {
+    "file": "layer-clock-hand-uv.webp",
+    "source": "layer-clock-hand-uv.webp",
     "canvas": [
       720,
       960
@@ -35,9 +35,9 @@
     "height": 5.625,
     "style": "left:42.22%; top:46.04%; width:38.47%; height:5.62%;"
   },
-  "layer-vending-coin.png": {
-    "file": "layer-vending-coin.png",
-    "source": "layer-vending-coin.png",
+  "layer-vending-coin.webp": {
+    "file": "layer-vending-coin.webp",
+    "source": "layer-vending-coin.webp",
     "canvas": [
       720,
       960

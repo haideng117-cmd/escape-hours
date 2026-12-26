@@ -21,14 +21,14 @@
   <meta name="twitter:title" content="AM 6:35 のからくり茶室" />
   <meta name="twitter:description" content="冬の早朝6時35分、凍る雪見障子と赤い熾火のからくり茶室からの短編脱出ゲーム（4〜5分）。" />
   <meta name="twitter:image" content="https://escape-hours.ellan-hub.workers.dev/0635/assets/ogp.jpg?v=1" />
-  <link rel="stylesheet" href="style.css?v=2" />
+  <link rel="stylesheet" href="style.css?v=3" />
 </head>
 <body>
   <div id="app" class="app-shell">
     <!-- ========== タイトル画面（スマホ縦 3:4 フルアート） ========== -->
     <section id="title-screen" class="overlay-screen active" aria-label="タイトル画面">
       <div class="cover-frame">
-        <img class="cover-image" src="assets/title-bg.jpg?v=2" alt="AM 6:35 のからくり茶室" draggable="false" />
+        <img class="cover-image" src="assets/title-bg.webp?v=2" alt="AM 6:35 のからくり茶室" draggable="false" />
         <div class="cover-vignette" aria-hidden="true"></div>
         <button id="btn-title-mute" class="cover-mute-btn" type="button" aria-label="音声切替">音 ON</button>
 
@@ -71,14 +71,14 @@
         <div id="stage-frame" class="stage-frame">
           <!-- 視点0：盤面A 床の間・からくり桟戸（信長）— 操作箇所3つ -->
           <div id="scene-tokonoma" class="scene-layer active" role="region" aria-label="床の間・からくり桟戸">
-            <img id="img-scene-tokonoma" class="scene-img" src="assets/scene-tokonoma.jpg?v=2" alt="床の間・からくり桟戸" draggable="false" />
-            <img id="layer-toko-tanto1" class="scene-patch" src="assets/layers/layer-toko-tanto1.png?v=2" alt=""
+            <img id="img-scene-tokonoma" class="scene-img" src="assets/scene-tokonoma.webp?v=2" alt="床の間・からくり桟戸" draggable="false" />
+            <img id="layer-toko-tanto1" class="scene-patch" src="assets/layers/layer-toko-tanto1.webp?v=2" alt=""
               style="left:7.08%; top:67.71%; width:25.56%; height:3.54%;" draggable="false" aria-hidden="true" />
-            <img id="layer-toko-hammer" class="scene-patch hidden" src="assets/layers/layer-toko-hammer.png?v=2" alt=""
+            <img id="layer-toko-hammer" class="scene-patch hidden" src="assets/layers/layer-toko-hammer.webp?v=2" alt=""
               style="left:6.94%; top:64.58%; width:25.56%; height:15.31%;" draggable="false" aria-hidden="true" />
-            <img id="layer-toko-statue-broken" class="scene-patch hidden" src="assets/layers/layer-toko-statue-broken.png?v=2" alt=""
+            <img id="layer-toko-statue-broken" class="scene-patch hidden" src="assets/layers/layer-toko-statue-broken.webp?v=2" alt=""
               style="left:32.50%; top:70.62%; width:15.28%; height:9.27%;" draggable="false" aria-hidden="true" />
-            <img id="layer-toko-door-open" class="scene-patch hidden" src="assets/layers/layer-toko-door-open.png?v=2" alt=""
+            <img id="layer-toko-door-open" class="scene-patch hidden" src="assets/layers/layer-toko-door-open.webp?v=2" alt=""
               style="left:61.11%; top:46.04%; width:25.97%; height:13.96%;" draggable="false" aria-hidden="true" />
 
             <button class="hotspot guide-corner" type="button" data-action="pedestal" data-dev-id="A1" data-dev-label="武具台座"
@@ -91,8 +91,8 @@
 
           <!-- 視点1：盤面B 水屋・農具壁・銅火鉢（秀吉）— 操作箇所3つ -->
           <div id="scene-mizuya" class="scene-layer" role="region" aria-label="水屋・農具壁・銅火鉢">
-            <img id="img-scene-mizuya" class="scene-img" src="assets/scene-mizuya.jpg?v=2" alt="水屋・農具壁・銅火鉢" draggable="false" />
-            <img id="layer-mizuya-kettle" class="scene-patch" src="assets/layers/layer-mizuya-kettle.png?v=2" alt=""
+            <img id="img-scene-mizuya" class="scene-img" src="assets/scene-mizuya.webp?v=2" alt="水屋・農具壁・銅火鉢" draggable="false" />
+            <img id="layer-mizuya-kettle" class="scene-patch" src="assets/layers/layer-mizuya-kettle.webp?v=2" alt=""
               style="left:28.89%; top:68.65%; width:16.39%; height:12.29%;" draggable="false" aria-hidden="true" />
             <button class="hotspot guide-corner" type="button" data-action="tools" data-dev-id="B1" data-dev-label="古農具掛け"
               style="left:13%; top:24%; width:39%; height:36%;" aria-label="壁の古農具掛け"></button>
@@ -104,7 +104,7 @@
 
           <!-- 視点2：盤面C 雪見障子の濡れ縁・つくばい（家康）— 操作箇所4つ -->
           <div id="scene-engawa" class="scene-layer" role="region" aria-label="雪見障子の濡れ縁・つくばい">
-            <img id="img-scene-engawa" class="scene-img" src="assets/scene-engawa.jpg?v=2" alt="雪見障子の濡れ縁・つくばい" draggable="false" />
+            <img id="img-scene-engawa" class="scene-img" src="assets/scene-engawa.webp?v=2" alt="雪見障子の濡れ縁・つくばい" draggable="false" />
             <button class="hotspot guide-corner" type="button" data-action="scroll" data-dev-id="C1" data-dev-label="早朝の掛軸"
               style="left:19%; top:21%; width:22%; height:38%;" aria-label="壁の掛軸"></button>
             <button class="hotspot guide-corner" type="button" data-action="bonsai" data-dev-id="C2" data-dev-label="豆盆栽棚・引き出し"
@@ -169,7 +169,7 @@
     <!-- ========== クリア画面 ========== -->
     <section id="clear-screen" class="overlay-screen" aria-label="脱出成功画面">
       <div class="cover-frame clear-cover">
-        <img class="cover-image clear-bg-img" src="assets/title-bg.jpg?v=2" alt="" draggable="false" />
+        <img class="cover-image clear-bg-img" src="assets/title-bg.webp?v=2" alt="" draggable="false" />
         <div class="cover-vignette clear-vignette" aria-hidden="true"></div>
         <div class="clear-content">
           <p class="cover-time">ESCAPED</p>
@@ -216,8 +216,8 @@
     </div>
   </div>
 
-  <script src="sound.js?v=2"></script>
-  <script src="game.js?v=2"></script>
-  <script src="devmode.js?v=2"></script>
+  <script src="sound.js?v=3"></script>
+  <script src="game.js?v=3"></script>
+  <script src="devmode.js?v=3"></script>
 </body>
 </html>

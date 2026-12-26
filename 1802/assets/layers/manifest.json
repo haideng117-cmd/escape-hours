@@ -1,7 +1,7 @@
 {
-  "layer-drawer-tablet.png": {
-    "file": "layer-drawer-tablet.png",
-    "source": "layer-drawer-tablet.png",
+  "layer-drawer-tablet.webp": {
+    "file": "layer-drawer-tablet.webp",
+    "source": "layer-drawer-tablet.webp",
     "canvas": [
       720,
       960
@@ -17,9 +17,9 @@
     "height": 25.417,
     "style": "left:14.58%; top:39.06%; width:31.81%; height:25.42%;"
   },
-  "layer-drawer-mirror.png": {
-    "file": "layer-drawer-mirror.png",
-    "source": "layer-drawer-mirror.png",
+  "layer-drawer-mirror.webp": {
+    "file": "layer-drawer-mirror.webp",
+    "source": "layer-drawer-mirror.webp",
     "canvas": [
       720,
       960
@@ -35,9 +35,9 @@
     "height": 62.292,
     "style": "left:58.06%; top:21.35%; width:31.94%; height:62.29%;"
   },
-  "layer-toolbox-punch.png": {
-    "file": "layer-toolbox-punch.png",
-    "source": "layer-toolbox-punch.png",
+  "layer-toolbox-punch.webp": {
+    "file": "layer-toolbox-punch.webp",
+    "source": "layer-toolbox-punch.webp",
     "canvas": [
       720,
       960
@@ -53,9 +53,9 @@
     "height": 13.646,
     "style": "left:29.03%; top:62.71%; width:42.50%; height:13.65%;"
   },
-  "layer-keybox-key.png": {
-    "file": "layer-keybox-key.png",
-    "source": "layer-keybox-key.png",
+  "layer-keybox-key.webp": {
+    "file": "layer-keybox-key.webp",
+    "source": "layer-keybox-key.webp",
     "canvas": [
       720,
       960
@@ -71,9 +71,9 @@
     "height": 17.5,
     "style": "left:47.64%; top:51.46%; width:8.47%; height:17.50%;"
   },
-  "layer-tablet-in-slot.png": {
-    "file": "layer-tablet-in-slot.png",
-    "source": "layer-tablet-in-slot.png",
+  "layer-tablet-in-slot.webp": {
+    "file": "layer-tablet-in-slot.webp",
+    "source": "layer-tablet-in-slot.webp",
     "canvas": [
       720,
       960
@@ -89,9 +89,9 @@
     "height": 28.229,
     "style": "left:46.53%; top:21.67%; width:6.94%; height:28.23%;"
   },
-  "layer-panel-tablet-inserted.png": {
-    "file": "layer-panel-tablet-inserted.png",
-    "source": "zoom-panel-4.jpg (slot diff)",
+  "layer-panel-tablet-inserted.webp": {
+    "file": "layer-panel-tablet-inserted.webp",
+    "source": "zoom-panel-4.webp (slot diff)",
     "canvas": [
       720,
       960
@@ -107,9 +107,9 @@
     "height": 7.5,
     "style": "left:73.89%; top:38.75%; width:6.39%; height:7.50%;"
   },
-  "layer-gauge-plate.png": {
-    "file": "layer-gauge-plate.png",
-    "source": "layer-gauge-plate.png",
+  "layer-gauge-plate.webp": {
+    "file": "layer-gauge-plate.webp",
+    "source": "layer-gauge-plate.webp",
     "canvas": [
       720,
       960

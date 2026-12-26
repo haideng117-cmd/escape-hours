@@ -21,14 +21,14 @@
   <meta name="twitter:title" content="PM 9:25 のイルミイベント" />
   <meta name="twitter:description" content="午後9時25分、遅れている特別イルミネーションを起動し、出口で手をつなぐ二人の間を通り抜ける短編脱出ゲーム（4〜5分）。" />
   <meta name="twitter:image" content="https://escape-hours.ellan-hub.workers.dev/2125/assets/ogp.jpg?v=2" />
-  <link rel="stylesheet" href="style.css?v=2" />
+  <link rel="stylesheet" href="style.css?v=3" />
 </head>
 <body>
   <div id="app" class="app-shell">
     <!-- ========== タイトル画面（スマホ縦 3:4 フルアート） ========== -->
     <section id="title-screen" class="overlay-screen active" aria-label="タイトル画面">
       <div class="cover-frame">
-        <img class="cover-image title-bg-img" src="assets/title-bg.jpg?v=2" alt="PM 9:25 のイルミイベント" draggable="false" />
+        <img class="cover-image title-bg-img" src="assets/title-bg.webp?v=2" alt="PM 9:25 のイルミイベント" draggable="false" />
         <div class="cover-vignette" aria-hidden="true"></div>
         <button id="btn-title-mute" class="cover-mute-btn" type="button" aria-label="音声切替">音 ON</button>
 
@@ -72,8 +72,8 @@
         <div id="stage-frame" class="stage-frame">
           <!-- Room 0: 左 — 飾り棚・からくり時計・切り絵ランタン（操作箇所3つ → 極細アンバーガイド） -->
           <div id="scene-shelf" class="scene-layer" role="region" aria-label="飾り棚・からくり時計">
-            <img id="img-scene-shelf" class="scene-img" src="assets/scene-shelf.jpg?v=2" alt="飾り棚・からくり時計・切り絵ランタン" draggable="false" />
-            <img id="layer-wide-pendulum" class="layer-img hidden" src="assets/layers/layer-clock-pendulum.png?v=2"
+            <img id="img-scene-shelf" class="scene-img" src="assets/scene-shelf.webp?v=2" alt="飾り棚・からくり時計・切り絵ランタン" draggable="false" />
+            <img id="layer-wide-pendulum" class="layer-img hidden" src="assets/layers/layer-clock-pendulum.webp?v=2"
               style="left:46.20%; top:57.60%; width:7.46%; height:7.65%;" alt="" draggable="false" />
             <button class="hotspot guide-corner" type="button" data-action="clock" data-dev-id="S1" data-dev-label="壁のからくり時計"
               style="left:36%; top:24%; width:28%; height:41%;" aria-label="壁のサンタからくり時計"></button>
@@ -85,8 +85,8 @@
 
           <!-- Room 1: 正面（初期） — メインツリー・電源箱・オルゴール点灯台（操作箇所3つ → 極細アンバーガイド） -->
           <div id="scene-tree" class="scene-layer active" role="region" aria-label="メインツリー・点灯台">
-            <img id="img-scene-tree" class="scene-img" src="assets/scene-tree.jpg?v=2" alt="メインクリスマスツリー" draggable="false" />
-            <img id="layer-wide-walnut" class="layer-img" src="assets/layers/layer-scene-tree-walnut.png?v=2"
+            <img id="img-scene-tree" class="scene-img" src="assets/scene-tree.webp?v=2" alt="メインクリスマスツリー" draggable="false" />
+            <img id="layer-wide-walnut" class="layer-img" src="assets/layers/layer-scene-tree-walnut.webp?v=2"
               style="left:45.14%; top:38.23%; width:9.72%; height:10.52%;" alt="" draggable="false" />
             <button class="hotspot guide-corner" type="button" data-action="tree" data-dev-id="T1" data-dev-label="クリスマスツリー"
               style="left:24%; top:10%; width:52%; height:66%;" aria-label="メインクリスマスツリー"></button>
@@ -98,7 +98,7 @@
 
           <!-- Room 2: 右 — 光のアーチ出口・案内ボード（操作箇所2つ → 完全透明ボタン） -->
           <div id="scene-arch" class="scene-layer" role="region" aria-label="光のアーチ出口・案内ボード">
-            <img id="img-scene-arch" class="scene-img" src="assets/scene-arch.jpg?v=2" alt="光のアーチ出口と案内ボード" draggable="false" />
+            <img id="img-scene-arch" class="scene-img" src="assets/scene-arch.webp?v=2" alt="光のアーチ出口と案内ボード" draggable="false" />
             <button class="hotspot" type="button" data-action="board" data-dev-id="A1" data-dev-label="案内ボード・受付小箱"
               style="left:6%; top:52%; width:32%; height:36%;" aria-label="イベント案内ボードと受付小箱"></button>
             <button class="hotspot" type="button" data-action="arch" data-dev-id="A2" data-dev-label="光のアーチ出口（カップル）"
@@ -162,7 +162,7 @@
     <!-- ========== クリア画面 ========== -->
     <section id="clear-screen" class="overlay-screen" aria-label="脱出成功画面">
       <div class="cover-frame clear-cover">
-        <img class="cover-image clear-bg-img" src="assets/scene-arch-show.jpg?v=2" alt="" draggable="false" />
+        <img class="cover-image clear-bg-img" src="assets/scene-arch-show.webp?v=2" alt="" draggable="false" />
         <div class="cover-vignette clear-vignette" aria-hidden="true"></div>
         <div class="clear-content">
           <p class="cover-time">ESCAPED</p>
@@ -210,8 +210,8 @@
     </div>
   </div>
 
-  <script src="sound.js?v=2"></script>
-  <script src="game.js?v=2"></script>
-  <script src="devmode.js?v=2"></script>
+  <script src="sound.js?v=3"></script>
+  <script src="game.js?v=3"></script>
+  <script src="devmode.js?v=3"></script>
 </body>
 </html>

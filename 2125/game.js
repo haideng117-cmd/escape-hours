@@ -59,13 +59,13 @@
 
   // Nano Banana 3 trim_layers.py 自動出力座標（assets/layers/manifest.json 完全一致）
   const LAYERS = {
-    sceneTreeWalnut: { src: `assets/layers/layer-scene-tree-walnut.png${V}`, style: "left:45.14%; top:38.23%; width:9.72%; height:10.52%;" },
-    zoomTreeWalnut:  { src: `assets/layers/layer-zoom-tree-walnut.png${V}`,  style: "left:43.06%; top:34.27%; width:13.89%; height:15.31%;" },
-    clockPendulum:   { src: `assets/layers/layer-clock-pendulum.png${V}`,    style: "left:42.22%; top:76.56%; width:15.56%; height:15.94%;" },
-    clockKey:        { src: `assets/layers/layer-clock-key.png${V}`,         style: "left:73.47%; top:52.60%; width:7.22%; height:6.77%;" },
-    santaMusicKey:   { src: `assets/layers/layer-santa-musickey.png${V}`,    style: "left:55.97%; top:44.17%; width:16.53%; height:26.56%;" },
-    musicboxKey:     { src: `assets/layers/layer-musicbox-key.png${V}`,      style: "left:79.03%; top:45.94%; width:10.97%; height:6.15%;" },
-    boardCandle:     { src: `assets/layers/layer-board-candle.png${V}`,      style: "left:45.83%; top:69.48%; width:8.33%; height:4.48%;" }
+    sceneTreeWalnut: { src: `assets/layers/layer-scene-tree-walnut.webp${V}`, style: "left:45.14%; top:38.23%; width:9.72%; height:10.52%;" },
+    zoomTreeWalnut:  { src: `assets/layers/layer-zoom-tree-walnut.webp${V}`,  style: "left:43.06%; top:34.27%; width:13.89%; height:15.31%;" },
+    clockPendulum:   { src: `assets/layers/layer-clock-pendulum.webp${V}`,    style: "left:42.22%; top:76.56%; width:15.56%; height:15.94%;" },
+    clockKey:        { src: `assets/layers/layer-clock-key.webp${V}`,         style: "left:73.47%; top:52.60%; width:7.22%; height:6.77%;" },
+    santaMusicKey:   { src: `assets/layers/layer-santa-musickey.webp${V}`,    style: "left:55.97%; top:44.17%; width:16.53%; height:26.56%;" },
+    musicboxKey:     { src: `assets/layers/layer-musicbox-key.webp${V}`,      style: "left:79.03%; top:45.94%; width:10.97%; height:6.15%;" },
+    boardCandle:     { src: `assets/layers/layer-board-candle.webp${V}`,      style: "left:45.83%; top:69.48%; width:8.33%; height:4.48%;" }
   };
 
   const ROOMS = [
@@ -78,31 +78,31 @@
     golden_walnut: {
       id: "golden_walnut",
       name: "金色のクルミ",
-      img: `assets/item-golden-walnut.png${V}`,
+      img: `assets/item-golden-walnut.webp${V}`,
       desc: "ツリーの枝に掛かっていた硬いクルミ飾り。素手では割れそうにないが、中に何か入っている重みがある。"
     },
     star_pendulum: {
       id: "star_pendulum",
       name: "星型の振り子",
-      img: `assets/item-star-pendulum.png${V}`,
+      img: `assets/item-star-pendulum.webp${V}`,
       desc: "金色のクルミの中から出てきたずっしりと重い真鍮の星。上部にフックへ掛ける輪が付いている。"
     },
     led_candle: {
       id: "led_candle",
       name: "LEDキャンドル",
-      img: `assets/item-led-candle.png${V}`,
+      img: `assets/item-led-candle.webp${V}`,
       desc: "受付の小箱に入っていた温かい光のLEDティーライト。ランタンの中に入れられそうだ。"
     },
     clock_key: {
       id: "clock_key",
       name: "時計の針回し鍵",
-      img: `assets/item-clock-key.png${V}`,
+      img: `assets/item-clock-key.webp${V}`,
       desc: "電源ボックスに収められていた真鍮の蝶ネジ鍵。壁時計の側面にある針回し穴に合いそうだ。"
     },
     music_key: {
       id: "music_key",
       name: "ぜんまい鍵",
-      img: `assets/item-music-key.png${V}`,
+      img: `assets/item-music-key.webp${V}`,
       desc: "時計のサンタが持っていた星型のぜんまい巻き鍵。木製オルゴール点灯台の鍵穴に差し込めそうだ。"
     }
   };
@@ -210,54 +210,54 @@
 
   function preloadTier1() {
     warmImages([
-      `assets/scene-tree.jpg${V}`,
-      `assets/scene-shelf.jpg${V}`,
-      `assets/scene-arch.jpg${V}`,
+      `assets/scene-tree.webp${V}`,
+      `assets/scene-shelf.webp${V}`,
+      `assets/scene-arch.webp${V}`,
       LAYERS.sceneTreeWalnut.src
     ]);
   }
 
   function preloadBackground() {
     const queue = [
-      `assets/zoom-tree.jpg${V}`,
+      `assets/zoom-tree.webp${V}`,
       LAYERS.zoomTreeWalnut.src,
-      `assets/zoom-arch.jpg${V}`,
-      `assets/zoom-board-locked.jpg${V}`,
-      `assets/zoom-board-lock.jpg${V}`,
-      `assets/zoom-shelf.jpg${V}`,
-      `assets/zoom-snowglobe-inverted.jpg${V}`,
-      `assets/zoom-clock-bg.jpg${V}`,
-      `assets/parts/clock-minute-hand.png${V}`,
-      `assets/zoom-lantern-off.jpg${V}`,
-      `assets/zoom-powerbox-locked.jpg${V}`,
-      `assets/zoom-musicbox-bg.jpg${V}`,
-      ...Array.from({ length: 10 }, (_, i) => `assets/parts/d${i}.png${V}`),
-      `assets/zoom-board-open-bg.jpg${V}`,
+      `assets/zoom-arch.webp${V}`,
+      `assets/zoom-board-locked.webp${V}`,
+      `assets/zoom-board-lock.webp${V}`,
+      `assets/zoom-shelf.webp${V}`,
+      `assets/zoom-snowglobe-inverted.webp${V}`,
+      `assets/zoom-clock-bg.webp${V}`,
+      `assets/parts/clock-minute-hand.webp${V}`,
+      `assets/zoom-lantern-off.webp${V}`,
+      `assets/zoom-powerbox-locked.webp${V}`,
+      `assets/zoom-musicbox-bg.webp${V}`,
+      ...Array.from({ length: 10 }, (_, i) => `assets/parts/d${i}.webp${V}`),
+      `assets/zoom-board-open-bg.webp${V}`,
       LAYERS.boardCandle.src,
-      `assets/zoom-lantern-lit.jpg${V}`,
-      `assets/scene-shelf-lit.jpg${V}`,
-      `assets/zoom-shelf-walnut.jpg${V}`,
-      `assets/zoom-shelf-cracked.jpg${V}`,
-      `assets/zoom-powerbox-open-off.jpg${V}`,
-      `assets/zoom-powerbox-open-on.jpg${V}`,
-      `assets/scene-tree-sub.jpg${V}`,
-      `assets/zoom-tree-sub.jpg${V}`,
+      `assets/zoom-lantern-lit.webp${V}`,
+      `assets/scene-shelf-lit.webp${V}`,
+      `assets/zoom-shelf-walnut.webp${V}`,
+      `assets/zoom-shelf-cracked.webp${V}`,
+      `assets/zoom-powerbox-open-off.webp${V}`,
+      `assets/zoom-powerbox-open-on.webp${V}`,
+      `assets/scene-tree-sub.webp${V}`,
+      `assets/zoom-tree-sub.webp${V}`,
       LAYERS.clockPendulum.src,
       LAYERS.clockKey.src,
-      `assets/zoom-clock-open-bg.jpg${V}`,
-      `assets/zoom-clock-santa-bg.jpg${V}`,
+      `assets/zoom-clock-open-bg.webp${V}`,
+      `assets/zoom-clock-santa-bg.webp${V}`,
       LAYERS.santaMusicKey.src,
       LAYERS.musicboxKey.src,
-      `assets/parts/note-lamp-on.png${V}`,
-      `assets/scene-tree-show.jpg${V}`,
-      `assets/zoom-tree-show.jpg${V}`,
-      `assets/scene-arch-show.jpg${V}`,
-      `assets/zoom-arch-show.jpg${V}`,
-      `assets/item-golden-walnut.png${V}`,
-      `assets/item-star-pendulum.png${V}`,
-      `assets/item-led-candle.png${V}`,
-      `assets/item-clock-key.png${V}`,
-      `assets/item-music-key.png${V}`
+      `assets/parts/note-lamp-on.webp${V}`,
+      `assets/scene-tree-show.webp${V}`,
+      `assets/zoom-tree-show.webp${V}`,
+      `assets/scene-arch-show.webp${V}`,
+      `assets/zoom-arch-show.webp${V}`,
+      `assets/item-golden-walnut.webp${V}`,
+      `assets/item-star-pendulum.webp${V}`,
+      `assets/item-led-candle.webp${V}`,
+      `assets/item-clock-key.webp${V}`,
+      `assets/item-music-key.webp${V}`
     ];
     let idx = 0;
     const pump = () => {
@@ -506,22 +506,22 @@
 
   function syncSceneImages() {
     imgSceneShelf.src = state.lanternLit
-      ? `assets/scene-shelf-lit.jpg${V}`
-      : `assets/scene-shelf.jpg${V}`;
+      ? `assets/scene-shelf-lit.webp${V}`
+      : `assets/scene-shelf.webp${V}`;
     layerWidePendulum.classList.toggle("hidden", !state.pendulumPlaced);
 
     if (state.showStarted) {
-      imgSceneTree.src = `assets/scene-tree-show.jpg${V}`;
+      imgSceneTree.src = `assets/scene-tree-show.webp${V}`;
     } else if (state.mainPowerOn) {
-      imgSceneTree.src = `assets/scene-tree-sub.jpg${V}`;
+      imgSceneTree.src = `assets/scene-tree-sub.webp${V}`;
     } else {
-      imgSceneTree.src = `assets/scene-tree.jpg${V}`;
+      imgSceneTree.src = `assets/scene-tree.webp${V}`;
     }
     layerWideWalnut.classList.toggle("hidden", state.walnutTaken);
 
     imgSceneArch.src = state.showStarted
-      ? `assets/scene-arch-show.jpg${V}`
-      : `assets/scene-arch.jpg${V}`;
+      ? `assets/scene-arch-show.webp${V}`
+      : `assets/scene-arch.webp${V}`;
   }
 
   function setRoom(idx, playMoveSe = false) {
@@ -687,8 +687,8 @@
     const box = document.createElement("div");
     box.className = "zoom-photo-box";
     const bgSrc = state.showStarted
-      ? `assets/zoom-tree-show.jpg${V}`
-      : (state.mainPowerOn ? `assets/zoom-tree-sub.jpg${V}` : `assets/zoom-tree.jpg${V}`);
+      ? `assets/zoom-tree-show.webp${V}`
+      : (state.mainPowerOn ? `assets/zoom-tree-sub.webp${V}` : `assets/zoom-tree.webp${V}`);
     box.appendChild(makePhotoImg(bgSrc, "クリスマスツリー拡大"));
 
     const walnutLayer = makeLayerImg(LAYERS.zoomTreeWalnut);
@@ -751,20 +751,20 @@
   // --- Room 1: プレゼント箱型電源ボックス拡大 ---
   function renderZoomPowerbox() {
     warmImages([
-      `assets/zoom-powerbox-open-off.jpg${V}`,
-      `assets/zoom-powerbox-open-on.jpg${V}`,
-      `assets/scene-tree-sub.jpg${V}`
+      `assets/zoom-powerbox-open-off.webp${V}`,
+      `assets/zoom-powerbox-open-on.webp${V}`,
+      `assets/scene-tree-sub.webp${V}`
     ]);
     const box = document.createElement("div");
     box.className = "zoom-photo-box";
 
     if (!state.powerboxUnlocked) {
-      box.appendChild(makePhotoImg(`assets/zoom-powerbox-locked.jpg${V}`, "プレゼント箱型の電源ボックス（4桁錠）"));
+      box.appendChild(makePhotoImg(`assets/zoom-powerbox-locked.webp${V}`, "プレゼント箱型の電源ボックス（4桁錠）"));
       const drumImgs = [];
       for (let i = 0; i < 4; i++) {
         const dImg = document.createElement("img");
         dImg.className = "drum-digit-img";
-        dImg.src = `assets/parts/d${state.powerboxDigits[i]}.png${V}`;
+        dImg.src = `assets/parts/d${state.powerboxDigits[i]}.webp${V}`;
         dImg.style.cssText = `left:${POWERBOX_DRUMS.lefts[i]}; top:${POWERBOX_DRUMS.top}; width:${POWERBOX_DRUMS.width}; height:${POWERBOX_DRUMS.height};`;
         dImg.alt = "";
         dImg.draggable = false;
@@ -781,7 +781,7 @@
         hit.addEventListener("click", () => {
           if (state.powerboxUnlocked) return;
           state.powerboxDigits[i] = (state.powerboxDigits[i] + 1) % 10;
-          drumImgs[i].src = `assets/parts/d${state.powerboxDigits[i]}.png${V}`;
+          drumImgs[i].src = `assets/parts/d${state.powerboxDigits[i]}.webp${V}`;
           Sound.dial();
           scheduleSave();
           if (state.powerboxDigits.every((v, idx) => v === POWERBOX_ANSWER[idx])) {
@@ -804,7 +804,7 @@
       setMessage("ツリーの電源コードが繋がった赤い箱だ。4桁のダイヤル錠が掛かっている。");
     } else {
       const bgImg = makePhotoImg(
-        state.mainPowerOn ? `assets/zoom-powerbox-open-on.jpg${V}` : `assets/zoom-powerbox-open-off.jpg${V}`,
+        state.mainPowerOn ? `assets/zoom-powerbox-open-on.webp${V}` : `assets/zoom-powerbox-open-off.webp${V}`,
         "開いた電源ボックス"
       );
       box.appendChild(bgImg);
@@ -819,7 +819,7 @@
             if (state.mainPowerOn) return;
             state.mainPowerOn = true;
             state.clockKeyTaken = true;
-            bgImg.src = `assets/zoom-powerbox-open-on.jpg${V}`;
+            bgImg.src = `assets/zoom-powerbox-open-on.webp${V}`;
             syncSceneImages();
             Sound.breaker();
             Sound.pickup();
@@ -852,13 +852,13 @@
   function renderZoomMusicbox() {
     warmImages([
       LAYERS.musicboxKey.src,
-      `assets/parts/note-lamp-on.png${V}`,
-      `assets/scene-tree-show.jpg${V}`,
-      `assets/scene-arch-show.jpg${V}`
+      `assets/parts/note-lamp-on.webp${V}`,
+      `assets/scene-tree-show.webp${V}`,
+      `assets/scene-arch-show.webp${V}`
     ]);
     const box = document.createElement("div");
     box.className = "zoom-photo-box";
-    box.appendChild(makePhotoImg(`assets/zoom-musicbox-bg.jpg${V}`, "木製オルゴール点灯台"));
+    box.appendChild(makePhotoImg(`assets/zoom-musicbox-bg.webp${V}`, "木製オルゴール点灯台"));
 
     const keyLayer = makeLayerImg(LAYERS.musicboxKey);
     if (!state.musicKeyInserted) keyLayer.classList.add("hidden");
@@ -868,7 +868,7 @@
     for (let i = 0; i < 5; i++) {
       const lm = document.createElement("img");
       lm.className = "note-lamp-img";
-      lm.src = `assets/parts/note-lamp-on.png${V}`;
+      lm.src = `assets/parts/note-lamp-on.webp${V}`;
       lm.style.left = MUSICBOX_LAMPS_LEFT[i];
       lm.style.opacity = i < state.melodyInput.length ? "1" : "0";
       lm.alt = "";
@@ -1002,23 +1002,23 @@
     warmImages([
       LAYERS.clockPendulum.src,
       LAYERS.clockKey.src,
-      `assets/parts/clock-minute-hand.png${V}`,
-      `assets/zoom-clock-open-bg.jpg${V}`,
-      `assets/zoom-clock-santa-bg.jpg${V}`,
+      `assets/parts/clock-minute-hand.webp${V}`,
+      `assets/zoom-clock-open-bg.webp${V}`,
+      `assets/zoom-clock-santa-bg.webp${V}`,
       LAYERS.santaMusicKey.src
     ]);
     const box = document.createElement("div");
     box.className = "zoom-photo-box";
 
     const bgImg = makePhotoImg(
-      state.santaOpened ? `assets/zoom-clock-open-bg.jpg${V}` : `assets/zoom-clock-bg.jpg${V}`,
+      state.santaOpened ? `assets/zoom-clock-open-bg.webp${V}` : `assets/zoom-clock-bg.webp${V}`,
       "サンタのからくり時計"
     );
     box.appendChild(bgImg);
 
     const handImg = document.createElement("img");
     handImg.className = "clock-minute-hand";
-    handImg.src = `assets/parts/clock-minute-hand.png${V}`;
+    handImg.src = `assets/parts/clock-minute-hand.webp${V}`;
     handImg.style.transform = `rotate(${state.clockMinute * 6}deg)`;
     handImg.alt = "";
     handImg.draggable = false;
@@ -1120,7 +1120,7 @@
         const settledMm = String(state.clockMinute).padStart(2, "0");
         if (state.clockMinute === CLOCK_TARGET_MIN) {
           state.santaOpened = true;
-          bgImg.src = `assets/zoom-clock-open-bg.jpg${V}`;
+          bgImg.src = `assets/zoom-clock-open-bg.webp${V}`;
           ensureSantaHit();
           Sound.cuckooDoor();
           Sound.cuckooCall();
@@ -1222,7 +1222,7 @@
   function renderZoomClockSanta() {
     const box = document.createElement("div");
     box.className = "zoom-photo-box";
-    box.appendChild(makePhotoImg(`assets/zoom-clock-santa-bg.jpg${V}`, "からくりサンタと5音の譜面"));
+    box.appendChild(makePhotoImg(`assets/zoom-clock-santa-bg.webp${V}`, "からくりサンタと5音の譜面"));
 
     const keyLayer = makeLayerImg(LAYERS.santaMusicKey);
     if (state.musicKeyTaken) keyLayer.classList.add("hidden");
@@ -1272,16 +1272,16 @@
   // --- Room 0: くるみ割り人形＆スノードーム飾り棚 ---
   function renderZoomShelf() {
     warmImages([
-      `assets/zoom-shelf-walnut.jpg${V}`,
-      `assets/zoom-shelf-cracked.jpg${V}`,
-      `assets/zoom-snowglobe-inverted.jpg${V}`
+      `assets/zoom-shelf-walnut.webp${V}`,
+      `assets/zoom-shelf-cracked.webp${V}`,
+      `assets/zoom-snowglobe-inverted.webp${V}`
     ]);
     const box = document.createElement("div");
     box.className = "zoom-photo-box";
 
     const initialSrc = state.walnutCracked
-      ? `assets/zoom-shelf-cracked.jpg${V}`
-      : (state.walnutInMouth ? `assets/zoom-shelf-walnut.jpg${V}` : `assets/zoom-shelf.jpg${V}`);
+      ? `assets/zoom-shelf-cracked.webp${V}`
+      : (state.walnutInMouth ? `assets/zoom-shelf-walnut.webp${V}` : `assets/zoom-shelf.webp${V}`);
     const bgImg = makePhotoImg(initialSrc, "くるみ割り人形とスノードーム");
     box.appendChild(bgImg);
 
@@ -1295,7 +1295,7 @@
         if (!state.walnutInMouth && !state.walnutCracked) {
           if (state.selectedItem === "golden_walnut") {
             state.walnutInMouth = true;
-            bgImg.src = `assets/zoom-shelf-walnut.jpg${V}`;
+            bgImg.src = `assets/zoom-shelf-walnut.webp${V}`;
             Sound.woodCrack();
             showZoomToast("くるみ割り人形の口にクルミを挟んだ。肩のレバーを下ろそう！");
             setMessage("口に金色のクルミをセットした。人形をタップして肩の木製レバーを下ろしてみよう。", true);
@@ -1309,7 +1309,7 @@
         }
         if (state.walnutInMouth && !state.walnutCracked) {
           state.walnutCracked = true;
-          bgImg.src = `assets/zoom-shelf-cracked.jpg${V}`;
+          bgImg.src = `assets/zoom-shelf-cracked.webp${V}`;
           Sound.nutCrack();
           Sound.pickup();
           replaceItem("golden_walnut", "star_pendulum");
@@ -1352,7 +1352,7 @@
   function renderZoomSnowglobe() {
     const box = document.createElement("div");
     box.className = "zoom-photo-box";
-    box.appendChild(makePhotoImg(`assets/zoom-snowglobe-inverted.jpg${V}`, "逆さまにしたスノードーム"));
+    box.appendChild(makePhotoImg(`assets/zoom-snowglobe-inverted.webp${V}`, "逆さまにしたスノードーム"));
 
     box.appendChild(makeHit(
       "left:10%; top:10%; width:80%; height:80%;",
@@ -1373,11 +1373,11 @@
 
   // --- Room 0: 切り絵のクリスマスランタン ---
   function renderZoomLantern() {
-    warmImages([`assets/zoom-lantern-lit.jpg${V}`, `assets/scene-shelf-lit.jpg${V}`]);
+    warmImages([`assets/zoom-lantern-lit.webp${V}`, `assets/scene-shelf-lit.webp${V}`]);
     const box = document.createElement("div");
     box.className = "zoom-photo-box";
     const bgImg = makePhotoImg(
-      state.lanternLit ? `assets/zoom-lantern-lit.jpg${V}` : `assets/zoom-lantern-off.jpg${V}`,
+      state.lanternLit ? `assets/zoom-lantern-lit.webp${V}` : `assets/zoom-lantern-off.webp${V}`,
       "切り絵のクリスマスランタン"
     );
     box.appendChild(bgImg);
@@ -1391,7 +1391,7 @@
         if (!state.lanternLit && state.selectedItem === "led_candle") {
           state.lanternLit = true;
           removeItem("led_candle");
-          bgImg.src = `assets/zoom-lantern-lit.jpg${V}`;
+          bgImg.src = `assets/zoom-lantern-lit.webp${V}`;
           syncSceneImages();
           Sound.switchClick();
           showZoomToast("LEDキャンドルを灯すと、壁に4つの影絵が浮かび上がった！", "success", 2700);
@@ -1423,8 +1423,8 @@
   // --- Room 2: イベント案内ボード＆受付小箱 ---
   function renderZoomBoard() {
     warmImages([
-      `assets/zoom-board-lock.jpg${V}`,
-      `assets/zoom-board-open-bg.jpg${V}`,
+      `assets/zoom-board-lock.webp${V}`,
+      `assets/zoom-board-open-bg.webp${V}`,
       LAYERS.boardCandle.src
     ]);
     state.sawBoard = true;
@@ -1434,12 +1434,12 @@
     box.className = "zoom-photo-box";
 
     if (!state.boardUnlocked) {
-      box.appendChild(makePhotoImg(`assets/zoom-board-locked.jpg${V}`, "イベント案内ボードと受付小箱"));
+      box.appendChild(makePhotoImg(`assets/zoom-board-locked.webp${V}`, "イベント案内ボードと受付小箱"));
       // 下段の小箱窓にも現在の数字を同期表示
       for (let i = 0; i < 3; i++) {
         const dImg = document.createElement("img");
         dImg.className = "drum-digit-img";
-        dImg.src = `assets/parts/d${state.boardDigits[i]}.png${V}`;
+        dImg.src = `assets/parts/d${state.boardDigits[i]}.webp${V}`;
         dImg.style.cssText = `left:${BOARD_OVERVIEW_DRUMS.lefts[i]}; top:${BOARD_OVERVIEW_DRUMS.top}; width:${BOARD_OVERVIEW_DRUMS.width}; height:${BOARD_OVERVIEW_DRUMS.height};`;
         dImg.alt = "";
         dImg.draggable = false;
@@ -1472,7 +1472,7 @@
 
       setMessage("『特別イルミネーション最終回 21:20–21:30』。下の棚にダイヤル錠付きの小箱がある。");
     } else {
-      box.appendChild(makePhotoImg(`assets/zoom-board-open-bg.jpg${V}`, "開いた受付小箱"));
+      box.appendChild(makePhotoImg(`assets/zoom-board-open-bg.webp${V}`, "開いた受付小箱"));
       const candleLayer = makeLayerImg(LAYERS.boardCandle);
       if (state.candleTaken) candleLayer.classList.add("hidden");
       box.appendChild(candleLayer);
@@ -1524,13 +1524,13 @@
   function renderZoomBoardLock() {
     const box = document.createElement("div");
     box.className = "zoom-photo-box";
-    box.appendChild(makePhotoImg(`assets/zoom-board-lock.jpg${V}`, "受付小箱の3桁ダイヤル錠"));
+    box.appendChild(makePhotoImg(`assets/zoom-board-lock.webp${V}`, "受付小箱の3桁ダイヤル錠"));
 
     const drumImgs = [];
     for (let i = 0; i < 3; i++) {
       const dImg = document.createElement("img");
       dImg.className = "drum-digit-img";
-      dImg.src = `assets/parts/d${state.boardDigits[i]}.png${V}`;
+      dImg.src = `assets/parts/d${state.boardDigits[i]}.webp${V}`;
       dImg.style.cssText = `left:${BOARD_LOCK_DRUMS.lefts[i]}; top:${BOARD_LOCK_DRUMS.top}; width:${BOARD_LOCK_DRUMS.width}; height:${BOARD_LOCK_DRUMS.height};`;
       dImg.alt = "";
       dImg.draggable = false;
@@ -1547,7 +1547,7 @@
       hit.addEventListener("click", () => {
         if (state.boardUnlocked) return;
         state.boardDigits[i] = (state.boardDigits[i] + 1) % 10;
-        drumImgs[i].src = `assets/parts/d${state.boardDigits[i]}.png${V}`;
+        drumImgs[i].src = `assets/parts/d${state.boardDigits[i]}.webp${V}`;
         Sound.dial();
         scheduleSave();
         if (state.boardDigits.every((v, idx) => v === BOARD_ANSWER[idx])) {
@@ -1584,7 +1584,7 @@
     const box = document.createElement("div");
     box.className = "zoom-photo-box";
     box.appendChild(makePhotoImg(
-      state.showStarted ? `assets/zoom-arch-show.jpg${V}` : `assets/zoom-arch.jpg${V}`,
+      state.showStarted ? `assets/zoom-arch-show.webp${V}` : `assets/zoom-arch.webp${V}`,
       "光のアーチ出口"
     ));
 

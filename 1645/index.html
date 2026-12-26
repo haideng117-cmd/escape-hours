@@ -21,14 +21,14 @@
   <meta name="twitter:title" content="PM 4:45 の理科準備室" />
   <meta name="twitter:description" content="午後4時45分、西日の差し込む理科準備室からの短編脱出ゲーム（3〜5分）。" />
   <meta name="twitter:image" content="https://escape-hours.ellan-hub.workers.dev/1645/assets/ogp.jpg?v=1" />
-  <link rel="stylesheet" href="style.css?v=4" />
+  <link rel="stylesheet" href="style.css?v=5" />
 </head>
 <body>
   <div id="app">
     <!-- タイトル画面 -->
     <section id="title-screen" class="screen active">
       <div class="cover-frame">
-        <img class="cover-bg-img" src="assets/title-bg.jpg" alt="PM 4:45 の理科準備室" />
+        <img class="cover-bg-img" src="assets/title-bg.webp" alt="PM 4:45 の理科準備室" />
         <div class="cover-vignette"></div>
         <div class="cover-inner">
           <p class="cover-meta">16:45 &nbsp;·&nbsp; SCIENCE PREP ROOM</p>
@@ -63,7 +63,7 @@
         <div id="stage" class="stage">
           <!-- Room 0: 実験台・天秤・流し -->
           <div id="scene-bench" class="scene-layer active">
-            <img id="img-scene-bench" class="scene-img" src="assets/scene-bench-dim.jpg" alt="実験台・天秤" draggable="false" />
+            <img id="img-scene-bench" class="scene-img" src="assets/scene-bench-dim.webp" alt="実験台・天秤" draggable="false" />
             <button class="hotspot" data-action="lamp" data-dev-id="B1" data-dev-label="アルコールランプ"
               style="left:20%; top:46%; width:15%; height:23%;" aria-label="アルコールランプ"></button>
             <button class="hotspot" data-action="balance" data-dev-id="B2" data-dev-label="上皿天秤"
@@ -76,7 +76,7 @@
 
           <!-- Room 1: 標本棚・顕微鏡・鍵保管庫 -->
           <div id="scene-cabinet" class="scene-layer">
-            <img id="img-scene-cabinet" class="scene-img" src="assets/scene-cabinet-dim.jpg" alt="標本棚・顕微鏡" draggable="false" />
+            <img id="img-scene-cabinet" class="scene-img" src="assets/scene-cabinet-dim.webp" alt="標本棚・顕微鏡" draggable="false" />
             <button class="hotspot" data-action="shelf" data-dev-id="C1" data-dev-label="標本棚"
               style="left:6%; top:15%; width:35%; height:78%;" aria-label="標本棚"></button>
             <button class="hotspot" data-action="microscope" data-dev-id="C2" data-dev-label="光学顕微鏡"
@@ -87,7 +87,7 @@
 
           <!-- Room 2: 西日の窓・廊下側の扉 -->
           <div id="scene-window" class="scene-layer">
-            <img id="img-scene-window" class="scene-img" src="assets/scene-window-closed.jpg" alt="西日の窓・扉" draggable="false" />
+            <img id="img-scene-window" class="scene-img" src="assets/scene-window-closed.webp" alt="西日の窓・扉" draggable="false" />
             <button class="hotspot" data-action="door" data-dev-id="W1" data-dev-label="廊下側の扉"
               style="left:1%; top:28%; width:26%; height:62%;" aria-label="廊下側の扉"></button>
             <button class="hotspot" data-action="curtain" data-dev-id="W2" data-dev-label="西日の窓・暗幕"
@@ -147,7 +147,7 @@
     <!-- クリア画面 -->
     <section id="clear-screen" class="screen">
       <div class="cover-frame clear-cover">
-        <img class="cover-bg-img clear-bg-img" src="assets/title-bg.jpg" alt="" />
+        <img class="cover-bg-img clear-bg-img" src="assets/title-bg.webp" alt="" />
         <div class="cover-vignette clear-vignette"></div>
         <div class="cover-inner clear-content">
           <p class="cover-meta">ESCAPED</p>
@@ -189,8 +189,8 @@
     </div>
   </div>
 
-  <script src="sound.js?v=2"></script>
-  <script src="game.js?v=6"></script>
-  <script src="devmode.js?v=1"></script>
+  <script src="sound.js?v=3"></script>
+  <script src="game.js?v=7"></script>
+  <script src="devmode.js?v=2"></script>
 </body>
 </html>

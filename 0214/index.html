@@ -21,14 +21,14 @@
   <meta name="twitter:title" content="AM 2:14 のコインランドリー" />
   <meta name="twitter:description" content="深夜2時14分、雨の無人コインランドリーからの脱出。スマホ・PCで遊べる短編脱出ゲーム。" />
   <meta name="twitter:image" content="https://escape-hours.ellan-hub.workers.dev/0214/assets/ogp.jpg?v=8" />
-  <link rel="stylesheet" href="style.css?v=8" />
+  <link rel="stylesheet" href="style.css?v=9" />
 </head>
 <body>
   <div id="app" class="app-shell">
     <!-- ========== タイトル画面（スマホ縦3:4フルアート） ========== -->
     <section id="title-screen" class="overlay-screen active" aria-label="タイトル画面">
       <div class="cover-frame">
-        <img src="assets/title-bg.jpg?v=8" alt="深夜の無人コインランドリー" class="cover-image" draggable="false" />
+        <img src="assets/title-bg.webp?v=8" alt="深夜の無人コインランドリー" class="cover-image" draggable="false" />
         <div class="cover-vignette" aria-hidden="true"></div>
 
         <div class="cover-top">
@@ -68,7 +68,7 @@
 
           <!-- ========== 視点0：正面（3台の洗濯機・操作箇所3つ → コーナーブラケット） ========== -->
           <div id="scene-front" class="scene-layer active" role="region" aria-label="正面：3台の洗濯機">
-            <img id="scene-front-img" src="assets/scene-front.jpg?v=8" alt="3台のドラム式洗濯機" class="scene-img" draggable="false" />
+            <img id="scene-front-img" src="assets/scene-front.webp?v=8" alt="3台のドラム式洗濯機" class="scene-img" draggable="false" />
             <button class="hotspot guide-corner" type="button" data-action="washer1" data-dev-id="F1" data-dev-label="1号機" aria-label="1号機" style="left:10.0%; top:54.8%; width:25.2%; height:26.0%;"></button>
             <button class="hotspot guide-corner" type="button" data-action="washer2" data-dev-id="F2" data-dev-label="2号機" aria-label="2号機" style="left:37.5%; top:54.8%; width:25.2%; height:26.0%;"></button>
             <button class="hotspot guide-corner" type="button" data-action="washer3" data-dev-id="F3" data-dev-label="3号機" aria-label="3号機" style="left:64.5%; top:54.8%; width:25.2%; height:26.0%;"></button>
@@ -76,7 +76,7 @@
 
           <!-- ========== 視点1：右側（自販機・隙間・ベンチ・ゴミ箱・操作箇所4つ → コーナーブラケット） ========== -->
           <div id="scene-right" class="scene-layer" role="region" aria-label="右側：洗剤自販機、ベンチ、ゴミ箱">
-            <img id="scene-right-img" src="assets/scene-right.jpg?v=8" alt="洗剤自販機と木製ベンチとゴミ箱" class="scene-img" draggable="false" />
+            <img id="scene-right-img" src="assets/scene-right.webp?v=8" alt="洗剤自販機と木製ベンチとゴミ箱" class="scene-img" draggable="false" />
             <button class="hotspot guide-corner" type="button" data-action="vending" data-dev-id="R1" data-dev-label="洗剤自販機" aria-label="洗剤自販機" style="left:10.5%; top:45.2%; width:25.5%; height:34.6%;"></button>
             <button class="hotspot guide-corner guide-corner-sm" type="button" data-action="under-vending" data-dev-id="R2" data-dev-label="自販機の下の隙間" aria-label="自販機の下の隙間" style="left:10.5%; top:80.2%; width:25.5%; height:5.4%;"></button>
             <button class="hotspot guide-corner" type="button" data-action="bench" data-dev-id="R3" data-dev-label="ベンチ" aria-label="ベンチ" style="left:38.2%; top:69.2%; width:40.6%; height:14.2%;"></button>
@@ -85,9 +85,9 @@
 
           <!-- ========== 視点2：左側（自動ドア・キーパッド・時計・配電盤・操作箇所4つ → コーナーブラケット） ========== -->
           <div id="scene-left" class="scene-layer" role="region" aria-label="左側：自動ドア、キーパッド、壁掛け時計、配電盤">
-            <img id="scene-left-img" src="assets/scene-left.jpg?v=8" alt="雨の自動ドアとキーパッドと壁掛け時計と配電盤" class="scene-img" draggable="false" />
+            <img id="scene-left-img" src="assets/scene-left.webp?v=8" alt="雨の自動ドアとキーパッドと壁掛け時計と配電盤" class="scene-img" draggable="false" />
             <!-- 壁掛け時計の実写状態パッチ（長針撤去／UV数字表示） -->
-            <img id="scene-left-clock-patch" src="assets/parts/scene-clock-nohand-normal.png?v=8" alt="" class="scene-patch hidden" style="left:71.81%; top:30.00%; width:12.78%; height:9.58%;" draggable="false" aria-hidden="true" />
+            <img id="scene-left-clock-patch" src="assets/parts/scene-clock-nohand-normal.webp?v=8" alt="" class="scene-patch hidden" style="left:71.81%; top:30.00%; width:12.78%; height:9.58%;" draggable="false" aria-hidden="true" />
             <button class="hotspot guide-corner" type="button" data-action="door" data-dev-id="L1" data-dev-label="自動ドア" aria-label="自動ドア" style="left:4.5%; top:33.0%; width:45.5%; height:50.2%;"></button>
             <button class="hotspot guide-corner" type="button" data-action="keypad" data-dev-id="L2" data-dev-label="キーパッド" aria-label="キーパッド" style="left:53.0%; top:45.0%; width:10.5%; height:11.0%;"></button>
             <button class="hotspot guide-corner" type="button" data-action="clock" data-dev-id="L3" data-dev-label="壁掛け時計" aria-label="壁掛け時計" style="left:70.5%; top:29.0%; width:15.5%; height:11.6%;"></button>
@@ -166,7 +166,7 @@
     <!-- クリア画面（ミニマル・エンドカード） -->
     <section id="clear-screen" class="overlay-screen" aria-label="脱出成功画面">
       <div class="cover-frame clear-cover">
-        <img src="assets/title-bg.jpg?v=8" alt="" class="cover-image clear-bg-img" draggable="false" />
+        <img src="assets/title-bg.webp?v=8" alt="" class="cover-image clear-bg-img" draggable="false" />
         <div class="cover-vignette clear-vignette" aria-hidden="true"></div>
         <div class="clear-content">
           <p class="cover-time">ESCAPED</p>
@@ -198,8 +198,8 @@
     </section>
   </div>
 
-  <script src="sound.js?v=8"></script>
-  <script src="game.js?v=8"></script>
-  <script src="devmode.js?v=8"></script>
+  <script src="sound.js?v=9"></script>
+  <script src="game.js?v=9"></script>
+  <script src="devmode.js?v=9"></script>
 </body>
 </html>

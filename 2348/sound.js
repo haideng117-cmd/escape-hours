@@ -6,7 +6,7 @@ const Sound = (() => {
   let lastEnv = { room: 0, whiteLight: true, safeLight: false, cleared: false };
 
   const loops = {
-    bgm:  { src: "assets/bgm.mp3", audio: null, timer: null },
+    bgm:  { src: "assets/bgm.mp3?v=2", audio: null, timer: null },
     drip: { src: "assets/se/water_drip.mp3", audio: null, timer: null }
   };
 

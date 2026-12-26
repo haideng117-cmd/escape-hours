@@ -61,7 +61,7 @@ const Sound = (() => {
     const ctx = getAudioContext();
     if (!ctx) return;
     if (!bgmAudio) {
-      bgmAudio = new Audio("assets/bgm.mp3");
+      bgmAudio = new Audio("assets/bgm.mp3?v=2");
       bgmAudio.loop = true;
       bgmAudio.preload = "none";
       bgmAudio.volume = 1; // 実際の音量は GainNode で制御（iOS Safari 対策）

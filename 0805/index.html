@@ -19,14 +19,14 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="AM 8:05 の放送室" />
   <meta name="twitter:image" content="https://escape-hours.ellan-hub.workers.dev/0805/assets/ogp.jpg?v=11" />
-  <link rel="stylesheet" href="style.css?v=11" />
+  <link rel="stylesheet" href="style.css?v=12" />
 </head>
 <body>
   <div id="app">
     <!-- タイトル画面 -->
     <section id="title-screen" class="screen active">
       <div class="cover-frame">
-        <img class="cover-bg-img" src="assets/title-bg.jpg?v=11" alt="AM 8:05 の放送室" />
+        <img class="cover-bg-img" src="assets/title-bg.webp?v=11" alt="AM 8:05 の放送室" />
         <div class="cover-vignette"></div>
         <button id="btn-title-mute" class="title-mute-btn" type="button" aria-label="音声切替">🔊</button>
         <div class="cover-inner">
@@ -65,7 +65,7 @@
 
           <!-- Room 0: studio（操作箇所 5 つ → 極細コーナーブラケット明示） -->
           <div id="scene-studio" class="scene-layer active">
-            <img id="img-scene-studio" class="scene-img" src="assets/scene-studio.jpg?v=11" alt="調整卓・ブース窓" draggable="false" />
+            <img id="img-scene-studio" class="scene-img" src="assets/scene-studio.webp?v=11" alt="調整卓・ブース窓" draggable="false" />
             <button class="hotspot guide-corner" data-action="clock" data-dev-id="S0" data-dev-label="壁時計"
               style="left:2%; top:7%; width:13%; height:17%;" aria-label="壁掛け時計"></button>
             <button class="hotspot guide-corner" data-action="callsign" data-dev-id="S1" data-dev-label="局銘板"
@@ -80,7 +80,7 @@
 
           <!-- Room 1: rack（操作箇所 3 つ → 極細コーナーブラケット明示） -->
           <div id="scene-rack" class="scene-layer">
-            <img id="img-scene-rack" class="scene-img" src="assets/scene-rack.jpg?v=11" alt="機器ラック・デッキ" draggable="false" />
+            <img id="img-scene-rack" class="scene-img" src="assets/scene-rack.webp?v=11" alt="機器ラック・デッキ" draggable="false" />
             <img id="patch-rack-cable" class="scene-patch-rack hidden" src="" alt="" draggable="false" />
             <button class="hotspot guide-corner" data-action="patch" data-dev-id="R1" data-dev-label="パッチ盤"
               style="left:29%; top:32%; width:42%; height:15%;" aria-label="オーディオパッチ盤"></button>
@@ -92,8 +92,8 @@
 
           <!-- Room 2: door（整理棚＋保管庫は単一アップ shelf_unit へ統合・操作箇所 3 つ → 極細コーナーブラケット明示） -->
           <div id="scene-door" class="scene-layer">
-            <img id="img-scene-door" class="scene-img" src="assets/scene-door-nocable.jpg?v=11" alt="防音扉・整理棚" draggable="false" />
-            <img id="patch-door-cable" class="scene-patch-cable" src="assets/patch-door-cable.png?v=11" alt="" draggable="false" />
+            <img id="img-scene-door" class="scene-img" src="assets/scene-door-nocable.webp?v=11" alt="防音扉・整理棚" draggable="false" />
+            <img id="patch-door-cable" class="scene-patch-cable" src="assets/patch-door-cable.webp?v=11" alt="" draggable="false" />
             <button class="hotspot guide-corner" data-action="rules" data-dev-id="D0" data-dev-label="運用規定プレート"
               style="left:27%; top:21%; width:18%; height:17%;" aria-label="放送室 運用規定プレート"></button>
             <button class="hotspot guide-corner" data-action="shelf_unit" data-dev-id="D1" data-dev-label="整理棚・保管庫"
@@ -155,7 +155,7 @@
     <!-- クリア画面 -->
     <section id="clear-screen" class="screen">
       <div class="cover-frame clear-cover">
-        <img class="cover-bg-img clear-bg-img" src="assets/scene-studio-offair.jpg?v=11" alt="" />
+        <img class="cover-bg-img clear-bg-img" src="assets/scene-studio-offair.webp?v=11" alt="" />
         <div class="cover-vignette clear-vignette"></div>
         <div class="cover-inner clear-content">
           <p class="cover-meta">ESCAPED</p>
@@ -202,8 +202,8 @@
     </div>
   </div>
 
-  <script src="sound.js?v=11"></script>
-  <script src="game.js?v=11"></script>
-  <script src="devmode.js?v=2"></script>
+  <script src="sound.js?v=12"></script>
+  <script src="game.js?v=12"></script>
+  <script src="devmode.js?v=3"></script>
 </body>
 </html>

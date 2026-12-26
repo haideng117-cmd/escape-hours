@@ -10,7 +10,7 @@ const Sound = (() => {
   let bgPaused = false;
   let lastEnv = { room: 0, slitClosed: false, cleared: false };
 
-  const BGM_SRC = "assets/bgm.mp3";
+  const BGM_SRC = "assets/bgm.mp3?v=2";
   const HVAC_SRC = "assets/se/hvac_loop.mp3";
 
   const SE_MAP = {

@@ -21,14 +21,14 @@
   <meta name="twitter:title" content="PM 3:20 の天文台ドーム" />
   <meta name="twitter:description" content="午後3時20分、太陽黒点観測を終えた古い天文台ドームからの短編脱出ゲーム（3〜5分）。" />
   <meta name="twitter:image" content="https://escape-hours.ellan-hub.workers.dev/1520/assets/ogp.jpg?v=1" />
-  <link rel="stylesheet" href="style.css?v=7" />
+  <link rel="stylesheet" href="style.css?v=8" />
 </head>
 <body>
   <div id="app" class="app-shell">
     <!-- ========== タイトル画面（スマホ縦 3:4 フルアート） ========== -->
     <section id="title-screen" class="overlay-screen active" aria-label="タイトル画面">
       <div class="cover-frame">
-        <img class="cover-image" src="assets/title-bg.jpg?v=7" alt="PM 3:20 の天文台ドーム" draggable="false" />
+        <img class="cover-image" src="assets/title-bg.webp?v=7" alt="PM 3:20 の天文台ドーム" draggable="false" />
         <div class="cover-vignette" aria-hidden="true"></div>
         <button id="btn-title-mute" class="cover-mute-btn" type="button" aria-label="音声切替">音 ON</button>
 
@@ -71,8 +71,8 @@
         <div id="stage-frame" class="stage-frame">
           <!-- 視点0：ドーム中央・赤道儀（操作箇所6つ → 極細コーナーブラケット） -->
           <div id="scene-dome" class="scene-layer active" role="region" aria-label="ドーム中央・赤道儀">
-            <img id="img-scene-dome" class="scene-img" src="assets/scene-dome-open.jpg?v=7" alt="ドーム中央・赤道儀" draggable="false" />
-            <img id="layer-dome-polarizer" class="scene-patch" src="assets/layers/layer-dome-polarizer.png?v=7" alt=""
+            <img id="img-scene-dome" class="scene-img" src="assets/scene-dome-open.webp?v=7" alt="ドーム中央・赤道儀" draggable="false" />
+            <img id="layer-dome-polarizer" class="scene-patch" src="assets/layers/layer-dome-polarizer.webp?v=7" alt=""
               style="left:18.47%; top:69.79%; width:11.81%; height:4.38%;" draggable="false" aria-hidden="true" />
             <button class="hotspot guide-corner" type="button" data-action="eyepiece" data-dev-id="O4" data-dev-label="望遠鏡の接眼部"
               style="left:12%; top:46%; width:17%; height:14%;" aria-label="望遠鏡の接眼部（アイピース）"></button>
@@ -90,7 +90,7 @@
 
           <!-- 視点1：観測机・天球図・保管ラック（操作箇所3つ → 極細コーナーブラケット） -->
           <div id="scene-desk" class="scene-layer" role="region" aria-label="観測机・保管ラック">
-            <img id="img-scene-desk" class="scene-img" src="assets/scene-desk.jpg?v=7" alt="観測机・保管ラック" draggable="false" />
+            <img id="img-scene-desk" class="scene-img" src="assets/scene-desk.webp?v=7" alt="観測机・保管ラック" draggable="false" />
             <button class="hotspot guide-corner" type="button" data-action="starchart" data-dev-id="K3" data-dev-label="天球図"
               style="left:27%; top:12%; width:46%; height:26%;" aria-label="壁の天球図"></button>
             <button class="hotspot guide-corner" type="button" data-action="glass" data-dev-id="K1" data-dev-label="ガラス天板"
@@ -101,10 +101,10 @@
 
           <!-- 視点2：主扉・スリットレバー盤・黒点スケッチ（操作箇所3つ → 極細コーナーブラケット） -->
           <div id="scene-door" class="scene-layer" role="region" aria-label="主扉・観測記録">
-            <img id="img-scene-door" class="scene-img" src="assets/scene-door.jpg?v=7" alt="主扉・スリットレバー盤" draggable="false" />
-            <img id="door-lamp-bal" class="scene-patch hidden" src="assets/parts/part-door-lamp-bal-green.png?v=7" alt=""
+            <img id="img-scene-door" class="scene-img" src="assets/scene-door.webp?v=7" alt="主扉・スリットレバー盤" draggable="false" />
+            <img id="door-lamp-bal" class="scene-patch hidden" src="assets/parts/part-door-lamp-bal-green.webp?v=7" alt=""
               style="left:59.72%; top:13.44%; width:4.17%; height:3.12%;" draggable="false" aria-hidden="true" />
-            <img id="door-lamp-park" class="scene-patch hidden" src="assets/parts/part-door-lamp-park-green.png?v=7" alt=""
+            <img id="door-lamp-park" class="scene-patch hidden" src="assets/parts/part-door-lamp-park-green.webp?v=7" alt=""
               style="left:67.64%; top:13.23%; width:4.17%; height:3.12%;" draggable="false" aria-hidden="true" />
             <button class="hotspot guide-corner" type="button" data-action="sunspotBoard" data-dev-id="D3" data-dev-label="黒点スケッチボード"
               style="left:16%; top:26%; width:21%; height:22%;" aria-label="太陽黒点スケッチの観測記録"></button>
@@ -169,7 +169,7 @@
     <!-- ========== クリア画面 ========== -->
     <section id="clear-screen" class="overlay-screen" aria-label="脱出成功画面">
       <div class="cover-frame clear-cover">
-        <img class="cover-image clear-bg-img" src="assets/scene-dome-closed.jpg?v=7" alt="" draggable="false" />
+        <img class="cover-image clear-bg-img" src="assets/scene-dome-closed.webp?v=7" alt="" draggable="false" />
         <div class="cover-vignette clear-vignette" aria-hidden="true"></div>
         <div class="clear-content">
           <p class="cover-time">ESCAPED</p>
@@ -216,8 +216,8 @@
     </div>
   </div>
 
-  <script src="sound.js?v=7"></script>
-  <script src="game.js?v=7"></script>
-  <script src="devmode.js?v=7"></script>
+  <script src="sound.js?v=8"></script>
+  <script src="game.js?v=8"></script>
+  <script src="devmode.js?v=8"></script>
 </body>
 </html>
