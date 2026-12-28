@@ -1,6 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "escape-hours",
+  "main": "src/worker.js",
   "compatibility_date": "2026-12-08",
   "observability": {
     "enabled": true,
@@ -9,6 +10,18 @@
     }
   },
   "assets": {
-    "directory": "."
-  }
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/*"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "escape-hours-db",
+      "database_id": "e3dbcd9a-d005-4960-b318-fecadd214aa6",
+      "migrations_dir": "migrations"
+    }
+  ]
 }

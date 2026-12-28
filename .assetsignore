@@ -17,5 +17,7 @@ PLAYBOOK.md
 .DS_Store
 .npmrc
 # Unpublished drafts & internal design notes
+src
+migrations
 dashboard
 **/design*.md
