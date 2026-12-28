@@ -1,10 +1,10 @@
-// PM 9:25 のイルミイベント — 2125 スマホ縦 3:4 ＆ レイヤー分解・実写透過パーツ版 (v2)
+// PM 9:25 のイルミイベント — 2125 スマホ縦 3:4 ＆ レイヤー分解・実写透過パーツ版 (v3)
 (() => {
   "use strict";
 
   const SAVE_KEY = "eh_2125_save_v1";
   const PUBLIC_URL = "https://escape-hours.ellan-hub.workers.dev/2125/";
-  const V = "?v=2";
+  const V = "?v=3";
   const DEV_MODE_AVAILABLE =
     (location.hostname === "localhost" || location.hostname === "127.0.0.1") &&
     new URLSearchParams(location.search).get("dev") === "1";
@@ -505,10 +505,15 @@
   }
 
   function syncSceneImages() {
-    imgSceneShelf.src = state.lanternLit
-      ? `assets/scene-shelf-lit.webp${V}`
-      : `assets/scene-shelf.webp${V}`;
+    if (state.showStarted) {
+      imgSceneShelf.src = `assets/scene-shelf-show.webp${V}`;
+    } else if (state.lanternLit) {
+      imgSceneShelf.src = `assets/scene-shelf-lit.webp${V}`;
+    } else {
+      imgSceneShelf.src = `assets/scene-shelf.webp${V}`;
+    }
     layerWidePendulum.classList.toggle("hidden", !state.pendulumPlaced);
+    layerWidePendulum.classList.toggle("show-dimmed", state.showStarted);
 
     if (state.showStarted) {
       imgSceneTree.src = `assets/scene-tree-show.webp${V}`;
@@ -651,7 +656,8 @@
 
   function makePhotoImg(src, alt = "") {
     const im = document.createElement("img");
-    im.className = "zoom-photo-img";
+    const shouldDim = state.showStarted && !src.includes("-show.");
+    im.className = shouldDim ? "zoom-photo-img show-dimmed" : "zoom-photo-img";
     im.src = src;
     im.alt = alt;
     im.draggable = false;
@@ -660,7 +666,8 @@
 
   function makeLayerImg(def, extraClass = "") {
     const im = document.createElement("img");
-    im.className = ("layer-img " + extraClass).trim();
+    const dimCls = state.showStarted ? " show-dimmed" : "";
+    im.className = ("layer-img " + extraClass + dimCls).trim();
     im.src = def.src;
     im.style.cssText = def.style;
     im.alt = "";
@@ -853,12 +860,14 @@
     warmImages([
       LAYERS.musicboxKey.src,
       `assets/parts/note-lamp-on.webp${V}`,
+      `assets/scene-shelf-show.webp${V}`,
       `assets/scene-tree-show.webp${V}`,
       `assets/scene-arch-show.webp${V}`
     ]);
     const box = document.createElement("div");
     box.className = "zoom-photo-box";
-    box.appendChild(makePhotoImg(`assets/zoom-musicbox-bg.webp${V}`, "木製オルゴール点灯台"));
+    const bgImg = makePhotoImg(`assets/zoom-musicbox-bg.webp${V}`, "木製オルゴール点灯台");
+    box.appendChild(bgImg);
 
     const keyLayer = makeLayerImg(LAYERS.musicboxKey);
     if (!state.musicKeyInserted) keyLayer.classList.add("hidden");
@@ -955,17 +964,19 @@
           const ok = state.melodyInput.every((c, idx) => c === MUSICBOX_ANSWER[idx]);
           if (ok) {
             state.showStarted = true;
+            bgImg.classList.add("show-dimmed");
+            keyLayer.classList.add("show-dimmed");
             syncSceneImages();
             Sound.unlock();
             Sound.updateEnvironment({ room: state.room, showStarted: true, cleared: false });
-            showZoomToast("オルゴールが鳴り出し、特別イルミネーションが起動した！", "success", 2800);
-            setMessage("メロディが噛み合ってオルゴールが鳴り響き、温室中の光が一斉に輝き出した！", true);
+            showZoomToast("室内灯が消え、特別イルミネーションが起動した！", "success", 2800);
+            setMessage("メロディが噛み合うと同時に会場の照明が落ち、特別イルミネーションが一斉に輝き出した！", true);
             scheduleSave();
             autoReturnTimer = setTimeout(() => {
               autoReturnTimer = null;
               if (activeZoom === "musicbox") {
                 forceCloseAllZoom();
-                setMessage("てっぺんの大きな星と天井の光が輝いている！出口アーチの二人はどうなっただろう？", true);
+                setMessage("暗くなった会場にてっぺんの星と天井の光が輝いている！出口アーチの二人はどうなっただろう？", true);
               }
             }, 760);
           } else {
@@ -1613,7 +1624,7 @@
         }
       ));
       showZoomToast("二人の手がほどけて真ん中が空いている！タップして通り抜けよう。", "success", 2800);
-      setMessage("二人とも手を離し、お互い見向きもせず両手でスマホ動画の撮影に夢中だ！真ん中を通り抜けよう！", true);
+      setMessage("二人とも手を離し、頭上のイルミネーションを見上げてスマホ撮影に夢中だ！真ん中を通り抜けよう！", true);
     }
 
     stageZoomContent.innerHTML = "";

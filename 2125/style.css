@@ -224,6 +224,11 @@ html, body {
   z-index: 3;
 }
 
+.show-dimmed {
+  filter: brightness(0.42) contrast(1.06) saturate(0.94);
+  transition: filter 0.45s ease;
+}
+
 /* 時計の回転長針（3:4キャンバス上で厳密な1:1正方形領域・中心軸 (48.89%, 48.53%)） */
 .clock-minute-hand {
   position: absolute;
