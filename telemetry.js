@@ -98,9 +98,9 @@
       }
       .eh-rate-box {
         width: 100%;
-        max-width: 310px;
-        margin: 10px auto 12px;
-        padding: 9px 12px;
+        max-width: 320px;
+        margin: 8px auto 11px;
+        padding: 8px 12px;
         background: rgba(12, 15, 20, 0.62);
         border: 1px solid rgba(255, 255, 255, 0.13);
         border-radius: 6px;
@@ -109,20 +109,21 @@
       }
       .eh-rate-top {
         display: flex;
+        flex-direction: column;
         align-items: center;
-        justify-content: space-between;
-        gap: 8px;
+        justify-content: center;
+        gap: 4px;
       }
       .eh-rate-label {
         font-size: 11px;
-        letter-spacing: 0.12em;
-        color: rgba(230, 232, 236, 0.72);
-        white-space: nowrap;
+        letter-spacing: 0.1em;
+        color: rgba(230, 232, 236, 0.74);
       }
       .eh-rate-stars {
         display: inline-flex;
         align-items: center;
-        gap: 2px;
+        justify-content: center;
+        gap: 6px;
       }
       .eh-star-btn {
         appearance: none;
@@ -204,9 +205,10 @@
       }
       .eh-rate-thanks {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         justify-content: center;
-        gap: 8px;
+        gap: 6px 8px;
         font-size: 12px;
         color: rgba(236, 238, 242, 0.86);
         padding: 2px 0;
@@ -214,17 +216,20 @@
       .eh-rate-thanks-stars {
         color: #e4ba6e;
         letter-spacing: 0.05em;
+        white-space: nowrap;
       }
       .eh-rate-edit {
         appearance: none;
         background: transparent;
         border: 0;
         padding: 2px 4px;
-        color: rgba(230, 232, 236, 0.52);
+        color: rgba(230, 232, 236, 0.56);
         font-size: 11px;
         text-decoration: underline;
         cursor: pointer;
         touch-action: manipulation;
+        white-space: nowrap;
+        flex-shrink: 0;
       }
     `;
     document.head.appendChild(st);
@@ -389,7 +394,7 @@
       const filled = "★".repeat(currentSession.rating) + "☆".repeat(5 - currentSession.rating);
       thanksStarsEl.textContent = filled;
       thanksMsgEl.textContent = currentSession.isSkippedDev
-        ? "送信確認OK（ローカル/DEVのため集計除外）"
+        ? "送信確認OK（DEV集計除外）"
         : "ご感想ありがとうございました";
       topEl.classList.add("is-hidden");
       formEl.classList.add("is-hidden");
