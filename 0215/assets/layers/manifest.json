@@ -52,5 +52,41 @@
     "width": 6.25,
     "height": 2.396,
     "style": "left:60.00%; top:95.21%; width:6.25%; height:2.40%;"
+  },
+  "layer-clock-hand-normal.png": {
+    "file": "layer-clock-hand-normal.png",
+    "source": "layer-clock-hand-normal.png",
+    "canvas": [
+      720,
+      960
+    ],
+    "trimmedPx": [
+      214,
+      41
+    ],
+    "bytes": 8570,
+    "left": 42.222,
+    "top": 48.333,
+    "width": 29.722,
+    "height": 4.271,
+    "style": "left:42.22%; top:48.33%; width:29.72%; height:4.27%;"
+  },
+  "layer-clock-hand-uv.png": {
+    "file": "layer-clock-hand-uv.png",
+    "source": "layer-clock-hand-uv.png",
+    "canvas": [
+      720,
+      960
+    ],
+    "trimmedPx": [
+      214,
+      28
+    ],
+    "bytes": 7290,
+    "left": 42.222,
+    "top": 48.542,
+    "width": 29.722,
+    "height": 2.917,
+    "style": "left:42.22%; top:48.54%; width:29.72%; height:2.92%;"
   }
 }

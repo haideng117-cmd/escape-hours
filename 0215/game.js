@@ -1,8 +1,8 @@
 (() => {
-  const V = "v=8";
+  const V = "v=10";
   const a = (p) => `${p}?${V}`;
 
-  const STORAGE_KEY = "0214_laundromat_save_v8";
+  const STORAGE_KEY = "0215_laundromat_save_v10";
   const DEV_MODE_AVAILABLE =
     (location.hostname === "localhost" || location.hostname === "127.0.0.1") &&
     new URLSearchParams(location.search).get("dev") === "1";
@@ -63,8 +63,8 @@
 
   // Nano Banana 3 trim_layers.py 出力座標（%表記・ズレ 0px）
   const LAYER_STYLE = {
-    clockHandNormal: "left:42.22%; top:46.04%; width:39.58%; height:6.56%;",
-    clockHandUv: "left:42.22%; top:46.04%; width:38.47%; height:5.62%;",
+    clockHandNormal: "left:42.22%; top:48.33%; width:29.72%; height:4.27%;",
+    clockHandUv: "left:42.22%; top:48.54%; width:29.72%; height:2.92%;",
     clockPin: "left:46.67%; top:47.29%; width:6.67%; height:5.21%;",
     vendingCoin: "left:60.00%; top:95.21%; width:6.25%; height:2.40%;",
     vendingTestLcd: "left:63.75%; top:12.71%; width:10.83%; height:4.48%;",
@@ -575,7 +575,7 @@
         <img id="clock-zoom-bg" src="${ASSETS.clockBase}" alt="壁掛け時計" class="zoom-bg-img" draggable="false" />
         <img id="clock-zoom-hand" src="${ASSETS.clockHandNormal}" alt="" class="layer-img clock-hand-layer" style="${LAYER_STYLE.clockHandNormal}" draggable="false" />
         <img id="clock-zoom-pin" src="${ASSETS.clockPinNormal}" alt="" class="layer-img clock-pin-layer" style="${LAYER_STYLE.clockPin}" draggable="false" />
-        <button id="clock-detach-btn" class="zoom-hit" type="button" aria-label="時計の長針" style="left:46%; top:43%; width:37%; height:11%;"></button>
+        <button id="clock-detach-btn" class="zoom-hit" type="button" aria-label="時計の長針" style="left:46%; top:45%; width:32%; height:10%;"></button>
         <button id="clock-reattach-btn" class="zoom-hit hidden" type="button" aria-label="時計の中心に長針をはめ直す" style="left:30%; top:33%; width:54%; height:30%;"></button>
       </div>
       `
@@ -969,7 +969,7 @@
     if (!state.everTookMinuteHand) {
       return {
         soft: "出入口エリアにある「壁掛け時計」を拡大して調べてみよう。",
-        detail: "壁掛け時計（2:14:35）を拡大し、グラついている長針をタップすると外せます。"
+        detail: "壁掛け時計（2:15:35）を拡大し、グラついている長針をタップすると外せます。"
       };
     }
     if (!state.gotCoin) {
@@ -1124,7 +1124,7 @@
           } else if (!lightOn && !uvOn) {
             setMessage("暗くて文字盤がよく見えない。");
           } else if (!state.minuteHandDetached) {
-            setMessage("「2:14:35」で止まっている。カバーが外れていて、長針がグラついている。");
+            setMessage("「2:15:35」で止まっている。カバーが外れていて、長針がグラついている。");
           } else {
             setMessage("長針を外した壁掛け時計だ。短針と秒針は止まったまま。");
           }
@@ -1198,7 +1198,7 @@
   btnShare.addEventListener("click", async () => {
     Sound.tap();
     const pageUrl = location.protocol.startsWith("http") ? `\n${location.origin}${location.pathname}` : "";
-    const text = `『AM 2:14 のコインランドリー』脱出成功\nTIME ${statTimeEl.textContent} / HINT ${statHintsEl.textContent}${pageUrl}\n#ミニ脱出ゲーム`;
+    const text = `『AM 2:15 のコインランドリー』脱出成功\nTIME ${statTimeEl.textContent} / HINT ${statHintsEl.textContent}${pageUrl}\n#ミニ脱出ゲーム`;
     try {
       await navigator.clipboard.writeText(text);
       shareFeedbackEl.textContent = "クリップボードにコピーしました。";
@@ -1328,7 +1328,7 @@
     activeZoom = null;
     stageZoomContentEl.innerHTML = "";
     clearSave();
-    setMessage("深夜2時14分。自動ドアが開かない。");
+    setMessage("深夜2時15分。自動ドアが開かない。");
     titleScreen.classList.remove("active");
     clearScreen.classList.remove("active");
     startBgPreload();
@@ -1366,7 +1366,7 @@
 
   window.__GAME_DEV__ = {
     available: DEV_MODE_AVAILABLE,
-    gameTitle: "AM 2:14 のコインランドリー",
+    gameTitle: "AM 2:15 のコインランドリー",
     getRoomInfo() {
       if (activeZoom) {
         return {

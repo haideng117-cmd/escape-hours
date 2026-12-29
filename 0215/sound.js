@@ -1,4 +1,4 @@
-// Lyria 4 BGM ＋ 実録音MP3（Web Audio AudioBuffer ゼロ遅延SE＆環境音） — 02:14 コインランドリー
+// Lyria 4 BGM ＋ 実録音MP3（Web Audio AudioBuffer ゼロ遅延SE＆環境音） — 02:15 コインランドリー
 const Sound = (() => {
   let muted = false;
   let started = false;

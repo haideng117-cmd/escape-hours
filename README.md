@@ -13,7 +13,7 @@
 - **16:45**: [PM 4:45 の理科準備室](./1645/) — 西日の差し込む旧校舎の理科準備室からの短編脱出ゲーム（3〜5分）
 - **05:32**: [AM 5:32 の映写室](./0532/) — 夜明け前の35mm映写室からの短編脱出ゲーム（3〜5分）
 - **23:48**: [PM 11:48 の暗室](./2348/) — 閉館ロックされた貸し暗室からの短編脱出ゲーム（3〜5分）
-- **02:14**: [AM 2:14 のコインランドリー](./0214/) — 深夜の無人コインランドリーからの短編脱出ゲーム（3〜5分）
+- **02:15**: [AM 2:15 のコインランドリー](./0215/) — 深夜の無人コインランドリーからの短編脱出ゲーム（3〜5分）
 
 ## 制作思想・作り方
 
@@ -27,7 +27,7 @@ python -m http.server 8765
 
 - 一覧トップ: `http://localhost:8765/`
 - 23:48（暗室）: `http://localhost:8765/2348/`
-- 02:14（コインランドリー）: `http://localhost:8765/0214/`（開発モードは `?dev=1`）
+- 02:15（コインランドリー）: `http://localhost:8765/0215/`（開発モードは `?dev=1`）
 
 ## デプロイ（Cloudflare Workers / Pages）
 
@@ -41,7 +41,7 @@ python -m http.server 8765
 - 16:45（理科準備室）: https://escape-hours.ellan-hub.workers.dev/1645/
 - 05:32（映写室）: https://escape-hours.ellan-hub.workers.dev/0532/
 - 23:48（暗室）: https://escape-hours.ellan-hub.workers.dev/2348/
-- 02:14（コインランドリー）: https://escape-hours.ellan-hub.workers.dev/0214/
+- 02:15（コインランドリー）: https://escape-hours.ellan-hub.workers.dev/0215/
 
 ```bash
 npx wrangler deploy
