@@ -19,5 +19,10 @@ PLAYBOOK.md
 # Unpublished drafts & internal design notes
 src
 migrations
-dashboard
+dashboard/*.py
+dashboard/*.json
+dashboard/__pycache__
+dashboard/ui-lab.html
+social
 **/design*.md
+1940
