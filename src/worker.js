@@ -562,7 +562,11 @@ function renderStudioLoginPage(configured) {
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow, noarchive" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="EH Studio" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/dashboard/apple-touch-icon.png" />
+  <link rel="manifest" href="/dashboard/manifest.webmanifest" />
   <title>ESCAPE HOURS — Studio Unlock</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; }
@@ -816,6 +820,16 @@ async function handleDashboardAsset(request, env, url) {
         "Cache-Control": "private, no-store",
       },
     });
+  }
+
+  const PUBLIC_PWA_META = new Set([
+    "/dashboard/manifest.webmanifest",
+    "/dashboard/apple-touch-icon.png",
+    "/dashboard/icon-192.png",
+    "/dashboard/icon-512.png",
+  ]);
+  if (request.method === "GET" && PUBLIC_PWA_META.has(url.pathname) && env.ASSETS) {
+    return env.ASSETS.fetch(request);
   }
 
   const configured = Boolean(getConfiguredPasscode(env));
