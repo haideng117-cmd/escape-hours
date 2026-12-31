@@ -1,0 +1,919 @@
+{
+  "layer-floor-hat.webp": {
+    "file": "assets/layers/layer-floor-hat.webp",
+    "trimmedPx": [
+      312,
+      237
+    ],
+    "onSceneC": {
+      "px": [
+        750,
+        3863,
+        565,
+        429
+      ],
+      "left": 21.404,
+      "top": 82.684,
+      "width": 16.124,
+      "height": 9.182,
+      "style": "left:21.40%; top:82.68%; width:16.12%; height:9.18%;"
+    },
+    "onZoomLuggage": {
+      "px": [
+        654,
+        951,
+        565,
+        429
+      ],
+      "left": 49.545,
+      "top": 54.034,
+      "width": 42.803,
+      "height": 24.375,
+      "style": "left:49.55%; top:54.03%; width:42.80%; height:24.38%;"
+    }
+  },
+  "layer-knife.webp": {
+    "file": "layer-knife.webp",
+    "source": "layer-knife.webp",
+    "canvas": [
+      720,
+      960
+    ],
+    "trimmedPx": [
+      313,
+      173
+    ],
+    "bytes": 34000,
+    "left": 28.333,
+    "top": 47.708,
+    "width": 43.472,
+    "height": 18.021,
+    "style": "left:28.33%; top:47.71%; width:43.47%; height:18.02%;"
+  },
+  "layer-crank.webp": {
+    "file": "layer-crank.webp",
+    "source": "layer-crank.webp",
+    "canvas": [
+      720,
+      960
+    ],
+    "trimmedPx": [
+      340,
+      100
+    ],
+    "bytes": 40020,
+    "left": 26.806,
+    "top": 43.958,
+    "width": 47.222,
+    "height": 10.417,
+    "style": "left:26.81%; top:43.96%; width:47.22%; height:10.42%;"
+  },
+  "layer-blind-day.webp": {
+    "file": "assets/layers/layer-blind-day.webp",
+    "nightTwin": "assets/layers/layer-blind-night.webp",
+    "trimmedPx": [
+      694,
+      580
+    ],
+    "windowOpeningClip": {
+      "px": [
+        10,
+        345,
+        694,
+        580
+      ],
+      "left": 1.389,
+      "top": 35.938,
+      "width": 96.389,
+      "height": 60.417,
+      "style": "left:1.39%; top:35.94%; width:96.39%; height:60.42%;"
+    },
+    "onSceneAWindowOpeningClip": {
+      "px": [
+        161,
+        201,
+        405,
+        339
+      ],
+      "left": 22.361,
+      "top": 20.938,
+      "width": 56.25,
+      "height": 35.312,
+      "style": "left:22.36%; top:20.94%; width:56.25%; height:35.31%;"
+    },
+    "halfStateInnerTopPct": -58.448,
+    "closedStateInnerTopPct": 0.0,
+    "portholeCentersOnZoomWindowPx": [
+      [
+        143.3,
+        474.4
+      ],
+      [
+        309.1,
+        474.4
+      ],
+      [
+        474.8,
+        474.4
+      ],
+      [
+        640.6,
+        474.4
+      ]
+    ],
+    "tasselTapHotspot": {
+      "px": [
+        650,
+        340,
+        68,
+        460
+      ],
+      "left": 90.278,
+      "top": 35.417,
+      "width": 9.444,
+      "height": 47.917,
+      "style": "left:90.28%; top:35.42%; width:9.44%; height:47.92%;"
+    },
+    "pullRingOpenHotspot": {
+      "px": [
+        316,
+        388,
+        88,
+        86
+      ],
+      "left": 43.889,
+      "top": 40.417,
+      "width": 12.222,
+      "height": 8.958,
+      "style": "left:43.89%; top:40.42%; width:12.22%; height:8.96%;"
+    }
+  },
+  "layer-props-grid.webp": {
+    "file": "assets/layers/layer-props-grid.webp",
+    "gridSizePx": [
+      640,
+      520
+    ],
+    "backgroundSize": "200% 200%",
+    "cells": {
+      "hungHat": {
+        "bgPosition": "0% 0%",
+        "onZoomHooks": {
+          "px": [
+            339,
+            529,
+            159,
+            200
+          ],
+          "left": 39.236,
+          "top": 45.92,
+          "width": 18.403,
+          "height": 17.361,
+          "style": "left:39.24%; top:45.92%; width:18.40%; height:17.36%;"
+        },
+        "onSceneC": {
+          "px": [
+            948.5,
+            1678.4,
+            276.0,
+            347.2
+          ],
+          "left": 27.07,
+          "top": 35.925,
+          "width": 7.878,
+          "height": 7.432,
+          "style": "left:27.07%; top:35.92%; width:7.88%; height:7.43%;"
+        }
+      },
+      "windowHatReflection": {
+        "bgPosition": "100% 0%",
+        "onZoomWindow": {
+          "px": [
+            309,
+            623,
+            111,
+            72
+          ],
+          "left": 42.917,
+          "top": 64.896,
+          "width": 15.417,
+          "height": 7.5,
+          "style": "left:42.92%; top:64.90%; width:15.42%; height:7.50%;"
+        },
+        "onSceneADayAndBedDay": {
+          "px": [
+            1634.1,
+            1770.4,
+            315.4,
+            204.6
+          ],
+          "left": 46.635,
+          "top": 37.893,
+          "width": 9.002,
+          "height": 4.379,
+          "style": "left:46.63%; top:37.89%; width:9.00%; height:4.38%;"
+        }
+      },
+      "goldenTicket": {
+        "bgPosition": "0% 100%",
+        "onZoomCompass": {
+          "px": [
+            208.3,
+            652.0,
+            300.0,
+            62.5
+          ],
+          "left": 28.931,
+          "top": 67.917,
+          "width": 41.667,
+          "height": 6.51,
+          "style": "left:28.93%; top:67.92%; width:41.67%; height:6.51%;"
+        }
+      },
+      "doorWelcomePlaque": {
+        "bgPosition": "100% 100%",
+        "onZoomDoor": {
+          "px": [
+            158.7,
+            284.0,
+            86.7,
+            53.3
+          ],
+          "left": 22.037,
+          "top": 29.583,
+          "width": 12.037,
+          "height": 5.556,
+          "style": "left:22.04%; top:29.58%; width:12.04%; height:5.56%;"
+        },
+        "onSceneC": {
+          "px": [
+            2008,
+            2106,
+            130,
+            80
+          ],
+          "left": 57.306,
+          "top": 45.077,
+          "width": 3.71,
+          "height": 1.712,
+          "style": "left:57.31%; top:45.08%; width:3.71%; height:1.71%;"
+        }
+      }
+    }
+  },
+  "cushions-sheet.webp": {
+    "file": "assets/parts/cushions-sheet.webp",
+    "sheetSizePx": [
+      880,
+      950
+    ],
+    "cellPx": [
+      220,
+      190
+    ],
+    "grid": "4 columns [0:Blue(7), 1:Red(3), 2:Green(9), 3:Yellow(2)] x 5 rows [0:sofaDay, 1:sofaNight, 2:bedWideDay, 3:bedWideNight, 4:bedMacro7392]",
+    "initialScrambledOrder": [
+      1,
+      3,
+      0,
+      2
+    ],
+    "solvedOrder": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "backgroundSize": "400% 500%",
+    "colBgPosX": [
+      "0%",
+      "33.333%",
+      "66.667%",
+      "100%"
+    ],
+    "rowBgPosY": {
+      "sofaDay": "0%",
+      "sofaNight": "25%",
+      "bedWideDay": "50%",
+      "bedWideNight": "75%",
+      "bedMacro7392": "100%"
+    },
+    "sofa4CushionContainerOnSceneA": {
+      "px": [
+        518,
+        2736,
+        2468,
+        632
+      ],
+      "left": 14.783,
+      "top": 58.562,
+      "width": 70.434,
+      "height": 13.527,
+      "style": "left:14.78%; top:58.56%; width:70.43%; height:13.53%;"
+    },
+    "bed4CushionContainerOnSceneABed": {
+      "px": [
+        104,
+        686,
+        512,
+        76
+      ],
+      "left": 14.444,
+      "top": 71.458,
+      "width": 71.111,
+      "height": 7.917,
+      "style": "left:14.44%; top:71.46%; width:71.11%; height:7.92%;"
+    },
+    "bed4CushionContainerOnZoomBed7392": {
+      "px": [
+        0,
+        215,
+        720,
+        534
+      ],
+      "left": 0.0,
+      "top": 22.396,
+      "width": 100.0,
+      "height": 55.625,
+      "style": "left:0.00%; top:22.40%; width:100.00%; height:55.62%;"
+    }
+  },
+  "brass-parts-atlas.webp": {
+    "file": "assets/parts/brass-parts-atlas.webp",
+    "atlasSizePx": [
+      900,
+      600
+    ],
+    "medallions": {
+      "order": [
+        "coat",
+        "scarf",
+        "hat",
+        "bag"
+      ],
+      "solvedIndices": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "cellPx": [
+        200,
+        200
+      ],
+      "rowY": 0,
+      "backgroundSize": "450% 300%",
+      "bgPosY": "0%",
+      "bgPosX": [
+        "0%",
+        "28.571%",
+        "57.143%",
+        "85.714%"
+      ],
+      "visualSlotsOnZoomBox": [
+        {
+          "px": [
+            141,
+            468,
+            72,
+            72
+          ],
+          "left": 19.583,
+          "top": 48.75,
+          "width": 10.0,
+          "height": 7.5,
+          "style": "left:19.58%; top:48.75%; width:10.00%; height:7.50%;"
+        },
+        {
+          "px": [
+            261,
+            468,
+            72,
+            72
+          ],
+          "left": 36.25,
+          "top": 48.75,
+          "width": 10.0,
+          "height": 7.5,
+          "style": "left:36.25%; top:48.75%; width:10.00%; height:7.50%;"
+        },
+        {
+          "px": [
+            381,
+            468,
+            72,
+            72
+          ],
+          "left": 52.917,
+          "top": 48.75,
+          "width": 10.0,
+          "height": 7.5,
+          "style": "left:52.92%; top:48.75%; width:10.00%; height:7.50%;"
+        },
+        {
+          "px": [
+            501,
+            468,
+            72,
+            72
+          ],
+          "left": 69.583,
+          "top": 48.75,
+          "width": 10.0,
+          "height": 7.5,
+          "style": "left:69.58%; top:48.75%; width:10.00%; height:7.50%;"
+        }
+      ],
+      "tapButtonsOnZoomBox": [
+        {
+          "px": [
+            128,
+            454,
+            97,
+            98
+          ],
+          "left": 17.778,
+          "top": 47.292,
+          "width": 13.472,
+          "height": 10.208,
+          "style": "left:17.78%; top:47.29%; width:13.47%; height:10.21%;"
+        },
+        {
+          "px": [
+            248,
+            454,
+            97,
+            98
+          ],
+          "left": 34.444,
+          "top": 47.292,
+          "width": 13.472,
+          "height": 10.208,
+          "style": "left:34.44%; top:47.29%; width:13.47%; height:10.21%;"
+        },
+        {
+          "px": [
+            368,
+            454,
+            97,
+            98
+          ],
+          "left": 51.111,
+          "top": 47.292,
+          "width": 13.472,
+          "height": 10.208,
+          "style": "left:51.11%; top:47.29%; width:13.47%; height:10.21%;"
+        },
+        {
+          "px": [
+            488,
+            454,
+            97,
+            98
+          ],
+          "left": 67.778,
+          "top": 47.292,
+          "width": 13.472,
+          "height": 10.208,
+          "style": "left:67.78%; top:47.29%; width:13.47%; height:10.21%;"
+        }
+      ]
+    },
+    "compassHands": {
+      "order": [
+        "moon",
+        "star",
+        "lamp"
+      ],
+      "solvedAnglesDegCW": {
+        "moon": 315,
+        "star": 0,
+        "lamp": 135
+      },
+      "cellPx": [
+        240,
+        240
+      ],
+      "rowY": 200,
+      "backgroundSize": "375% 250%",
+      "bgPosY": "55.556%",
+      "bgPosX": [
+        "0%",
+        "36.364%",
+        "72.727%"
+      ],
+      "pivotCenterOnZoomCompass": {
+        "cxPx": 360,
+        "cyPx": 440,
+        "cxPct": 50.0,
+        "cyPct": 45.833
+      },
+      "handSquareContainerOnZoomCompass": {
+        "px": [
+          297,
+          377,
+          126,
+          126
+        ],
+        "left": 41.25,
+        "top": 39.271,
+        "width": 17.5,
+        "height": 13.125,
+        "style": "left:41.25%; top:39.27%; width:17.50%; height:13.12%;"
+      },
+      "emblemPushButtonsOnZoomCompass": {
+        "moon": {
+          "px": [
+            194,
+            536,
+            98,
+            100
+          ],
+          "left": 26.944,
+          "top": 55.833,
+          "width": 13.611,
+          "height": 10.417,
+          "style": "left:26.94%; top:55.83%; width:13.61%; height:10.42%;"
+        },
+        "star": {
+          "px": [
+            311,
+            536,
+            98,
+            100
+          ],
+          "left": 43.194,
+          "top": 55.833,
+          "width": 13.611,
+          "height": 10.417,
+          "style": "left:43.19%; top:55.83%; width:13.61%; height:10.42%;"
+        },
+        "lamp": {
+          "px": [
+            428,
+            536,
+            98,
+            100
+          ],
+          "left": 59.444,
+          "top": 55.833,
+          "width": 13.611,
+          "height": 10.417,
+          "style": "left:59.44%; top:55.83%; width:13.61%; height:10.42%;"
+        }
+      }
+    },
+    "digitsDrum": {
+      "digits": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "solvedCode": [
+        7,
+        3,
+        9,
+        2
+      ],
+      "cellPx": [
+        90,
+        160
+      ],
+      "rowY": 440,
+      "backgroundSize": "1000% 375%",
+      "bgPosY": "100%",
+      "bgPosX": [
+        "0.0%",
+        "11.111%",
+        "22.222%",
+        "33.333%",
+        "44.444%",
+        "55.556%",
+        "66.667%",
+        "77.778%",
+        "88.889%",
+        "100.0%"
+      ],
+      "visualSlotsOnZoomSafe": [
+        {
+          "px": [
+            186,
+            480,
+            52,
+            132
+          ],
+          "left": 25.833,
+          "top": 50.0,
+          "width": 7.222,
+          "height": 13.75,
+          "style": "left:25.83%; top:50.00%; width:7.22%; height:13.75%;"
+        },
+        {
+          "px": [
+            283,
+            480,
+            52,
+            132
+          ],
+          "left": 39.306,
+          "top": 50.0,
+          "width": 7.222,
+          "height": 13.75,
+          "style": "left:39.31%; top:50.00%; width:7.22%; height:13.75%;"
+        },
+        {
+          "px": [
+            380,
+            480,
+            52,
+            132
+          ],
+          "left": 52.778,
+          "top": 50.0,
+          "width": 7.222,
+          "height": 13.75,
+          "style": "left:52.78%; top:50.00%; width:7.22%; height:13.75%;"
+        },
+        {
+          "px": [
+            477,
+            480,
+            52,
+            132
+          ],
+          "left": 66.25,
+          "top": 50.0,
+          "width": 7.222,
+          "height": 13.75,
+          "style": "left:66.25%; top:50.00%; width:7.22%; height:13.75%;"
+        }
+      ],
+      "tapButtonsOnZoomSafe": [
+        {
+          "px": [
+            170,
+            464,
+            84,
+            164
+          ],
+          "left": 23.611,
+          "top": 48.333,
+          "width": 11.667,
+          "height": 17.083,
+          "style": "left:23.61%; top:48.33%; width:11.67%; height:17.08%;"
+        },
+        {
+          "px": [
+            269,
+            464,
+            84,
+            164
+          ],
+          "left": 37.361,
+          "top": 48.333,
+          "width": 11.667,
+          "height": 17.083,
+          "style": "left:37.36%; top:48.33%; width:11.67%; height:17.08%;"
+        },
+        {
+          "px": [
+            368,
+            464,
+            84,
+            164
+          ],
+          "left": 51.111,
+          "top": 48.333,
+          "width": 11.667,
+          "height": 17.083,
+          "style": "left:51.11%; top:48.33%; width:11.67%; height:17.08%;"
+        },
+        {
+          "px": [
+            467,
+            464,
+            84,
+            164
+          ],
+          "left": 64.861,
+          "top": 48.333,
+          "width": 11.667,
+          "height": 17.083,
+          "style": "left:64.86%; top:48.33%; width:11.67%; height:17.08%;"
+        }
+      ]
+    }
+  },
+  "sceneHotspots": {
+    "sceneA": {
+      "window": {
+        "px": [
+          155,
+          175,
+          410,
+          365
+        ],
+        "left": 21.528,
+        "top": 18.229,
+        "width": 56.944,
+        "height": 38.021,
+        "style": "left:21.53%; top:18.23%; width:56.94%; height:38.02%;"
+      },
+      "cushionsSofa": {
+        "px": [
+          106,
+          562,
+          507,
+          130
+        ],
+        "left": 14.722,
+        "top": 58.542,
+        "width": 70.417,
+        "height": 13.542,
+        "style": "left:14.72%; top:58.54%; width:70.42%; height:13.54%;"
+      },
+      "cushionsBed": {
+        "px": [
+          104,
+          684,
+          512,
+          86
+        ],
+        "left": 14.444,
+        "top": 71.25,
+        "width": 71.111,
+        "height": 8.958,
+        "style": "left:14.44%; top:71.25%; width:71.11%; height:8.96%;"
+      },
+      "safeRecessOnBed": {
+        "px": [
+          296,
+          566,
+          128,
+          118
+        ],
+        "left": 41.111,
+        "top": 58.958,
+        "width": 17.778,
+        "height": 12.292,
+        "style": "left:41.11%; top:58.96%; width:17.78%; height:12.29%;"
+      },
+      "crankSocketRightArmrest": {
+        "px": [
+          632,
+          650,
+          86,
+          110
+        ],
+        "left": 87.778,
+        "top": 67.708,
+        "width": 11.944,
+        "height": 11.458,
+        "style": "left:87.78%; top:67.71%; width:11.94%; height:11.46%;"
+      },
+      "drawerUnderSeat": {
+        "px": [
+          120,
+          795,
+          480,
+          115
+        ],
+        "left": 16.667,
+        "top": 82.812,
+        "width": 66.667,
+        "height": 11.979,
+        "style": "left:16.67%; top:82.81%; width:66.67%; height:11.98%;"
+      }
+    },
+    "sceneB": {
+      "puzzleBox": {
+        "px": [
+          165,
+          355,
+          185,
+          115
+        ],
+        "left": 22.917,
+        "top": 36.979,
+        "width": 25.694,
+        "height": 11.979,
+        "style": "left:22.92%; top:36.98%; width:25.69%; height:11.98%;"
+      },
+      "toggleSwitch": {
+        "px": [
+          594,
+          365,
+          92,
+          115
+        ],
+        "left": 82.5,
+        "top": 38.021,
+        "width": 12.778,
+        "height": 11.979,
+        "style": "left:82.50%; top:38.02%; width:12.78%; height:11.98%;"
+      },
+      "envelopeLeftTable": {
+        "px": [
+          155,
+          635,
+          200,
+          110
+        ],
+        "left": 21.528,
+        "top": 66.146,
+        "width": 27.778,
+        "height": 11.458,
+        "style": "left:21.53%; top:66.15%; width:27.78%; height:11.46%;"
+      },
+      "teacupRightTable": {
+        "px": [
+          425,
+          595,
+          145,
+          135
+        ],
+        "left": 59.028,
+        "top": 61.979,
+        "width": 20.139,
+        "height": 14.062,
+        "style": "left:59.03%; top:61.98%; width:20.14%; height:14.06%;"
+      }
+    },
+    "sceneC": {
+      "coatHooks": {
+        "px": [
+          125,
+          305,
+          240,
+          250
+        ],
+        "left": 17.361,
+        "top": 31.771,
+        "width": 33.333,
+        "height": 26.042,
+        "style": "left:17.36%; top:31.77%; width:33.33%; height:26.04%;"
+      },
+      "luggageAndFloorHat": {
+        "px": [
+          30,
+          695,
+          260,
+          235
+        ],
+        "left": 4.167,
+        "top": 72.396,
+        "width": 36.111,
+        "height": 24.479,
+        "style": "left:4.17%; top:72.40%; width:36.11%; height:24.48%;"
+      },
+      "doorTicketReader": {
+        "px": [
+          385,
+          415,
+          110,
+          180
+        ],
+        "left": 53.472,
+        "top": 43.229,
+        "width": 15.278,
+        "height": 18.75,
+        "style": "left:53.47%; top:43.23%; width:15.28%; height:18.75%;"
+      }
+    },
+    "zoomDoor": {
+      "ticketSlotTap": {
+        "px": [
+          146,
+          384,
+          108,
+          196
+        ],
+        "left": 20.278,
+        "top": 40.0,
+        "width": 15.0,
+        "height": 20.417,
+        "style": "left:20.28%; top:40.00%; width:15.00%; height:20.42%;"
+      },
+      "doorknobTap": {
+        "px": [
+          152,
+          632,
+          98,
+          112
+        ],
+        "left": 21.111,
+        "top": 65.833,
+        "width": 13.611,
+        "height": 11.667,
+        "style": "left:21.11%; top:65.83%; width:13.61%; height:11.67%;"
+      }
+    }
+  }
+}

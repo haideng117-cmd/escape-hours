@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>PM 7:40 の寝台個室 — STELLA EXPRESS</title>
+  <meta name="description" content="午後7時40分、豪華寝台列車『STELLA EXPRESS』の木目と真鍮の個室に隠された《金のチケット》を見つけ出し、食堂車へ向かう短編脱出ゲーム。" />
+  <meta name="theme-color" content="#0b0d11" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ESCAPE HOURS" />
+  <meta property="og:title" content="PM 7:40 の寝台個室 — STELLA EXPRESS" />
+  <meta property="og:description" content="午後7時40分、からくり箱のように変形する寝台個室から《金の食堂車チケット》を見つけ出す短編脱出ゲーム（3〜5分）。" />
+  <meta property="og:url" content="https://escape-hours.ellan-hub.workers.dev/1940/" />
+  <meta property="og:image" content="https://escape-hours.ellan-hub.workers.dev/1940/assets/ogp.jpg?v=1" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:alt" content="PM 7:40 の寝台個室 — STELLA EXPRESS" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="PM 7:40 の寝台個室 — STELLA EXPRESS" />
+  <meta name="twitter:description" content="午後7時40分、からくり箱のように変形する寝台個室から《金の食堂車チケット》を見つけ出す短編脱出ゲーム（3〜5分）。" />
+  <meta name="twitter:image" content="https://escape-hours.ellan-hub.workers.dev/1940/assets/ogp.jpg?v=1" />
+  <link rel="stylesheet" href="style.css?v=2" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- ========== タイトル画面（スマホ縦 3:4 フルアート） ========== -->
+    <section id="title-screen" class="overlay-screen active" aria-label="タイトル画面">
+      <div class="cover-frame">
+        <img class="cover-image title-bg-img" src="assets/title-bg.webp?v=1" alt="PM 7:40 の寝台個室 — STELLA EXPRESS" draggable="false" />
+        <div class="cover-vignette" aria-hidden="true"></div>
+        <button id="btn-title-mute" class="cover-mute-btn" type="button" aria-label="音声切替">音 ON</button>
+
+        <div class="cover-top">
+          <p class="cover-time">PM 07:40 &nbsp;·&nbsp; STELLA EXPRESS</p>
+          <h1 class="cover-title">PM 7:40 の<br />寝台個室</h1>
+        </div>
+
+        <div class="cover-bottom">
+          <p class="cover-lead">
+            夜を駆ける豪華寝台列車『STELLA EXPRESS』。<br />
+            木目と真鍮の個室には、ディナーへの招待状と<br />
+            ある仕掛けが隠されていた。
+          </p>
+          <div class="cover-actions">
+            <button id="btn-start" class="minimal-btn primary" type="button">はじめる</button>
+            <button id="btn-continue" class="minimal-btn hidden" type="button">つづきから</button>
+          </div>
+          <p class="cover-footnote">3–5 MIN &nbsp;·&nbsp; AUTO SAVE</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== ゲーム本編（スマホ縦 3:4 最適化・縦スクロール 0px） ========== -->
+    <main id="game-screen" class="game-container" aria-label="ゲーム画面">
+      <header class="top-bar">
+        <div class="top-left">
+          <span id="room-index" class="room-index">01</span>
+          <div class="room-meta">
+            <span id="room-label" class="room-name">車窓と転換ソファ</span>
+            <span id="timer-display" class="timer-display">00:00</span>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button id="btn-dev" class="hud-btn dev-toggle-btn hidden" type="button" aria-label="開発モード">DEV</button>
+          <button id="btn-hint" class="hud-btn" type="button" aria-label="ヒントを見る">ヒント</button>
+          <button id="btn-mute" class="hud-btn" type="button" aria-label="音声切替">音 ON</button>
+          <button id="btn-menu" class="hud-btn" type="button" aria-label="メニューを開く">メニュー</button>
+        </div>
+      </header>
+
+      <section class="stage-wrapper" id="stage-wrapper">
+        <div id="stage-frame" class="stage-frame">
+          <!-- Room 0: 場面A — 転換ソファベッドと大車窓 -->
+          <div id="scene-a" class="scene-layer active" role="region" aria-label="転換ソファベッドと大車窓">
+            <img id="img-scene-a" class="scene-img" src="assets/scene-a-day.webp?v=1" alt="転換ソファベッドと大車窓" draggable="false" />
+
+            <!-- 室内灯ON＋帽子装着時のみ車窓に映る鏡像帽子（ブラインドの奥 z-index:3） -->
+            <div id="wide-window-hat-refl" class="prop-grid-cell cell-win-hat hidden"
+              style="left:46.635%; top:37.893%; width:9.002%; height:4.379%;" aria-hidden="true"></div>
+
+            <!-- 車窓開口クリップ（引き図と拡大図でロールブラインド状態を完全同期 z-index:4） -->
+            <div id="wide-blind-clip" class="blind-clip hidden"
+              style="left:22.361%; top:20.938%; width:56.250%; height:35.312%;" aria-hidden="true">
+              <img id="wide-blind-img" class="blind-inner-img" src="assets/layers/layer-blind-day.webp?v=1" alt="" draggable="false" />
+            </div>
+
+            <!-- 昼ソファ 動的4クッション重畳コンテナ -->
+            <div id="wide-sofa-cushions" class="cushion-row-grid"
+              style="left:14.783%; top:58.562%; width:70.434%; height:13.527%;" aria-hidden="true">
+              <div class="cushion-cell" data-slot="0"></div>
+              <div class="cushion-cell" data-slot="1"></div>
+              <div class="cushion-cell" data-slot="2"></div>
+              <div class="cushion-cell" data-slot="3"></div>
+            </div>
+
+            <!-- 夜ベッド 動的4クッション重畳コンテナ -->
+            <div id="wide-bed-cushions" class="cushion-row-grid hidden"
+              style="left:14.444%; top:71.458%; width:71.111%; height:7.917%;" aria-hidden="true">
+              <div class="cushion-cell" data-slot="0"></div>
+              <div class="cushion-cell" data-slot="1"></div>
+              <div class="cushion-cell" data-slot="2"></div>
+              <div class="cushion-cell" data-slot="3"></div>
+            </div>
+
+            <!-- 場面A ホットスポット群（ステージ内ボタン可視テキスト 0 件） -->
+            <button id="hs-a-window" class="hotspot guide-corner" type="button" data-action="window"
+              data-dev-id="A1" data-dev-label="大車窓・ロールブラインド"
+              style="left:21.53%; top:18.23%; width:56.94%; height:38.00%;"
+              aria-label="大車窓とロールブラインドを調べる"></button>
+
+            <!-- 昼ソファ時のみ有効：4つのクッション個別入替ボタン（各 59.3×70.2px, 間隔 9.4px >= 8px） -->
+            <button id="hs-a-cush-0" class="hotspot guide-corner sofa-only-hs" type="button" data-action="sofa-cushion" data-cushion-idx="0"
+              data-dev-id="A2-1" data-dev-label="ソファ左端クッション"
+              style="left:15.98%; top:58.60%; width:15.20%; height:13.50%;"
+              aria-label="左から1番目のクッション"></button>
+            <button id="hs-a-cush-1" class="hotspot guide-corner sofa-only-hs" type="button" data-action="sofa-cushion" data-cushion-idx="1"
+              data-dev-id="A2-2" data-dev-label="ソファ左中クッション"
+              style="left:33.59%; top:58.60%; width:15.20%; height:13.50%;"
+              aria-label="左から2番目のクッション"></button>
+            <button id="hs-a-cush-2" class="hotspot guide-corner sofa-only-hs" type="button" data-action="sofa-cushion" data-cushion-idx="2"
+              data-dev-id="A2-3" data-dev-label="ソファ右中クッション"
+              style="left:51.20%; top:58.60%; width:15.20%; height:13.50%;"
+              aria-label="左から3番目のクッション"></button>
+            <button id="hs-a-cush-3" class="hotspot guide-corner sofa-only-hs" type="button" data-action="sofa-cushion" data-cushion-idx="3"
+              data-dev-id="A2-4" data-dev-label="ソファ右端クッション"
+              style="left:68.81%; top:58.60%; width:15.20%; height:13.50%;"
+              aria-label="左から4番目のクッション"></button>
+
+            <!-- 昼ソファ時のみ有効：座面下の引き出し -->
+            <button id="hs-a-drawer" class="hotspot guide-corner sofa-only-hs" type="button" data-action="drawer"
+              data-dev-id="A3" data-dev-label="座面下の引き出し"
+              style="left:16.67%; top:82.81%; width:66.67%; height:11.98%;"
+              aria-label="ソファ座面下の引き出しを調べる"></button>
+
+            <!-- 夜ベッド時のみ有効：壁の真鍮4桁金庫＆クッション厚み面 -->
+            <button id="hs-a-safe" class="hotspot guide-corner bed-only-hs hidden" type="button" data-action="safe"
+              data-dev-id="A4" data-dev-label="真鍮の壁金庫"
+              style="left:41.11%; top:56.80%; width:17.78%; height:11.80%;"
+              aria-label="背もたれ奥の真鍮壁金庫を調べる"></button>
+            <button id="hs-a-bed-cushions" class="hotspot guide-corner bed-only-hs hidden" type="button" data-action="bed-cushions"
+              data-dev-id="A5" data-dev-label="ベッド上の4連クッション厚み面"
+              style="left:15.00%; top:70.60%; width:69.50%; height:9.50%;"
+              aria-label="ベッドに並んだクッションの厚み面を調べる"></button>
+
+            <!-- 昼・夜共通：右肘掛けのクランク差し込みソケット -->
+            <button id="hs-a-crank" class="hotspot guide-corner" type="button" data-action="crank-socket"
+              data-dev-id="A6" data-dev-label="右肘掛けのクランクソケット"
+              style="left:87.78%; top:67.71%; width:11.94%; height:11.46%;"
+              aria-label="右肘掛けのクランク差し込み口"></button>
+          </div>
+
+          <!-- Room 1: 場面B — サイドテーブルと飾り棚（操作箇所4つ → 極細アンバーガイド） -->
+          <div id="scene-b" class="scene-layer" role="region" aria-label="サイドテーブルと飾り棚">
+            <img id="img-scene-b" class="scene-img" src="assets/scene-b-day.webp?v=1" alt="サイドテーブルと飾り棚" draggable="false" />
+            <button class="hotspot guide-corner" type="button" data-action="box"
+              data-dev-id="B1" data-dev-label="飾り棚の4連シルエット箱"
+              style="left:22.92%; top:36.98%; width:25.69%; height:11.98%;"
+              aria-label="飾り棚の木箱を調べる"></button>
+            <button class="hotspot guide-corner" type="button" data-action="light-switch"
+              data-dev-id="B2" data-dev-label="室内灯トグルスイッチ"
+              style="left:82.50%; top:38.02%; width:12.78%; height:11.98%;"
+              aria-label="壁の室内灯トグルスイッチを切り替える"></button>
+            <button class="hotspot guide-corner" type="button" data-action="envelope"
+              data-dev-id="B3" data-dev-label="封蝋されたウェルカム封筒"
+              style="left:21.53%; top:66.15%; width:27.78%; height:11.46%;"
+              aria-label="テーブル上のウェルカム封筒を調べる"></button>
+            <button class="hotspot guide-corner" type="button" data-action="teacup"
+              data-dev-id="B4" data-dev-label="紅茶カップ"
+              style="left:59.03%; top:61.98%; width:20.14%; height:14.06%;"
+              aria-label="テーブル上の紅茶カップを調べる"></button>
+          </div>
+
+          <!-- Room 2: 場面C — 個室ドアと4連コート掛け（操作箇所3つ → 極細アンバーガイド） -->
+          <div id="scene-c" class="scene-layer" role="region" aria-label="個室ドアと4連コート掛け">
+            <img id="img-scene-c" class="scene-img" src="assets/scene-c-day.webp?v=1" alt="個室ドアと4連コート掛け" draggable="false" />
+
+            <!-- 床のキャスケット帽レイヤー（未取得時） -->
+            <img id="wide-floor-hat" class="layer-img" src="assets/layers/layer-floor-hat.webp?v=1"
+              style="left:21.404%; top:82.684%; width:16.124%; height:9.182%;" alt="" draggable="false" />
+
+            <!-- フック2番に掛けたキャスケット帽レイヤー -->
+            <div id="wide-hung-hat" class="prop-grid-cell cell-hung-hat hidden"
+              style="left:27.070%; top:35.925%; width:7.878%; height:7.432%;" aria-hidden="true"></div>
+
+            <!-- ドア横 WELCOME TO DINING CAR 点灯表示板レイヤー -->
+            <div id="wide-door-welcome" class="prop-grid-cell cell-door-welcome hidden"
+              style="left:57.306%; top:45.077%; width:3.710%; height:1.712%;" aria-hidden="true"></div>
+
+            <button class="hotspot guide-corner" type="button" data-action="hooks"
+              data-dev-id="C1" data-dev-label="4連コートフック"
+              style="left:17.36%; top:31.77%; width:33.33%; height:26.04%;"
+              aria-label="壁の4連コートフックを調べる"></button>
+            <button class="hotspot guide-corner" type="button" data-action="luggage"
+              data-dev-id="C2" data-dev-label="旅行トランクと足元"
+              style="left:4.17%; top:72.40%; width:36.11%; height:24.48%;"
+              aria-label="床の旅行トランク周辺を調べる"></button>
+            <button class="hotspot guide-corner" type="button" data-action="door"
+              data-dev-id="C3" data-dev-label="個室ドア・チケットリーダー"
+              style="left:53.47%; top:43.23%; width:15.28%; height:18.75%;"
+              aria-label="個室ドアと真鍮チケットリーダーを調べる"></button>
+          </div>
+
+          <!-- ステージ内シームレス拡大ビュー（同一 100%×100% 3:4 ボックス） -->
+          <div id="stage-zoom" class="stage-zoom hidden" aria-hidden="true" role="region" aria-label="拡大表示">
+            <div id="zoom-top-toast" class="zoom-top-toast hidden" role="status" aria-live="polite"></div>
+            <div id="stage-zoom-content" class="stage-zoom-content"></div>
+            <div id="zoom-flash" class="zoom-flash hidden" aria-hidden="true"></div>
+          </div>
+
+          <!-- 開発モード用オーバーレイ -->
+          <div id="dev-overlay" class="dev-overlay hidden" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <!-- ステージ外ナビゲーション（片手親指操作バー・全ボタン >=44×44px） -->
+      <nav class="stage-nav" id="stage-nav" aria-label="視点切替">
+        <div id="nav-rooms" class="nav-rooms">
+          <button id="nav-left" class="nav-arrow left" type="button" aria-label="左の壁を見る">‹</button>
+          <div class="room-dots" id="room-dots" aria-hidden="true">
+            <span class="dot active" data-room="0"></span>
+            <span class="dot" data-room="1"></span>
+            <span class="dot" data-room="2"></span>
+          </div>
+          <button id="nav-right" class="nav-arrow right" type="button" aria-label="右の壁を見る">›</button>
+        </div>
+        <button id="stage-zoom-close-bar" class="zoom-back-bar" type="button" aria-label="引きの視点に戻る">‹ もどる</button>
+      </nav>
+
+      <!-- メッセージログ -->
+      <section class="message-box" aria-live="polite">
+        <p id="message-text">午後7時40分。豪華寝台列車『STELLA EXPRESS』の個室だ。まずは部屋を見渡してみよう。</p>
+      </section>
+
+      <!-- 4スロット インベントリ（背景透過 RGBA アイコン・全スロット >=44×44px 間隔 >=8px） -->
+      <section class="inventory-bar" aria-label="持ち物">
+        <div id="inventory-slots" class="inventory-slots"></div>
+      </section>
+    </main>
+
+    <!-- 開発モードパネル（?dev=1 かつ DEV トグル ON 時のみ表示） -->
+    <aside id="dev-panel" class="dev-panel hidden" aria-label="開発モードパネル">
+      <div class="dev-panel-head">
+        <span class="dev-title">DEV MODE — 画面タップでピン設置</span>
+        <div class="dev-head-actions">
+          <button id="dev-clear-pins" class="dev-mini-btn" type="button">ピン消去</button>
+          <button id="dev-copy-notes" class="dev-mini-btn primary" type="button">指示コピー</button>
+        </div>
+      </div>
+      <div id="dev-quick-actions" class="dev-quick-actions"></div>
+      <div id="dev-se-actions" class="dev-quick-actions"></div>
+      <div id="dev-pin-list" class="dev-pin-list">
+        <p class="dev-empty">気になる箇所をタップすると座標付きコメントを記録できます。</p>
+      </div>
+      <p id="dev-copy-feedback" class="dev-copy-feedback"></p>
+    </aside>
+
+    <!-- ========== クリア画面（../telemetry.js?v=2 完全対応） ========== -->
+    <section id="clear-screen" class="overlay-screen" aria-label="脱出成功画面">
+      <div class="cover-frame clear-cover">
+        <img class="cover-image clear-bg-img" src="assets/scene-c-day.webp?v=1" alt="" draggable="false" />
+        <div class="cover-vignette clear-vignette" aria-hidden="true"></div>
+        <div class="clear-content">
+          <p class="cover-time">WELCOME TO DINING CAR</p>
+          <h2 class="clear-title">食堂車への扉が開いた。</h2>
+          <p class="clear-story">
+            《金のチケット》を通すと真鍮の表示窓が緑に灯り、<br />
+            重厚な個室ドアのロックが静かに外れた。<br />
+            廊下の先から、グラスの触れ合う音と<br />
+            温かいコンソメの香りが漂ってくる——。
+          </p>
+          <div class="clear-stats">
+            <div class="stat-item">
+              <span class="stat-label">TIME</span>
+              <strong id="clear-time">00:00</strong>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-label">HINT</span>
+              <strong id="clear-hints">0</strong>
+            </div>
+          </div>
+          <div class="cover-actions">
+            <button id="btn-share" class="minimal-btn primary" type="button">結果をコピー</button>
+            <button id="btn-replay" class="minimal-btn" type="button">もう一度遊ぶ</button>
+          </div>
+          <p id="share-feedback" class="share-feedback"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 汎用モーダル（ヒント・アイテム詳細・メニュー） -->
+    <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 id="modal-title"></h3>
+          <button id="modal-close" class="modal-close-btn" type="button" aria-label="モーダルを閉じる">✕</button>
+        </div>
+        <div id="modal-body" class="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- スマホ横向きガード -->
+    <div id="landscape-guard" class="landscape-guard" aria-hidden="true">
+      <p>縦画面でプレイしてください</p>
+    </div>
+  </div>
+
+  <script src="sound.js?v=2"></script>
+  <script src="game.js?v=2"></script>
+  <script src="devmode.js?v=2"></script>
+  <script src="../telemetry.js?v=2"></script>
+</body>
+</html>
