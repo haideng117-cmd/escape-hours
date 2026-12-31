@@ -3,7 +3,7 @@
 (() => {
   "use strict";
 
-  const V = "?v=1";
+  const V = "?v=2";
   const SAVE_KEY = "eh_1940_save_v1";
   const SHARE_URL = "https://escape-hours.ellan-hub.workers.dev/1940/";
   const DARK_BLOCK_MSG = "暗くて手元がよく見えない。壁のスイッチで室内灯を点けよう。";
@@ -1182,7 +1182,7 @@
     if (!state.lightOn) {
       setMessage(DARK_BLOCK_MSG, true);
     } else if (!state.boxUnlocked) {
-      setMessage("マホガニーの飾り箱に、4つの真鍮シルエット枠が並んでいる。タップすると絵柄が変わる。");
+      setMessage("上蓋に楕円鏡の装飾が嵌め込まれた飾り箱だ。4つの枠には反転した向きの衣類が彫られている。");
     } else if (!state.crankTaken) {
       setMessage("深緑のベルベット張りの箱の中に『転換クランクハンドル』が収まっている。");
     } else {

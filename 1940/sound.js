@@ -11,7 +11,7 @@ const Sound = (() => {
   let bgPaused = false;
   let lastEnv = { room: 0, lightOn: true, cleared: false };
 
-  const V = "?v=1";
+  const V = "?v=2";
   const loops = {
     bgm:  { src: `assets/bgm.mp3${V}`,          audio: null, source: null, gain: null, timer: null, currentVol: 0 },
     hvac: { src: `assets/se/hvac_loop.mp3${V}`, audio: null, source: null, gain: null, timer: null, currentVol: 0 }

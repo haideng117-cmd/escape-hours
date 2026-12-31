@@ -278,7 +278,7 @@ html, body {
 /* 1) layer-props-grid.webp (640×520, 2×2 均等グリッド) */
 .prop-grid-cell {
   position: absolute;
-  background-image: url("assets/layers/layer-props-grid.webp?v=1");
+  background-image: url("assets/layers/layer-props-grid.webp?v=2");
   background-size: 200% 200%;
   background-repeat: no-repeat;
   pointer-events: none;
@@ -325,7 +325,7 @@ html, body {
 .cushion-cell {
   width: 100%;
   height: 100%;
-  background-image: url("assets/parts/cushions-sheet.webp?v=1");
+  background-image: url("assets/parts/cushions-sheet.webp?v=2");
   background-size: 400% 500%;
   background-repeat: no-repeat;
   transition: transform 0.14s ease, filter 0.14s ease;
@@ -339,7 +339,7 @@ html, body {
 /* 4) brass-parts-atlas.webp (900×600: メダリオン・3針コンパス・真鍮数字ドラム) */
 .brass-medallion {
   position: absolute;
-  background-image: url("assets/parts/brass-parts-atlas.webp?v=1");
+  background-image: url("assets/parts/brass-parts-atlas.webp?v=2");
   background-size: 450% 300%;
   background-repeat: no-repeat;
   pointer-events: none;
@@ -353,7 +353,7 @@ html, body {
   top: 39.271%;
   width: 17.50%;
   height: 13.125%;
-  background-image: url("assets/parts/brass-parts-atlas.webp?v=1");
+  background-image: url("assets/parts/brass-parts-atlas.webp?v=2");
   background-size: 375% 250%;
   background-repeat: no-repeat;
   transform-origin: 50% 50%;
@@ -365,7 +365,7 @@ html, body {
 
 .brass-digit-drum {
   position: absolute;
-  background-image: url("assets/parts/brass-parts-atlas.webp?v=1");
+  background-image: url("assets/parts/brass-parts-atlas.webp?v=2");
   background-size: 1000% 375%;
   background-repeat: no-repeat;
   pointer-events: none;
