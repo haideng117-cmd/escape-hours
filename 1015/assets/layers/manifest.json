@@ -1,0 +1,609 @@
+{
+  "source_4k": {
+    "w": 3504,
+    "h": 4672
+  },
+  "zooms": {
+    "zoom-fukuwarai": {
+      "scene": "scene-a",
+      "px": [
+        1892,
+        1356,
+        1404,
+        1872
+      ],
+      "pct": {
+        "x": 53.995,
+        "y": 29.024,
+        "w": 40.068,
+        "h": 40.068
+      }
+    },
+    "zoom-kagamimochi": {
+      "scene": "scene-a",
+      "px": [
+        140,
+        2200,
+        1542,
+        2056
+      ],
+      "pct": {
+        "x": 3.995,
+        "y": 47.089,
+        "w": 44.007,
+        "h": 44.007
+      }
+    },
+    "zoom-daruma": {
+      "scene": "scene-b",
+      "px": [
+        140,
+        780,
+        1740,
+        2320
+      ],
+      "pct": {
+        "x": 3.995,
+        "y": 16.695,
+        "w": 49.658,
+        "h": 49.658
+      }
+    },
+    "zoom-ema": {
+      "scene": "scene-b",
+      "px": [
+        1720,
+        1520,
+        1500,
+        2000
+      ],
+      "pct": {
+        "x": 49.087,
+        "y": 32.534,
+        "w": 42.808,
+        "h": 42.808
+      }
+    },
+    "zoom-kozuchi": {
+      "scene": "scene-b",
+      "px": [
+        524,
+        2820,
+        1140,
+        1520
+      ],
+      "pct": {
+        "x": 14.954,
+        "y": 60.36,
+        "w": 32.534,
+        "h": 32.534
+      }
+    },
+    "zoom-kiribako": {
+      "scene": "scene-b",
+      "px": [
+        1854,
+        2820,
+        1140,
+        1520
+      ],
+      "pct": {
+        "x": 52.911,
+        "y": 60.36,
+        "w": 32.534,
+        "h": 32.534
+      }
+    },
+    "zoom-omikuji": {
+      "scene": "scene-c",
+      "px": [
+        250,
+        2520,
+        1440,
+        1920
+      ],
+      "pct": {
+        "x": 7.135,
+        "y": 53.938,
+        "w": 41.096,
+        "h": 41.096
+      }
+    },
+    "zoom-musubi": {
+      "scene": "scene-c",
+      "px": [
+        280,
+        720,
+        1500,
+        2000
+      ],
+      "pct": {
+        "x": 7.991,
+        "y": 15.411,
+        "w": 42.808,
+        "h": 42.808
+      }
+    },
+    "zoom-mizuhiki": {
+      "scene": "scene-c",
+      "px": [
+        1720,
+        2352,
+        1740,
+        2320
+      ],
+      "pct": {
+        "x": 49.087,
+        "y": 50.342,
+        "w": 49.658,
+        "h": 49.658
+      }
+    },
+    "zoom-door": {
+      "scene": "scene-c",
+      "px": [
+        1860,
+        580,
+        1440,
+        1920
+      ],
+      "pct": {
+        "x": 53.082,
+        "y": 12.414,
+        "w": 41.096,
+        "h": 41.096
+      }
+    }
+  },
+  "layers": {
+    "layer-c-musubi-tied": {
+      "file": "assets/layers/layer-c-musubi-tied.webp",
+      "size": [
+        216,
+        960
+      ],
+      "scene_c": {
+        "x": 26.113,
+        "y": 20.312,
+        "w": 6.221,
+        "h": 20.741
+      },
+      "zoom_musubi": {
+        "x": 42.333,
+        "y": 11.45,
+        "w": 14.533,
+        "h": 48.45
+      }
+    },
+    "layer-a-kagami-open": {
+      "file": "assets/layers/layer-a-kagami-open.webp",
+      "size": [
+        610,
+        940
+      ],
+      "scene_a": {
+        "x": 26.826,
+        "y": 59.717,
+        "w": 17.409,
+        "h": 20.12
+      },
+      "zoom_kagamimochi": {
+        "x": 51.881,
+        "y": 28.696,
+        "w": 39.559,
+        "h": 45.72
+      }
+    },
+    "layer-a-nose": {
+      "file": "assets/layers/layer-a-nose.webp",
+      "size": [
+        272,
+        320
+      ],
+      "scene_a": {
+        "x": 70.548,
+        "y": 48.93,
+        "w": 7.763,
+        "h": 6.849
+      },
+      "zoom_fukuwarai": {
+        "x": 41.311,
+        "y": 49.679,
+        "w": 19.373,
+        "h": 17.094
+      }
+    },
+    "layer-b-daruma-eye-gold": {
+      "file": "assets/layers/layer-b-daruma-eye-gold.webp",
+      "size": [
+        180,
+        180
+      ],
+      "scene_b": {
+        "x": 25.457,
+        "y": 37.714,
+        "w": 5.137,
+        "h": 3.853
+      },
+      "zoom_daruma": {
+        "x": 43.218,
+        "y": 42.328,
+        "w": 10.345,
+        "h": 7.759
+      }
+    },
+    "layer-b-daruma-eye-black": {
+      "file": "assets/layers/layer-b-daruma-eye-black.webp",
+      "size": [
+        176,
+        176
+      ],
+      "scene_b": {
+        "x": 31.963,
+        "y": 37.671,
+        "w": 5.023,
+        "h": 3.767
+      },
+      "zoom_daruma": {
+        "x": 56.322,
+        "y": 42.241,
+        "w": 10.115,
+        "h": 7.586
+      }
+    },
+    "layer-b-daruma-zushi-open": {
+      "file": "assets/layers/layer-b-daruma-zushi-open.webp",
+      "size": [
+        920,
+        286
+      ],
+      "scene_b": {
+        "x": 17.979,
+        "y": 25.043,
+        "w": 26.256,
+        "h": 6.122
+      },
+      "zoom_daruma": {
+        "x": 28.161,
+        "y": 16.81,
+        "w": 52.874,
+        "h": 12.328
+      }
+    },
+    "layer-b-kozuchi-open": {
+      "file": "assets/layers/layer-b-kozuchi-open.webp",
+      "size": [
+        960,
+        812
+      ],
+      "scene_b": {
+        "x": 15.696,
+        "y": 62.179,
+        "w": 31.535,
+        "h": 20.013
+      },
+      "zoom_kozuchi": {
+        "x": 2.281,
+        "y": 5.592,
+        "w": 96.93,
+        "h": 61.513
+      }
+    },
+    "layer-b-kiribako-open": {
+      "file": "assets/layers/layer-b-kiribako-open.webp",
+      "size": [
+        960,
+        788
+      ],
+      "scene_b": {
+        "x": 53.225,
+        "y": 62.179,
+        "w": 31.535,
+        "h": 19.414
+      },
+      "zoom_kiribako": {
+        "x": 0.965,
+        "y": 5.592,
+        "w": 96.93,
+        "h": 59.671
+      }
+    },
+    "layer-c-omikuji-empty": {
+      "file": "assets/layers/layer-c-omikuji-empty.webp",
+      "size": [
+        820,
+        495
+      ],
+      "scene_c": {
+        "x": 15.554,
+        "y": 57.363,
+        "w": 23.402,
+        "h": 10.595
+      },
+      "zoom_omikuji": {
+        "x": 20.486,
+        "y": 8.333,
+        "w": 56.944,
+        "h": 25.781
+      }
+    },
+    "layer-c-yaku-open": {
+      "file": "assets/layers/layer-c-yaku-open.webp",
+      "size": [
+        810,
+        475
+      ],
+      "scene_c": {
+        "x": 18.836,
+        "y": 42.273,
+        "w": 23.116,
+        "h": 10.167
+      },
+      "zoom_musubi": {
+        "x": 25.333,
+        "y": 62.75,
+        "w": 54.0,
+        "h": 23.75
+      }
+    },
+    "layer-c-houno-open": {
+      "file": "assets/layers/layer-c-houno-open.webp",
+      "size": [
+        960,
+        772
+      ],
+      "scene_c": {
+        "x": 57.22,
+        "y": 78.66,
+        "w": 35.388,
+        "h": 21.34
+      },
+      "zoom_mizuhiki": {
+        "x": 16.379,
+        "y": 57.026,
+        "w": 71.264,
+        "h": 42.974
+      }
+    },
+    "layer-c-door-daikichi": {
+      "file": "assets/layers/layer-c-door-daikichi.webp",
+      "size": [
+        960,
+        785
+      ],
+      "scene_c": {
+        "x": 60.217,
+        "y": 23.759,
+        "w": 27.397,
+        "h": 16.802
+      },
+      "zoom_door": {
+        "x": 17.361,
+        "y": 27.604,
+        "w": 66.667,
+        "h": 40.885
+      }
+    },
+    "layer-a-ema-stand": {
+      "file": "assets/layers/layer-a-ema-stand.webp",
+      "size": [
+        641,
+        300
+      ],
+      "scene_a": {
+        "x": 7.563,
+        "y": 67.937,
+        "w": 18.293,
+        "h": 6.421
+      },
+      "zoom_kagamimochi": {
+        "x": 8.106,
+        "y": 47.374,
+        "w": 41.569,
+        "h": 14.591
+      }
+    },
+    "layer-ema-front": {
+      "file": "assets/layers/layer-ema-front.webp",
+      "size": [
+        662,
+        200
+      ],
+      "scene_b": {
+        "x": 53.893,
+        "y": 42.976,
+        "w": 32.8,
+        "h": 7.432
+      },
+      "zoom_ema": {
+        "x": 11.227,
+        "y": 24.392,
+        "w": 76.62,
+        "h": 17.361
+      }
+    }
+  },
+  "widgets": {
+    "kozuchi_dials": [
+      {
+        "scene_b": {
+          "x": 19.949,
+          "y": 82.47,
+          "w": 4.395,
+          "h": 3.296
+        },
+        "zoom_kozuchi": {
+          "x": 15.351,
+          "y": 67.961,
+          "w": 13.509,
+          "h": 10.132
+        }
+      },
+      {
+        "scene_b": {
+          "x": 25.828,
+          "y": 82.427,
+          "w": 4.395,
+          "h": 3.296
+        },
+        "zoom_kozuchi": {
+          "x": 33.421,
+          "y": 67.829,
+          "w": 13.509,
+          "h": 10.132
+        }
+      },
+      {
+        "scene_b": {
+          "x": 31.735,
+          "y": 82.47,
+          "w": 4.395,
+          "h": 3.296
+        },
+        "zoom_kozuchi": {
+          "x": 51.579,
+          "y": 67.961,
+          "w": 13.509,
+          "h": 10.132
+        }
+      },
+      {
+        "scene_b": {
+          "x": 37.614,
+          "y": 82.47,
+          "w": 4.395,
+          "h": 3.296
+        },
+        "zoom_kozuchi": {
+          "x": 69.649,
+          "y": 67.961,
+          "w": 13.509,
+          "h": 10.132
+        }
+      }
+    ],
+    "kiribako_dials": [
+      {
+        "scene_b": {
+          "x": 57.934,
+          "y": 83.091,
+          "w": 3.938,
+          "h": 4.024
+        },
+        "zoom_kiribako": {
+          "x": 15.439,
+          "y": 69.868,
+          "w": 12.105,
+          "h": 12.368
+        },
+        "radius_px": 2
+      },
+      {
+        "scene_b": {
+          "x": 64.098,
+          "y": 83.069,
+          "w": 3.91,
+          "h": 4.024
+        },
+        "zoom_kiribako": {
+          "x": 34.386,
+          "y": 69.803,
+          "w": 12.018,
+          "h": 12.368
+        },
+        "radius_px": 2
+      },
+      {
+        "scene_b": {
+          "x": 70.091,
+          "y": 83.069,
+          "w": 4.053,
+          "h": 4.045
+        },
+        "zoom_kiribako": {
+          "x": 52.807,
+          "y": 69.803,
+          "w": 12.456,
+          "h": 12.434
+        },
+        "radius_px": 2
+      },
+      {
+        "scene_b": {
+          "x": 76.313,
+          "y": 83.069,
+          "w": 3.967,
+          "h": 4.024
+        },
+        "zoom_kiribako": {
+          "x": 71.93,
+          "y": 69.803,
+          "w": 12.193,
+          "h": 12.368
+        },
+        "radius_px": 2
+      }
+    ],
+    "mizuhiki_rings": [
+      {
+        "scene_c": {
+          "x": 57.877,
+          "y": 71.554,
+          "w": 5.308,
+          "h": 2.119
+        },
+        "zoom_mizuhiki": {
+          "x": 17.701,
+          "y": 42.716,
+          "w": 10.69,
+          "h": 4.267
+        }
+      },
+      {
+        "scene_c": {
+          "x": 66.467,
+          "y": 71.554,
+          "w": 5.308,
+          "h": 2.119
+        },
+        "zoom_mizuhiki": {
+          "x": 35.0,
+          "y": 42.716,
+          "w": 10.69,
+          "h": 4.267
+        }
+      },
+      {
+        "scene_c": {
+          "x": 75.143,
+          "y": 71.554,
+          "w": 5.308,
+          "h": 2.119
+        },
+        "zoom_mizuhiki": {
+          "x": 52.471,
+          "y": 42.716,
+          "w": 10.69,
+          "h": 4.267
+        }
+      },
+      {
+        "scene_c": {
+          "x": 83.79,
+          "y": 71.554,
+          "w": 5.308,
+          "h": 2.119
+        },
+        "zoom_mizuhiki": {
+          "x": 69.885,
+          "y": 42.716,
+          "w": 10.69,
+          "h": 4.267
+        }
+      }
+    ],
+    "kozuchi_dial_layers": {
+      "arrow": "assets/layers/dial-arrow.webp"
+    }
+  }
+}

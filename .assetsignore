@@ -23,6 +23,7 @@ dashboard/*.py
 dashboard/*.json
 dashboard/__pycache__
 dashboard/ui-lab.html
+dashboard/mobile-review.html
 social
 **/design*.md
 **/asset-ledger.md

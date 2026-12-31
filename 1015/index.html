@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>AM 10:15 の開運おみくじ堂</title>
+  <meta name="description" content="元旦の午前10時15分、うっかり引いた『大凶』で閉まった無人の授与処から『特大《大吉》』に貼り替えて脱出する短編ブラウザ脱出ゲーム（4〜5分）。" />
+  <meta name="theme-color" content="#160f0c" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ESCAPE HOURS" />
+  <meta property="og:title" content="AM 10:15 の開運おみくじ堂" />
+  <meta property="og:description" content="元旦の午前10時15分、うっかり引いた『大凶』で閉まった無人の授与処から『特大《大吉》』に貼り替えて脱出する短編ブラウザ脱出ゲーム（4〜5分）。" />
+  <meta property="og:url" content="https://escape-hours.ellan-hub.workers.dev/1015/" />
+  <meta property="og:image" content="https://escape-hours.ellan-hub.workers.dev/1015/assets/ogp.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:alt" content="AM 10:15 の開運おみくじ堂 — 短編脱出ゲーム" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AM 10:15 の開運おみくじ堂" />
+  <meta name="twitter:description" content="元旦の午前10時15分、うっかり引いた『大凶』で閉まった無人の授与処から『特大《大吉》』に貼り替えて脱出する短編ブラウザ脱出ゲーム（4〜5分）。" />
+  <meta name="twitter:image" content="https://escape-hours.ellan-hub.workers.dev/1015/assets/ogp.jpg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- ========== タイトル画面（スマホ縦 3:4 フルアート） ========== -->
+    <section id="title-screen" class="overlay-screen active" aria-label="タイトル画面">
+      <div class="cover-frame">
+        <img class="cover-image title-bg-img" src="assets/title-bg.webp" alt="AM 10:15 の開運おみくじ堂" draggable="false" />
+        <div class="cover-vignette" aria-hidden="true"></div>
+        <button id="btn-title-mute" class="cover-mute-btn" type="button" aria-label="音声切替">音 ON</button>
+
+        <div class="cover-top">
+          <p class="cover-time">AM 10:15 &nbsp;·&nbsp; NEW YEAR PAVILION</p>
+          <h1 class="cover-title">AM 10:15 の<br />開運おみくじ堂</h1>
+        </div>
+
+        <div class="cover-bottom">
+          <p class="cover-lead">
+            元旦の朝、無人の授与処でうっかり引いた『大凶』。<br />
+            閉まった格子引き戸の掛け札を『大吉』に替えて、<br />
+            晴れやかな初詣の境内へ出よう。
+          </p>
+          <div class="cover-actions">
+            <button id="btn-start" class="minimal-btn primary" type="button">はじめる</button>
+            <button id="btn-continue" class="minimal-btn hidden" type="button">つづきから</button>
+          </div>
+          <p class="cover-footnote">4–5 MIN &nbsp;·&nbsp; AUTO SAVE</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== ゲーム本編（スマホ縦 3:4 最適化） ========== -->
+    <main id="game-screen" class="game-container" aria-label="ゲーム画面">
+      <header class="top-bar">
+        <div class="top-left">
+          <span class="room-index">10:15</span>
+          <span id="room-label" class="room-name">畳と床の間</span>
+        </div>
+        <div class="top-actions">
+          <span id="timer-display" class="timer-display">00:00</span>
+          <button id="btn-dev" class="hdr-btn dev-toggle-btn hidden" type="button" title="開発モード">DEV</button>
+          <button id="btn-hint" class="hdr-btn" type="button">ヒント</button>
+          <button id="btn-mute" class="hdr-btn" type="button" aria-label="音声切替">音 ON</button>
+          <button id="btn-menu" class="hdr-btn" type="button">メニュー</button>
+        </div>
+      </header>
+
+      <section class="stage-wrapper" id="stage-wrapper">
+        <div id="stage-frame" class="stage-frame">
+          <!-- 場面A：壁掛け福笑い額と床の間（操作箇所2つ → 完全透明ボタン） -->
+          <div id="scene-a" class="scene-layer active" role="region" aria-label="畳と床の間">
+            <img class="scene-img" src="assets/scene-a.webp" alt="壁掛け福笑い額と床の間" draggable="false" />
+            <img id="wide-layer-a-ema-stand" class="layer-img" src="assets/layers/layer-a-ema-stand.webp"
+              style="left:7.563%; top:67.937%; width:18.293%; height:6.421%;" alt="" draggable="false" />
+            <img id="wide-layer-a-kagami-open" class="layer-img hidden" src="assets/layers/layer-a-kagami-open.webp"
+              style="left:26.826%; top:59.717%; width:17.409%; height:20.120%;" alt="" draggable="false" />
+            <img id="wide-layer-a-nose" class="layer-img hidden" src="assets/layers/layer-a-nose.webp"
+              style="left:70.548%; top:48.930%; width:7.763%; height:6.849%;" alt="" draggable="false" />
+            <button class="hotspot" type="button" data-open="kagamimochi" data-dev-id="A1" data-dev-label="鏡餅と床の間"
+              style="left:6%; top:55%; width:40%; height:28%;" aria-label="鏡餅と床の間を見る"></button>
+            <button class="hotspot" type="button" data-open="fukuwarai" data-dev-id="A2" data-dev-label="壁掛け福笑い額"
+              style="left:55%; top:30%; width:38%; height:37%;" aria-label="壁掛け福笑い額を見る"></button>
+          </div>
+
+          <!-- 場面B：縁起物棚と開運大だるま（操作箇所4つ → 極細アンバーガイド） -->
+          <div id="scene-b" class="scene-layer" role="region" aria-label="だるま・絵馬">
+            <img class="scene-img" src="assets/scene-b.webp" alt="縁起物棚と開運大だるま" draggable="false" />
+            <img id="wide-layer-b-daruma-eye-gold" class="layer-img hidden" src="assets/layers/layer-b-daruma-eye-gold.webp"
+              style="left:25.457%; top:37.714%; width:5.137%; height:3.853%;" alt="" draggable="false" />
+            <img id="wide-layer-b-daruma-eye-black" class="layer-img hidden" src="assets/layers/layer-b-daruma-eye-black.webp"
+              style="left:31.963%; top:37.671%; width:5.023%; height:3.767%;" alt="" draggable="false" />
+            <img id="wide-layer-b-daruma-zushi-open" class="layer-img hidden" src="assets/layers/layer-b-daruma-zushi-open.webp"
+              style="left:17.979%; top:25.043%; width:26.256%; height:6.122%;" alt="" draggable="false" />
+            <img id="wide-layer-ema-front" class="layer-img hidden" src="assets/layers/layer-ema-front.webp"
+              style="left:53.893%; top:42.976%; width:32.800%; height:7.432%;" alt="" draggable="false" />
+            <img id="wide-layer-b-kozuchi-open" class="layer-img hidden" src="assets/layers/layer-b-kozuchi-open.webp"
+              style="left:15.696%; top:62.179%; width:31.535%; height:20.013%;" alt="" draggable="false" />
+            <img id="wide-layer-b-kiribako-open" class="layer-img hidden" src="assets/layers/layer-b-kiribako-open.webp"
+              style="left:53.225%; top:62.179%; width:31.535%; height:19.414%;" alt="" draggable="false" />
+
+            <!-- 引き図同期：小槌箱 4 連矢印 -->
+            <img id="wide-kozuchi-0" class="widget-arrow" src="assets/layers/dial-arrow.webp"
+              style="left:19.949%; top:82.470%; width:4.395%; height:3.296%;" alt="" draggable="false" />
+            <img id="wide-kozuchi-1" class="widget-arrow" src="assets/layers/dial-arrow.webp"
+              style="left:25.828%; top:82.427%; width:4.395%; height:3.296%;" alt="" draggable="false" />
+            <img id="wide-kozuchi-2" class="widget-arrow" src="assets/layers/dial-arrow.webp"
+              style="left:31.735%; top:82.470%; width:4.395%; height:3.296%;" alt="" draggable="false" />
+            <img id="wide-kozuchi-3" class="widget-arrow" src="assets/layers/dial-arrow.webp"
+              style="left:37.614%; top:82.470%; width:4.395%; height:3.296%;" alt="" draggable="false" />
+
+            <!-- 引き図同期：四桁桐箱 4 連数字 -->
+            <div id="wide-kiribako-0" class="widget-digit"
+              style="left:57.934%; top:83.091%; width:3.938%; height:4.024%;" aria-hidden="true"></div>
+            <div id="wide-kiribako-1" class="widget-digit"
+              style="left:64.098%; top:83.069%; width:3.910%; height:4.024%;" aria-hidden="true"></div>
+            <div id="wide-kiribako-2" class="widget-digit"
+              style="left:70.091%; top:83.069%; width:4.053%; height:4.045%;" aria-hidden="true"></div>
+            <div id="wide-kiribako-3" class="widget-digit"
+              style="left:76.313%; top:83.069%; width:3.967%; height:4.024%;" aria-hidden="true"></div>
+
+            <button class="hotspot guided" type="button" data-open="daruma" data-dev-id="B1" data-dev-label="開運大だるま"
+              style="left:10%; top:22%; width:39%; height:33%;" aria-label="開運大だるまを見る"></button>
+            <button class="hotspot guided" type="button" data-open="ema" data-dev-id="B2" data-dev-label="連絵馬掛け"
+              style="left:52%; top:37%; width:38%; height:18%;" aria-label="連絵馬掛けを見る"></button>
+            <button class="hotspot guided" type="button" data-open="kozuchi" data-dev-id="B3" data-dev-label="打ち出の小槌箱"
+              style="left:15%; top:71%; width:32%; height:19%;" aria-label="打ち出の小槌箱を見る"></button>
+            <button class="hotspot guided" type="button" data-open="kiribako" data-dev-id="B4" data-dev-label="四桁桐箱"
+              style="left:53%; top:71%; width:32%; height:19%;" aria-label="四桁桐箱を見る"></button>
+          </div>
+
+          <!-- 場面C：格子引き戸・おみくじ処・飾り水引（操作箇所4つ → 極細アンバーガイド） -->
+          <div id="scene-c" class="scene-layer" role="region" aria-label="引き戸・水引">
+            <img class="scene-img" src="assets/scene-c.webp" alt="格子引き戸・おみくじ処・飾り水引" draggable="false" />
+            <img id="wide-layer-c-omikuji-empty" class="layer-img hidden" src="assets/layers/layer-c-omikuji-empty.webp"
+              style="left:15.554%; top:57.363%; width:23.402%; height:10.595%;" alt="" draggable="false" />
+            <img id="wide-layer-c-musubi-tied" class="layer-img hidden" src="assets/layers/layer-c-musubi-tied.webp"
+              style="left:26.113%; top:20.312%; width:6.221%; height:20.741%;" alt="" draggable="false" />
+            <img id="wide-layer-c-yaku-open" class="layer-img hidden" src="assets/layers/layer-c-yaku-open.webp"
+              style="left:18.836%; top:42.273%; width:23.116%; height:10.167%;" alt="" draggable="false" />
+            <img id="wide-layer-c-houno-open" class="layer-img hidden" src="assets/layers/layer-c-houno-open.webp"
+              style="left:57.220%; top:78.660%; width:35.388%; height:21.340%;" alt="" draggable="false" />
+            <img id="wide-layer-c-door-daikichi" class="layer-img hidden" src="assets/layers/layer-c-door-daikichi.webp"
+              style="left:60.217%; top:23.759%; width:27.397%; height:16.802%;" alt="" draggable="false" />
+
+            <!-- 引き図同期：飾り水引 4 連縁起物回転輪 -->
+            <div id="wide-mizuhiki-0" class="widget-ring"
+              style="left:57.877%; top:71.554%; width:5.308%; height:2.119%;" aria-hidden="true"></div>
+            <div id="wide-mizuhiki-1" class="widget-ring"
+              style="left:66.467%; top:71.554%; width:5.308%; height:2.119%;" aria-hidden="true"></div>
+            <div id="wide-mizuhiki-2" class="widget-ring"
+              style="left:75.143%; top:71.554%; width:5.308%; height:2.119%;" aria-hidden="true"></div>
+            <div id="wide-mizuhiki-3" class="widget-ring"
+              style="left:83.790%; top:71.554%; width:5.308%; height:2.119%;" aria-hidden="true"></div>
+
+            <button class="hotspot guided" type="button" data-open="musubi" data-dev-id="C1" data-dev-label="おみくじ結び掛け"
+              style="left:11%; top:19%; width:35%; height:34%;" aria-label="おみくじ結び掛けを見る"></button>
+            <button class="hotspot guided" type="button" data-open="door" data-dev-id="C2" data-dev-label="格子引き戸の掛け札"
+              style="left:56%; top:20%; width:35%; height:24%;" aria-label="格子引き戸の掛け札を見る"></button>
+            <button class="hotspot guided" type="button" data-open="omikuji" data-dev-id="C3" data-dev-label="六角おみくじ筒"
+              style="left:13%; top:58%; width:29%; height:34%;" aria-label="六角おみくじ筒を見る"></button>
+            <button class="hotspot guided" type="button" data-open="mizuhiki" data-dev-id="C4" data-dev-label="飾り水引と奉納箱"
+              style="left:52%; top:51%; width:42%; height:47%;" aria-label="飾り水引と奉納箱を見る"></button>
+          </div>
+
+          <!-- ステージ内シームレス拡大ビュー（3:4 フル表示・ネタバレキャプションなし） -->
+          <div id="stage-zoom" class="stage-zoom hidden" aria-hidden="true" role="region" aria-label="拡大表示">
+            <div id="zoom-top-toast" class="zoom-top-toast hidden" role="status" aria-live="polite"></div>
+            <div id="stage-zoom-content" class="stage-zoom-content"></div>
+            <div id="zoom-flash" class="zoom-flash hidden" aria-hidden="true"></div>
+          </div>
+
+          <!-- 開発モード用オーバーレイ -->
+          <div id="dev-overlay" class="dev-overlay hidden" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <!-- ステージ外ナビゲーション（片手親指操作バー：3場面切替 / 拡大時は [もどる] バー） -->
+      <nav class="stage-nav" id="stage-nav" aria-label="場面の移動">
+        <div id="nav-scenes" class="nav-scenes">
+          <button type="button" class="nav-btn active" data-scene="A">畳・床の間</button>
+          <button type="button" class="nav-btn" data-scene="B">だるま・絵馬</button>
+          <button type="button" class="nav-btn" data-scene="C">引き戸・水引</button>
+        </div>
+        <div id="zoom-back-wrap" class="zoom-back-wrap">
+          <button id="stage-zoom-close-bar" class="zoom-back-bar" type="button" aria-label="もどる">‹ もどる</button>
+        </div>
+      </nav>
+
+      <!-- メッセージログ -->
+      <section class="message-box" aria-live="polite">
+        <p id="message-text">午前10時15分。『大凶』が出て格子戸が閉まってしまった。辺りを調べてみよう。</p>
+      </section>
+
+      <!-- インベントリ（4枠・背景透過 RGBA PNG アイコン） -->
+      <section class="inventory-bar" aria-label="持ち物">
+        <div id="inventory-slots" class="inventory-slots"></div>
+      </section>
+
+      <!-- 開発モードパネル -->
+      <aside id="dev-panel" class="dev-panel hidden" aria-label="開発モードパネル">
+        <div class="dev-panel-head">
+          <span class="dev-title">DEV MODE — クリックでピン設置</span>
+          <div class="dev-head-actions">
+            <button id="dev-clear-pins" class="dev-mini-btn" type="button">消去</button>
+            <button id="dev-copy-notes" class="dev-mini-btn primary" type="button">指示文コピー</button>
+          </div>
+        </div>
+        <div id="dev-quick-actions" class="dev-quick-actions"></div>
+        <div id="dev-se-actions" class="dev-quick-actions"></div>
+        <div id="dev-pin-list" class="dev-pin-list">
+          <p class="dev-empty">画面の気になる場所をクリックしてコメントを残せます。</p>
+        </div>
+        <p id="dev-copy-feedback" class="dev-copy-feedback"></p>
+      </aside>
+    </main>
+
+    <!-- ========== クリア画面 ========== -->
+    <section id="clear-screen" class="overlay-screen" aria-label="脱出成功画面">
+      <div class="cover-frame clear-cover">
+        <div class="clear-bg-clip" aria-hidden="true">
+          <div class="clear-bg-stage">
+            <img class="clear-bg-img" src="assets/zoom-door.webp" alt="" draggable="false" />
+            <img class="clear-daikichi-overlay" src="assets/layers/layer-c-door-daikichi.webp"
+              style="left:17.361%; top:27.604%; width:66.667%; height:40.885%;" alt="" draggable="false" />
+          </div>
+        </div>
+        <div class="cover-vignette clear-vignette" aria-hidden="true"></div>
+        <div class="clear-content">
+          <p class="cover-time">ESCAPED &nbsp;·&nbsp; AM 10:15</p>
+          <h2 class="clear-title">特大《大吉》開門！</h2>
+          <p class="clear-story">
+            『大凶』の掛け札を『特大《大吉》』へ貼り替えると、<br />
+            カタンと軽やかな音とともに格子引き戸が開いた。<br />
+            澄み渡る元旦の朝の空気を胸いっぱいに吸い込み、<br />
+            晴れやかな初詣の境内へ踏み出した——。
+          </p>
+          <div class="clear-stats">
+            <div class="stat-item">
+              <span class="stat-label">TIME</span>
+              <strong id="clear-time">00:00</strong>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-label">HINT</span>
+              <strong id="clear-hints">0</strong>
+            </div>
+          </div>
+          <div class="cover-actions">
+            <button id="btn-share" class="minimal-btn primary" type="button">結果をコピー</button>
+            <button id="btn-replay" class="minimal-btn" type="button">もう一度遊ぶ</button>
+            <a href="/" class="minimal-btn portal-link">ESCAPE HOURS 一覧へ</a>
+          </div>
+          <p id="share-feedback" class="share-feedback"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 汎用モーダル（ヒント・メニュー） -->
+    <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 id="modal-title"></h3>
+          <button id="modal-close" class="modal-close-btn" type="button" aria-label="閉じる">✕</button>
+        </div>
+        <div id="modal-body" class="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- スマホ横向きガード -->
+    <div id="landscape-guard" class="landscape-guard" aria-hidden="true">
+      <p>縦画面でプレイしてください</p>
+    </div>
+  </div>
+
+  <script src="sound.js"></script>
+  <script src="game.js"></script>
+  <script src="devmode.js"></script>
+  <script src="../telemetry.js?v=2"></script>
+</body>
+</html>
