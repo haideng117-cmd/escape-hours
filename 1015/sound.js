@@ -18,7 +18,7 @@ const Sound = (() => {
     tap:         { src: "assets/se/tap.mp3",         vol: 0.34 },
     move:        { src: "assets/se/tap.mp3",         vol: 0.18 },
     pickup:      { src: "assets/se/pickup.mp3",      vol: 0.56 },
-    dial:        { src: "assets/se/dial.mp3",        vol: 0.50 },
+    dial:        { src: "assets/se/dial.mp3?v=2",    vol: 0.50 },
     box_open:    { src: "assets/se/box_open.mp3",    vol: 0.64 },
     drawer_open: { src: "assets/se/drawer_open.mp3", vol: 0.62 },
     unlock:      { src: "assets/se/unlock.mp3",      vol: 0.72 },

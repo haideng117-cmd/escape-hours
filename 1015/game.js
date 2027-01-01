@@ -18,9 +18,9 @@
   const MIZU_SOLUTION = [1, 2, 3, 0];
 
   const SCENES = {
-    A: { id: "scene-a", name: "畳と床の間" },
-    B: { id: "scene-b", name: "だるま・絵馬" },
-    C: { id: "scene-c", name: "引き戸・水引" }
+    A: { id: "scene-a", code: "01", name: "畳と床の間" },
+    B: { id: "scene-b", code: "02", name: "だるま・絵馬" },
+    C: { id: "scene-c", code: "03", name: "引き戸・水引" }
   };
   const SCENE_ORDER = ["A", "B", "C"];
 
@@ -200,6 +200,7 @@
   const btnReplay = $("btn-replay");
   const shareFeedback = $("share-feedback");
 
+  const roomIndexEl = $("room-index");
   const roomLabel = $("room-label");
   const timerDisplay = $("timer-display");
   const messageBox = document.querySelector(".message-box");
@@ -207,9 +208,11 @@
   const invSlotsEl = $("inventory-slots");
   const stageWrapper = $("stage-wrapper");
   const stageNav = $("stage-nav");
+  const navLeft = $("nav-left");
+  const navRight = $("nav-right");
+  const roomDots = Array.from(document.querySelectorAll("#room-dots .dot"));
   const zoomBackWrap = $("zoom-back-wrap");
   const stageZoomCloseBar = $("stage-zoom-close-bar");
-  const navBtns = Array.from(document.querySelectorAll("#nav-scenes .nav-btn"));
 
   const stageZoom = $("stage-zoom");
   const stageZoomContent = $("stage-zoom-content");
@@ -601,8 +604,9 @@
       const el = $(SCENES[k].id);
       if (el) el.classList.toggle("active", k === sceneKey);
     });
+    if (roomIndexEl) roomIndexEl.textContent = SCENES[sceneKey].code;
     roomLabel.textContent = SCENES[sceneKey].name;
-    navBtns.forEach((b) => b.classList.toggle("active", b.dataset.scene === sceneKey));
+    roomDots.forEach((d) => d.classList.toggle("active", d.dataset.scene === sceneKey));
     if (withSound) Sound.move();
     Sound.updateEnvironment({ scene: sceneKey, cleared: state.cleared });
     scheduleSave();
@@ -1490,12 +1494,17 @@
     if (ev.target === modalBackdrop) closeModal();
   });
 
-  // 場面切替ボタン
-  navBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      if (activeZoom) closeZoom(false);
-      setScene(btn.dataset.scene, true);
-    });
+  // 左右の視点切替ボタン
+  navLeft.addEventListener("click", () => {
+    if (activeZoom) closeZoom(false);
+    const idx = SCENE_ORDER.indexOf(state.scene);
+    setScene(SCENE_ORDER[(idx + 2) % 3], true);
+  });
+
+  navRight.addEventListener("click", () => {
+    if (activeZoom) closeZoom(false);
+    const idx = SCENE_ORDER.indexOf(state.scene);
+    setScene(SCENE_ORDER[(idx + 1) % 3], true);
   });
 
   // 拡大復帰：[もどる] ボタン ＋ 下部バー左右余白 ＋ ステージ上下左右余白
