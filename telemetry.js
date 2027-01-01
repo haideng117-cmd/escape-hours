@@ -236,6 +236,7 @@
   }
 
   // Per-clear session state
+  let startRecordedForRun = false;
   let currentSession = {
     recordedForActive: false,
     playId: null,
@@ -246,6 +247,26 @@
     comment: "",
     isSkippedDev: false,
   };
+
+  async function sendStartRecord() {
+    if (isSkippedDevSession()) return;
+    const playerUid = getOrCreatePlayerUid();
+    if (!playerUid) return;
+    try {
+      await fetch("/api/plays/start", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          gameId: GAME_ID,
+          playerUid,
+          deviceType: detectClientDevice(),
+        }),
+        keepalive: true,
+      });
+    } catch {
+      // Fail silently
+    }
+  }
 
   async function sendPlayRecord(stats) {
     if (currentSession.isSkippedDev) return;
@@ -305,6 +326,41 @@
     }
   }
 
+  function tr(ja, en) {
+    if (window.EH_I18N && typeof window.EH_I18N.t === "function") {
+      return window.EH_I18N.t(ja, en);
+    }
+    return document.documentElement.lang === "en" ? en : ja;
+  }
+
+  function applyWidgetLanguage(box) {
+    if (!box) return;
+    const labelEl = box.querySelector(".eh-rate-label");
+    if (labelEl) labelEl.textContent = tr("今回の謎はいかがでしたか？", "How did you enjoy this escape?");
+    const groupEl = box.querySelector(".eh-rate-stars");
+    if (groupEl) groupEl.setAttribute("aria-label", tr("5段階評価", "5-star rating"));
+    box.querySelectorAll(".eh-star-btn").forEach((b) => {
+      const n = b.dataset.star;
+      b.setAttribute("aria-label", tr(`星${n}`, `${n} star${n === "1" ? "" : "s"}`));
+    });
+    const inputEl = box.querySelector("#eh-rate-input");
+    if (inputEl) {
+      const ph = tr("ひとこと感想（任意）", "Short comment (optional)");
+      inputEl.setAttribute("placeholder", ph);
+      inputEl.setAttribute("aria-label", ph);
+    }
+    const submitBtn = box.querySelector("#eh-rate-submit");
+    if (submitBtn) submitBtn.textContent = tr("送信", "Send");
+    const thanksMsgEl = box.querySelector("#eh-rate-thanks-msg");
+    if (thanksMsgEl) {
+      thanksMsgEl.textContent = currentSession.isSkippedDev
+        ? tr("送信確認OK（DEV集計除外）", "Preview sent (excluded in DEV)")
+        : tr("ご感想ありがとうございました", "Thank you for your feedback!");
+    }
+    const editBtn = box.querySelector("#eh-rate-edit");
+    if (editBtn) editBtn.textContent = tr("変更", "Edit");
+  }
+
   function buildWidget(clearScreen) {
     let box = clearScreen.querySelector("#eh-rate-box");
     if (box) return box;
@@ -315,13 +371,13 @@
     box.className = "eh-rate-box";
     box.innerHTML = `
       <div class="eh-rate-top" id="eh-rate-top">
-        <span class="eh-rate-label">今回の謎はいかがでしたか？</span>
-        <div class="eh-rate-stars" role="radiogroup" aria-label="5段階評価">
-          <button type="button" class="eh-star-btn" data-star="1" aria-label="星1">★</button>
-          <button type="button" class="eh-star-btn" data-star="2" aria-label="星2">★</button>
-          <button type="button" class="eh-star-btn" data-star="3" aria-label="星3">★</button>
-          <button type="button" class="eh-star-btn" data-star="4" aria-label="星4">★</button>
-          <button type="button" class="eh-star-btn" data-star="5" aria-label="星5">★</button>
+        <span class="eh-rate-label"></span>
+        <div class="eh-rate-stars" role="radiogroup">
+          <button type="button" class="eh-star-btn" data-star="1">★</button>
+          <button type="button" class="eh-star-btn" data-star="2">★</button>
+          <button type="button" class="eh-star-btn" data-star="3">★</button>
+          <button type="button" class="eh-star-btn" data-star="4">★</button>
+          <button type="button" class="eh-star-btn" data-star="5">★</button>
         </div>
       </div>
       <form class="eh-rate-form is-hidden" id="eh-rate-form">
@@ -332,17 +388,19 @@
           maxlength="160"
           enterkeyhint="send"
           autocomplete="off"
-          placeholder="ひとこと感想（任意）"
-          aria-label="ひとこと感想（任意）"
         />
-        <button type="submit" id="eh-rate-submit" class="eh-rate-submit">送信</button>
+        <button type="submit" id="eh-rate-submit" class="eh-rate-submit"></button>
       </form>
       <div class="eh-rate-thanks is-hidden" id="eh-rate-thanks" role="status" aria-live="polite">
         <span class="eh-rate-thanks-stars" id="eh-rate-thanks-stars"></span>
-        <span id="eh-rate-thanks-msg">ご感想ありがとうございました</span>
-        <button type="button" class="eh-rate-edit" id="eh-rate-edit">変更</button>
+        <span id="eh-rate-thanks-msg"></span>
+        <button type="button" class="eh-rate-edit" id="eh-rate-edit"></button>
       </div>
     `;
+    applyWidgetLanguage(box);
+    if (window.EH_I18N && typeof window.EH_I18N.onChange === "function") {
+      window.EH_I18N.onChange(() => applyWidgetLanguage(box));
+    }
 
     const actions = clearScreen.querySelector(".cover-actions");
     const content = clearScreen.querySelector(".clear-content") || clearScreen;
@@ -394,8 +452,8 @@
       const filled = "★".repeat(currentSession.rating) + "☆".repeat(5 - currentSession.rating);
       thanksStarsEl.textContent = filled;
       thanksMsgEl.textContent = currentSession.isSkippedDev
-        ? "送信確認OK（DEV集計除外）"
-        : "ご感想ありがとうございました";
+        ? tr("送信確認OK（DEV集計除外）", "Preview sent (excluded in DEV)")
+        : tr("ご感想ありがとうございました", "Thank you for your feedback!");
       topEl.classList.add("is-hidden");
       formEl.classList.add("is-hidden");
       thanksEl.classList.remove("is-hidden");
@@ -447,20 +505,35 @@
 
   function init() {
     const clearScreen = document.getElementById("clear-screen");
+    const titleScreen = document.getElementById("title-screen");
     if (!clearScreen) return;
     buildWidget(clearScreen);
 
     const check = () => {
-      const isActive = clearScreen.classList.contains("active");
-      if (isActive && !currentSession.recordedForActive) {
+      const isClearActive = clearScreen.classList.contains("active");
+      const isTitleActive = titleScreen ? titleScreen.classList.contains("active") : false;
+
+      if (!isTitleActive && !isClearActive) {
+        if (!startRecordedForRun) {
+          startRecordedForRun = true;
+          sendStartRecord();
+        }
+      } else if (isTitleActive) {
+        startRecordedForRun = false;
+      }
+
+      if (isClearActive && !currentSession.recordedForActive) {
         onClearScreenActivated(clearScreen);
-      } else if (!isActive && currentSession.recordedForActive) {
+      } else if (!isClearActive && currentSession.recordedForActive) {
         currentSession.recordedForActive = false;
       }
     };
 
     const obs = new MutationObserver(check);
     obs.observe(clearScreen, { attributes: true, attributeFilter: ["class"] });
+    if (titleScreen) {
+      obs.observe(titleScreen, { attributes: true, attributeFilter: ["class"] });
+    }
     check();
   }
 

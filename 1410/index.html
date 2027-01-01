@@ -21,7 +21,8 @@
   <meta name="twitter:title" content="PM 2:10 の地下閉架書庫" />
   <meta name="twitter:description" content="午後2時10分、移動書架に囲まれた地下閉架書庫からの短編脱出ゲーム（3〜5分）。" />
   <meta name="twitter:image" content="https://escape-hours.ellan-hub.workers.dev/1410/assets/ogp.jpg?v=1" />
-  <link rel="stylesheet" href="style.css?v=4" />
+  <link rel="stylesheet" href="style.css?v=5" />
+  <script src="../i18n.js?v=1"></script>
 </head>
 <body>
   <div id="app">
@@ -30,10 +31,14 @@
       <div class="cover-frame">
         <img class="cover-bg-img" src="assets/title-bg.webp" alt="PM 2:10 の地下閉架書庫" />
         <div class="cover-vignette"></div>
+        <div class="cover-top-actions">
+          <button id="btn-title-lang" class="cover-lang-btn" type="button" aria-label="Switch language">EN</button>
+          <button id="btn-title-mute" class="cover-mute-btn" type="button" aria-label="音声切替">🔊</button>
+        </div>
         <div class="cover-inner">
           <p class="cover-meta">14:10 &nbsp;·&nbsp; CLOSED STACKS</p>
-          <h1 class="cover-title">PM 2:10 の地下閉架書庫</h1>
-          <p class="cover-copy">
+          <h1 id="title-heading" class="cover-title">PM 2:10 の地下閉架書庫</h1>
+          <p id="title-lead" class="cover-copy">
             古い資料を探していた大学図書館の地下閉架書庫。<br />
             気づけば午後2時10分、閉架時間帯の自動施錠が下りていた。
           </p>
@@ -49,10 +54,13 @@
     <!-- メインゲーム画面 -->
     <section id="game-screen" class="screen">
       <header class="hud-header">
-        <span id="room-label" class="room-label">カード目録・作業台</span>
-        <div class="hud-right">
+        <div class="hud-left">
+          <span id="room-label" class="room-label">カード目録・作業台</span>
           <span id="timer-display" class="timer-display">00:00</span>
+        </div>
+        <div class="hud-right">
           <button id="btn-dev" class="icon-btn dev-btn hidden" type="button" title="開発モード">DEV</button>
+          <button id="btn-lang" class="icon-btn lang-btn" type="button" aria-label="Switch language">EN</button>
           <button id="btn-mute" class="icon-btn" type="button" title="音声切替" aria-label="音声切替">🔊</button>
           <button id="btn-hint" class="icon-btn" type="button">ヒント</button>
           <button id="btn-menu" class="icon-btn" type="button" aria-label="メニュー">···</button>
@@ -97,6 +105,7 @@
           <div id="stage-zoom" class="stage-zoom hidden" aria-hidden="true">
             <button id="stage-zoom-back" class="zoom-back-btn" type="button" aria-label="戻る">‹ 戻る</button>
             <div id="stage-zoom-content" class="stage-zoom-content"></div>
+            <div id="zoom-lang-note" class="zoom-lang-note hidden" aria-hidden="true"></div>
           </div>
         </div>
 
@@ -145,10 +154,13 @@
       <div class="cover-frame clear-cover">
         <img class="cover-bg-img clear-bg-img" src="assets/title-bg.webp" alt="" />
         <div class="cover-vignette clear-vignette"></div>
+        <div class="cover-top-actions">
+          <button id="btn-clear-lang" class="cover-lang-btn" type="button" aria-label="Switch language">EN</button>
+        </div>
         <div class="cover-inner clear-content">
           <p class="cover-meta">ESCAPED</p>
-          <h2 class="clear-title">重い防火扉が開いた。</h2>
-          <p class="clear-story">
+          <h2 id="clear-heading" class="clear-title">重い防火扉が開いた。</h2>
+          <p id="clear-story-text" class="clear-story">
             非常鍵を回して鉄扉を押し開けると、<br />
             階段の先に午後の柔らかな外光が差していた。<br />
             古い紙と湿り気の匂いを背に、閲覧室への石段を上った——。
@@ -187,8 +199,8 @@
   </div>
 
   <script src="sound.js?v=4"></script>
-  <script src="game.js?v=4"></script>
+  <script src="game.js?v=5"></script>
   <script src="devmode.js?v=2"></script>
-  <script src="../telemetry.js?v=2"></script>
+  <script src="../telemetry.js?v=4"></script>
 </body>
 </html>

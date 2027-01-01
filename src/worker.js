@@ -14,6 +14,7 @@
  */
 
 const MAX_BODY_BYTES = 4096;
+const MAX_STUDIO_BODY_BYTES = 131072;
 const MAX_COMMENT_CHARS = 200;
 const OUTLIER_MIN_SEC = 8;
 const OUTLIER_MAX_SEC = 3600;
@@ -137,9 +138,9 @@ function buildStudioCookie(token, maxAgeSec, isHttps) {
   return parts.join("; ");
 }
 
-async function readBoundedJson(request) {
+async function readBoundedJson(request, maxBytes = MAX_BODY_BYTES) {
   const contentLen = Number(request.headers.get("content-length") || "0");
-  if (contentLen > MAX_BODY_BYTES) {
+  if (contentLen > maxBytes) {
     throw new Error("Payload too large");
   }
   if (!request.body) {
@@ -152,7 +153,7 @@ async function readBoundedJson(request) {
     const { done, value } = await reader.read();
     if (done) break;
     total += value.byteLength;
-    if (total > MAX_BODY_BYTES) {
+    if (total > maxBytes) {
       await reader.cancel();
       throw new Error("Payload too large");
     }
@@ -370,6 +371,46 @@ async function handleRecordFeedback(request, env) {
   return jsonResponse({ ok: true });
 }
 
+async function handleRecordStart(request, env) {
+  let payload;
+  try {
+    payload = await readBoundedJson(request);
+  } catch {
+    return jsonResponse({ ok: false, error: "Invalid JSON payload" }, 400);
+  }
+
+  const gameId = typeof payload.gameId === "string" ? payload.gameId.trim() : "";
+  if (!GAME_ID_RE.test(gameId)) {
+    return jsonResponse({ ok: false, error: "Invalid gameId" }, 400);
+  }
+
+  const rawUid =
+    typeof payload.playerUid === "string" &&
+    payload.playerUid.length >= 8 &&
+    payload.playerUid.length <= 80
+      ? payload.playerUid.trim()
+      : "";
+  if (!rawUid) {
+    return jsonResponse({ ok: true, skipped: true });
+  }
+
+  const playerHash = (await sha256Hex(`eh-player:v1:${rawUid}`)).slice(0, 32);
+  const deviceType = detectDeviceType(request, payload.deviceType);
+
+  await env.DB.prepare(
+    `INSERT INTO play_starts (game_id, player_hash, start_count, device_type)
+     VALUES (?1, ?2, 1, ?3)
+     ON CONFLICT(game_id, player_hash) DO UPDATE SET
+       start_count = play_starts.start_count + 1,
+       device_type = excluded.device_type,
+       last_started_at = strftime('%Y-%m-%dT%H:%M:%SZ', 'now')`
+  )
+    .bind(gameId, playerHash, deviceType)
+    .run();
+
+  return jsonResponse({ ok: true }, 201);
+}
+
 // ============================================================================
 // STUDIO D1 LIVE AGGREGATION & OWNER AUTH
 // ============================================================================
@@ -381,28 +422,56 @@ function computeMedian(sortedNums) {
   return Math.round((sortedNums[mid - 1] + sortedNums[mid]) / 2);
 }
 
-function summarizeTelemetryGroup(items) {
+function summarizeTelemetryGroup(items, startItems = []) {
   const totalClears = items.length;
   const firstAll = [];
   const repeatAll = [];
   const validFirst = [];
+  const validAll = [];
   const outliers = [];
+  const clearKeys = new Set();
 
   for (const x of items) {
+    const isOut = Number(x.is_outlier || 0) !== 0;
+    if (!isOut) validAll.push(x);
+
+    const ph = typeof x.player_hash === "string" && x.player_hash.trim() ? x.player_hash.trim() : "";
+    if (ph) clearKeys.add(ph);
+    else if (Number(x.is_first_clear || 0) === 1) clearKeys.add(`anon:${x.id}`);
+
     if (Number(x.is_first_clear || 0) === 1) {
       firstAll.push(x);
-      if (Number(x.is_outlier || 0) === 0) validFirst.push(x);
+      if (!isOut) validFirst.push(x);
       else outliers.push(x);
     } else {
       repeatAll.push(x);
     }
   }
 
+  const startKeys = new Set();
+  let totalStarts = 0;
+  for (const s of startItems) {
+    const ph = typeof s.player_hash === "string" && s.player_hash.trim() ? s.player_hash.trim() : "";
+    if (ph) startKeys.add(ph);
+    totalStarts += Math.max(1, Number(s.start_count || 1));
+  }
+  const allPlayerKeys = new Set([...startKeys, ...clearKeys]);
+  const clearPlayers = clearKeys.size;
+  const startedPlayersRaw = startKeys.size;
+  const uniquePlayers = allPlayerKeys.size;
+  const clearRatePct = uniquePlayers > 0
+    ? Math.round((clearPlayers / uniquePlayers) * 1000) / 10
+    : null;
+
   const firstTimes = validFirst.map((x) => Number(x.elapsed_sec || 0)).sort((a, b) => a - b);
+  const allTimes = validAll.map((x) => Number(x.elapsed_sec || 0));
   const firstHints = validFirst.map((x) => Number(x.hints_used || 0));
 
   const avgFirstTimeSec = firstTimes.length
     ? Math.round(firstTimes.reduce((s, v) => s + v, 0) / firstTimes.length)
+    : null;
+  const avgAllTimeSec = allTimes.length
+    ? Math.round(allTimes.reduce((s, v) => s + v, 0) / allTimes.length)
     : null;
   const medianFirstTimeSec = computeMedian(firstTimes);
   const minFirstTimeSec = firstTimes.length ? firstTimes[0] : null;
@@ -440,12 +509,18 @@ function summarizeTelemetryGroup(items) {
     : null;
 
   return {
+    uniquePlayers,
+    clearPlayers,
+    startedPlayersRaw,
+    totalStarts,
+    clearRatePct,
     totalClears,
     firstClears: firstAll.length,
     validFirstClears: validFirst.length,
     outlierClears: outliers.length,
     repeatClears: repeatAll.length,
     avgFirstTimeSec,
+    avgAllTimeSec,
     medianFirstTimeSec,
     minFirstTimeSec,
     maxFirstTimeSec,
@@ -463,11 +538,24 @@ function summarizeTelemetryGroup(items) {
 async function queryLiveTelemetry(env) {
   const { results } = await env.DB.prepare(
     `SELECT id, game_id, elapsed_sec, hints_used, run_number,
-            is_first_clear, is_outlier, rating, comment, device_type, created_at, rated_at
+            is_first_clear, is_outlier, rating, comment, device_type, player_hash, created_at, rated_at
      FROM plays
      ORDER BY created_at DESC
      LIMIT 5000`
   ).all();
+
+  let startRows = [];
+  try {
+    const startRes = await env.DB.prepare(
+      `SELECT game_id, player_hash, start_count, device_type
+       FROM play_starts
+       LIMIT 20000`
+    ).all();
+    if (Array.isArray(startRes?.results)) startRows = startRes.results;
+  } catch {
+    // Graceful fallback before migration 0003 is applied
+    startRows = [];
+  }
 
   const rows = Array.isArray(results) ? results : [];
   const byGameRows = new Map();
@@ -478,17 +566,31 @@ async function queryLiveTelemetry(env) {
     byGameRows.get(gid).push(r);
   }
 
+  const byGameStarts = new Map();
+  for (const s of startRows) {
+    const gid = String(s.game_id || "").trim();
+    if (!gid) continue;
+    if (!byGameStarts.has(gid)) byGameStarts.set(gid, []);
+    byGameStarts.get(gid).push(s);
+  }
+
+  const allGameIds = new Set([...byGameRows.keys(), ...byGameStarts.keys()]);
   const games = {};
-  for (const gid of [...byGameRows.keys()].sort()) {
-    games[gid] = summarizeTelemetryGroup(byGameRows.get(gid));
+  for (const gid of [...allGameIds].sort()) {
+    games[gid] = summarizeTelemetryGroup(
+      byGameRows.get(gid) || [],
+      byGameStarts.get(gid) || []
+    );
   }
 
   const feedback = [];
   const recentPlays = [];
+  const perGamePlayCnt = new Map();
   for (const r of rows) {
+    const gid = String(r.game_id || "").trim();
     const item = {
       id: String(r.id || ""),
-      gameId: String(r.game_id || ""),
+      gameId: gid,
       elapsedSec: Number(r.elapsed_sec || 0),
       hintsUsed: Number(r.hints_used || 0),
       runNumber: Number(r.run_number || 1),
@@ -500,7 +602,11 @@ async function queryLiveTelemetry(env) {
       createdAt: String(r.created_at || ""),
       ratedAt: String(r.rated_at || ""),
     };
-    if (recentPlays.length < 120) recentPlays.push(item);
+    const gCnt = perGamePlayCnt.get(gid) || 0;
+    if (gCnt < 150 && recentPlays.length < 2000) {
+      recentPlays.push(item);
+      perGamePlayCnt.set(gid, gCnt + 1);
+    }
     if ((item.rating !== null || item.comment) && feedback.length < 200) {
       feedback.push(item);
     }
@@ -513,7 +619,7 @@ async function queryLiveTelemetry(env) {
   return {
     syncedAt: iso,
     source: "cloudflare-d1-live",
-    global: summarizeTelemetryGroup(rows),
+    global: summarizeTelemetryGroup(rows, startRows),
     games,
     feedback,
     recentPlays,
@@ -810,6 +916,49 @@ async function handleStudioApi(request, env, pathname) {
     return jsonResponse({ ok: true, telemetry });
   }
 
+  if (pathname === "/api/studio/ui-feedback" && request.method === "GET") {
+    const row = await env.DB.prepare(
+      "SELECT payload_json, updated_at FROM studio_ui_feedback WHERE id = 'active'"
+    ).first();
+    let pins = [];
+    if (row && row.payload_json) {
+      try {
+        const parsed = JSON.parse(row.payload_json);
+        if (Array.isArray(parsed)) pins = parsed;
+      } catch {
+        pins = [];
+      }
+    }
+    return jsonResponse({
+      ok: true,
+      pins,
+      updatedAt: (row && row.updated_at) || null,
+    });
+  }
+
+  if (pathname === "/api/studio/ui-feedback" && request.method === "POST") {
+    if (!isSameSiteOrigin(request)) return jsonResponse({ ok: false, error: "Forbidden origin" }, 403);
+    let payload;
+    try {
+      payload = await readBoundedJson(request, MAX_STUDIO_BODY_BYTES);
+    } catch {
+      return jsonResponse({ ok: false, error: "Invalid JSON" }, 400);
+    }
+    const pins = Array.isArray(payload.pins) ? payload.pins.slice(0, 200) : [];
+    const serialized = JSON.stringify(pins);
+    await env.DB.prepare(
+      `INSERT INTO studio_ui_feedback (id, payload_json, updated_at)
+       VALUES ('active', ?1, strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
+       ON CONFLICT(id) DO UPDATE SET
+         payload_json = excluded.payload_json,
+         updated_at = excluded.updated_at`
+    )
+      .bind(serialized)
+      .run();
+    console.log(JSON.stringify({ event: "studio_ui_feedback_saved", count: pins.length }));
+    return jsonResponse({ ok: true, pins });
+  }
+
   return jsonResponse({ ok: false, error: "Not found" }, 404);
 }
 
@@ -915,6 +1064,9 @@ export default {
       try {
         if (url.pathname === "/api/plays") {
           return await handleRecordPlay(request, env);
+        }
+        if (url.pathname === "/api/plays/start") {
+          return await handleRecordStart(request, env);
         }
         if (url.pathname === "/api/plays/feedback") {
           return await handleRecordFeedback(request, env);

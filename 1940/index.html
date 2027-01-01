@@ -21,7 +21,8 @@
   <meta name="twitter:title" content="PM 7:40 の寝台個室 — STELLA EXPRESS" />
   <meta name="twitter:description" content="午後7時40分、からくり箱のように変形する寝台個室から《金の食堂車チケット》を見つけ出す短編脱出ゲーム（3〜5分）。" />
   <meta name="twitter:image" content="https://escape-hours.ellan-hub.workers.dev/1940/assets/ogp.jpg?v=2" />
-  <link rel="stylesheet" href="style.css?v=4" />
+  <link rel="stylesheet" href="style.css?v=5" />
+  <script src="../i18n.js?v=1"></script>
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -30,15 +31,18 @@
       <div class="cover-frame">
         <img class="cover-image title-bg-img" src="assets/title-bg.webp?v=2" alt="PM 7:40 の寝台個室 — STELLA EXPRESS" draggable="false" />
         <div class="cover-vignette" aria-hidden="true"></div>
-        <button id="btn-title-mute" class="cover-mute-btn" type="button" aria-label="音声切替">音 ON</button>
+        <div class="cover-top-actions">
+          <button id="btn-title-lang" class="cover-lang-btn" type="button" aria-label="Switch language">EN</button>
+          <button id="btn-title-mute" class="cover-mute-btn" type="button" aria-label="音声切替">音 ON</button>
+        </div>
 
         <div class="cover-top">
           <p class="cover-time">PM 07:40 &nbsp;·&nbsp; STELLA EXPRESS</p>
-          <h1 class="cover-title">PM 7:40 の<br />寝台個室</h1>
+          <h1 id="title-heading" class="cover-title">PM 7:40 の<br />寝台個室</h1>
         </div>
 
         <div class="cover-bottom">
-          <p class="cover-lead">
+          <p id="title-lead" class="cover-lead">
             夜を駆ける豪華寝台列車『STELLA EXPRESS』。<br />
             木目と真鍮の個室には、ディナーへの招待状と<br />
             ある仕掛けが隠されていた。
@@ -64,6 +68,7 @@
         </div>
         <div class="top-actions">
           <button id="btn-dev" class="hud-btn dev-toggle-btn hidden" type="button" aria-label="開発モード">DEV</button>
+          <button id="btn-lang" class="hud-btn lang-btn" type="button" aria-label="Switch language">EN</button>
           <button id="btn-hint" class="hud-btn" type="button" aria-label="ヒントを見る">ヒント</button>
           <button id="btn-mute" class="hud-btn" type="button" aria-label="音声切替">音 ON</button>
           <button id="btn-menu" class="hud-btn" type="button" aria-label="メニューを開く">メニュー</button>
@@ -206,6 +211,7 @@
           <div id="stage-zoom" class="stage-zoom hidden" aria-hidden="true" role="region" aria-label="拡大表示">
             <div id="zoom-top-toast" class="zoom-top-toast hidden" role="status" aria-live="polite"></div>
             <div id="stage-zoom-content" class="stage-zoom-content"></div>
+            <div id="zoom-lang-note" class="zoom-lang-note hidden" aria-hidden="true"></div>
             <div id="zoom-flash" class="zoom-flash hidden" aria-hidden="true"></div>
           </div>
 
@@ -256,15 +262,18 @@
       <p id="dev-copy-feedback" class="dev-copy-feedback"></p>
     </aside>
 
-    <!-- ========== クリア画面（../telemetry.js?v=2 完全対応） ========== -->
+    <!-- ========== クリア画面（../telemetry.js?v=4 完全対応） ========== -->
     <section id="clear-screen" class="overlay-screen" aria-label="脱出成功画面">
       <div class="cover-frame clear-cover">
         <img class="cover-image clear-bg-img" src="assets/scene-c-day.webp?v=2" alt="" draggable="false" />
         <div class="cover-vignette clear-vignette" aria-hidden="true"></div>
+        <div class="cover-top-actions">
+          <button id="btn-clear-lang" class="cover-lang-btn" type="button" aria-label="Switch language">EN</button>
+        </div>
         <div class="clear-content">
           <p class="cover-time">WELCOME TO DINING CAR</p>
-          <h2 class="clear-title">食堂車への扉が開いた。</h2>
-          <p class="clear-story">
+          <h2 id="clear-heading" class="clear-title">食堂車への扉が開いた。</h2>
+          <p id="clear-story-text" class="clear-story">
             《金のチケット》を通すと真鍮の表示窓が緑に灯り、<br />
             重厚な個室ドアのロックが静かに外れた。<br />
             廊下の先から、グラスの触れ合う音と<br />
@@ -304,13 +313,13 @@
 
     <!-- スマホ横向きガード -->
     <div id="landscape-guard" class="landscape-guard" aria-hidden="true">
-      <p>縦画面でプレイしてください</p>
+      <p id="landscape-guard-text">縦画面でプレイしてください</p>
     </div>
   </div>
 
   <script src="sound.js?v=3"></script>
-  <script src="game.js?v=4"></script>
+  <script src="game.js?v=5"></script>
   <script src="devmode.js?v=3"></script>
-  <script src="../telemetry.js?v=2"></script>
+  <script src="../telemetry.js?v=4"></script>
 </body>
 </html>
