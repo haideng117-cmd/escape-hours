@@ -4,6 +4,7 @@
 
 ## 収録タイトル
 
+- **12:15**: [PM 12:15 の純喫茶](./1215/) — ステンドグラスの陽光が差す老舗純喫茶『琥珀』で、食品サンプル・ラテアート・ジュークボックス・サイフォン珈琲の謎を解き明かす短編脱出ゲーム（4〜5分）
 - **10:15**: [AM 10:15 の開運おみくじ堂](./1015/) — 初詣の無人おみくじ堂で『大凶』から《特大・大吉》へ大逆転して格子引き戸を開運解錠する短編脱出ゲーム（4〜5分）
 - **19:40**: [PM 7:40 の寝台個室](./1940/) — 夜行寝台特急『STELLA EXPRESS』の部屋丸ごと秘密箱から《金の食堂車チケット》を見つけ出す短編脱出ゲーム（3〜5分）
 - **21:25**: [PM 9:25 のイルミイベント](./2125/) — 特別点灯が始まらず出口を塞ぐ二人の手を離させる冬のイルミイベントからの短編脱出ゲーム（4〜5分）
@@ -34,6 +35,7 @@ python -m http.server 8765
 ## デプロイ（Cloudflare Workers / Pages）
 
 - 公開URL: https://escape-hours.ellan-hub.workers.dev/
+- 12:15（純喫茶）: https://escape-hours.ellan-hub.workers.dev/1215/
 - 10:15（開運おみくじ堂）: https://escape-hours.ellan-hub.workers.dev/1015/
 - 19:40（寝台個室）: https://escape-hours.ellan-hub.workers.dev/1940/
 - 21:25（イルミイベント）: https://escape-hours.ellan-hub.workers.dev/2125/

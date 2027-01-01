@@ -1,0 +1,1721 @@
+{
+  "parts": {
+    "a": {
+      "scene": "scene-a",
+      "baseSize": [
+        720,
+        960
+      ],
+      "masterSize": [
+        3504,
+        4672
+      ],
+      "layers": {
+        "layer-a-door-open": {
+          "file": "assets/layers/layer-a-door-open.webp",
+          "pixelSize": [
+            371,
+            960
+          ],
+          "left": 4.5,
+          "top": 18.5,
+          "width": 42.0,
+          "height": 81.5,
+          "style": "left:4.500%;top:18.500%;width:42.000%;height:81.500%;"
+        },
+        "layer-a-shelf-empty": {
+          "file": "assets/layers/layer-a-shelf-empty.webp",
+          "pixelSize": [
+            911,
+            795
+          ],
+          "left": 61.0,
+          "top": 59.0,
+          "width": 26.0,
+          "height": 17.0,
+          "style": "left:61.000%;top:59.000%;width:26.000%;height:17.000%;"
+        }
+      },
+      "zooms": {
+        "zoom-door": {
+          "file": "assets/zoom-door.webp",
+          "crop": {
+            "x0": 0.0,
+            "y0": 0.17,
+            "x1": 0.485,
+            "y1": 0.655
+          }
+        },
+        "zoom-showcase": {
+          "file": "assets/zoom-showcase.webp",
+          "crop": {
+            "x0": 0.49,
+            "y0": 0.115,
+            "x1": 0.97,
+            "y1": 0.595
+          }
+        },
+        "zoom-shelf": {
+          "file": "assets/zoom-shelf.webp",
+          "crop": {
+            "x0": 0.52,
+            "y0": 0.585,
+            "x1": 0.935,
+            "y1": 1.0
+          }
+        }
+      },
+      "zoomLayerOverlays": {
+        "zoom-door": {
+          "layer-a-door-open": {
+            "file": "assets/layers/layer-a-door-open.webp",
+            "left": 9.278,
+            "top": 3.093,
+            "width": 86.598,
+            "height": 168.041,
+            "style": "left:9.278%;top:3.093%;width:86.598%;height:168.041%;"
+          }
+        },
+        "zoom-shelf": {
+          "layer-a-shelf-empty": {
+            "file": "assets/layers/layer-a-shelf-empty.webp",
+            "left": 21.687,
+            "top": 1.205,
+            "width": 62.651,
+            "height": 40.964,
+            "style": "left:21.687%;top:1.205%;width:62.651%;height:40.964%;"
+          }
+        }
+      }
+    },
+    "b": {
+      "scene": "scene-b",
+      "assets": {
+        "scene-b": "assets/scene-b.webp",
+        "zoom-tray": "assets/zoom-tray.webp",
+        "zoom-latte-plain": "assets/zoom-latte-plain.webp",
+        "zoom-latte-stencil": "assets/zoom-latte-stencil.webp",
+        "zoom-latte-done": "assets/zoom-latte-done.webp",
+        "zoom-jukebox": "assets/zoom-jukebox.webp"
+      },
+      "scene_b_crops": {
+        "zoom-tray": {
+          "left": 2.0,
+          "top": 30.0,
+          "width": 48.0,
+          "height": 21.0
+        },
+        "zoom-latte": {
+          "left": 0.0,
+          "top": 64.0,
+          "width": 42.0,
+          "height": 31.0
+        },
+        "zoom-jukebox": {
+          "left": 53.0,
+          "top": 19.0,
+          "width": 43.0,
+          "height": 73.0
+        }
+      },
+      "layers": {
+        "layer-b-jukebox-open": {
+          "file": "assets/layers/layer-b-jukebox-open.webp",
+          "left": 62.5,
+          "top": 40.104,
+          "width": 24.861,
+          "height": 40.625,
+          "style": "left:62.500%;top:40.104%;width:24.861%;height:40.625%;"
+        },
+        "layer-b-juke-lamp-0": {
+          "file": "assets/layers/layer-b-juke-lamp-0.webp",
+          "left": 17.222,
+          "top": 25.0,
+          "width": 10.556,
+          "height": 10.104,
+          "style": "left:17.222%;top:25.000%;width:10.556%;height:10.104%;"
+        },
+        "layer-b-juke-lamp-1": {
+          "file": "assets/layers/layer-b-juke-lamp-1.webp",
+          "left": 45.278,
+          "top": 26.458,
+          "width": 9.444,
+          "height": 8.646,
+          "style": "left:45.278%;top:26.458%;width:9.444%;height:8.646%;"
+        },
+        "layer-b-juke-lamp-2": {
+          "file": "assets/layers/layer-b-juke-lamp-2.webp",
+          "left": 73.056,
+          "top": 25.0,
+          "width": 9.861,
+          "height": 10.104,
+          "style": "left:73.056%;top:25.000%;width:9.861%;height:10.104%;"
+        },
+        "layer-b-juke-zoom-open": {
+          "file": "assets/layers/layer-b-juke-zoom-open.webp",
+          "left": 24.722,
+          "top": 87.292,
+          "width": 53.333,
+          "height": 10.625,
+          "style": "left:24.722%;top:87.292%;width:53.333%;height:10.625%;"
+        }
+      },
+      "jukebox_buttons": [
+        {
+          "id": "0-0",
+          "col": 0,
+          "row": 0,
+          "rect": [
+            7.778,
+            42.812,
+            24.444,
+            9.375
+          ],
+          "left": 7.778,
+          "top": 42.812,
+          "width": 24.444,
+          "height": 9.375
+        },
+        {
+          "id": "1-0",
+          "col": 1,
+          "row": 0,
+          "rect": [
+            37.5,
+            42.812,
+            24.444,
+            9.375
+          ],
+          "left": 37.5,
+          "top": 42.812,
+          "width": 24.444,
+          "height": 9.375
+        },
+        {
+          "id": "2-0",
+          "col": 2,
+          "row": 0,
+          "rect": [
+            67.083,
+            42.812,
+            24.444,
+            9.375
+          ],
+          "left": 67.083,
+          "top": 42.812,
+          "width": 24.444,
+          "height": 9.375
+        },
+        {
+          "id": "0-1",
+          "col": 0,
+          "row": 1,
+          "rect": [
+            7.778,
+            54.062,
+            24.444,
+            9.375
+          ],
+          "left": 7.778,
+          "top": 54.062,
+          "width": 24.444,
+          "height": 9.375
+        },
+        {
+          "id": "1-1",
+          "col": 1,
+          "row": 1,
+          "rect": [
+            37.5,
+            54.062,
+            24.444,
+            9.375
+          ],
+          "left": 37.5,
+          "top": 54.062,
+          "width": 24.444,
+          "height": 9.375
+        },
+        {
+          "id": "2-1",
+          "col": 2,
+          "row": 1,
+          "rect": [
+            67.083,
+            54.062,
+            24.444,
+            9.375
+          ],
+          "left": 67.083,
+          "top": 54.062,
+          "width": 24.444,
+          "height": 9.375
+        },
+        {
+          "id": "0-2",
+          "col": 0,
+          "row": 2,
+          "rect": [
+            7.778,
+            65.417,
+            24.444,
+            9.375
+          ],
+          "left": 7.778,
+          "top": 65.417,
+          "width": 24.444,
+          "height": 9.375
+        },
+        {
+          "id": "1-2",
+          "col": 1,
+          "row": 2,
+          "rect": [
+            37.5,
+            65.417,
+            24.444,
+            9.375
+          ],
+          "left": 37.5,
+          "top": 65.417,
+          "width": 24.444,
+          "height": 9.375
+        },
+        {
+          "id": "2-2",
+          "col": 2,
+          "row": 2,
+          "rect": [
+            67.083,
+            65.417,
+            24.444,
+            9.375
+          ],
+          "left": 67.083,
+          "top": 65.417,
+          "width": 24.444,
+          "height": 9.375
+        },
+        {
+          "id": "0-3",
+          "col": 0,
+          "row": 3,
+          "rect": [
+            7.778,
+            76.667,
+            24.444,
+            9.375
+          ],
+          "left": 7.778,
+          "top": 76.667,
+          "width": 24.444,
+          "height": 9.375
+        },
+        {
+          "id": "1-3",
+          "col": 1,
+          "row": 3,
+          "rect": [
+            37.5,
+            76.667,
+            24.444,
+            9.375
+          ],
+          "left": 37.5,
+          "top": 76.667,
+          "width": 24.444,
+          "height": 9.375
+        },
+        {
+          "id": "2-3",
+          "col": 2,
+          "row": 3,
+          "rect": [
+            67.083,
+            76.667,
+            24.444,
+            9.375
+          ],
+          "left": 67.083,
+          "top": 76.667,
+          "width": 24.444,
+          "height": 9.375
+        }
+      ]
+    },
+    "c": {
+      "scene": "scene-c",
+      "master_size": [
+        3504,
+        4672
+      ],
+      "stage_size": [
+        720,
+        960
+      ],
+      "layers": {
+        "layer-c-cocoa": {
+          "file": "assets/layers/layer-c-cocoa.webp",
+          "px_box": [
+            2556,
+            3268,
+            3212,
+            3868
+          ],
+          "out_size": [
+            640,
+            585
+          ],
+          "left": 72.945,
+          "top": 69.949,
+          "width": 18.721,
+          "height": 12.842,
+          "style": "left:72.945%;top:69.949%;width:18.721%;height:12.842%;"
+        },
+        "layer-c-register-open": {
+          "file": "assets/layers/layer-c-register-open.webp",
+          "px_box": [
+            256,
+            2404,
+            1564,
+            4188
+          ],
+          "out_size": [
+            704,
+            960
+          ],
+          "left": 7.306,
+          "top": 51.455,
+          "width": 37.329,
+          "height": 38.185,
+          "style": "left:7.306%;top:51.455%;width:37.329%;height:38.185%;"
+        },
+        "layer-c-cupboard-open": {
+          "file": "assets/layers/layer-c-cupboard-open.webp",
+          "px_box": [
+            24,
+            916,
+            2280,
+            2176
+          ],
+          "out_size": [
+            960,
+            536
+          ],
+          "left": 0.685,
+          "top": 19.606,
+          "width": 64.384,
+          "height": 26.969,
+          "style": "left:0.685%;top:19.606%;width:64.384%;height:26.969%;"
+        },
+        "layer-c-siphon-cup": {
+          "file": "assets/layers/layer-c-siphon-cup.webp",
+          "px_box": [
+            2180,
+            3608,
+            2904,
+            4136
+          ],
+          "out_size": [
+            640,
+            467
+          ],
+          "left": 62.215,
+          "top": 77.226,
+          "width": 20.662,
+          "height": 11.301,
+          "style": "left:62.215%;top:77.226%;width:20.662%;height:11.301%;"
+        },
+        "layer-c-keybox-open": {
+          "file": "assets/layers/layer-c-keybox-open.webp",
+          "px_box": [
+            2460,
+            2036,
+            3468,
+            2500
+          ],
+          "out_size": [
+            960,
+            442
+          ],
+          "left": 70.205,
+          "top": 43.579,
+          "width": 28.767,
+          "height": 9.932,
+          "style": "left:70.205%;top:43.579%;width:28.767%;height:9.932%;"
+        }
+      },
+      "zooms": {
+        "zoom-register": {
+          "file": "assets/zoom-register.webp",
+          "crop_px": [
+            300,
+            2420,
+            1560,
+            4100
+          ],
+          "crop_pct": {
+            "left": 8.562,
+            "top": 51.798,
+            "width": 35.959,
+            "height": 35.959
+          }
+        },
+        "zoom-cupboard": {
+          "file": "assets/zoom-cupboard.webp",
+          "crop_px": [
+            250,
+            180,
+            2110,
+            2660
+          ],
+          "crop_pct": {
+            "left": 7.135,
+            "top": 3.853,
+            "width": 53.082,
+            "height": 53.082
+          }
+        },
+        "zoom-siphon": {
+          "file": "assets/zoom-siphon.webp",
+          "crop_px": [
+            1710,
+            2400,
+            3030,
+            4160
+          ],
+          "crop_pct": {
+            "left": 48.801,
+            "top": 51.37,
+            "width": 37.671,
+            "height": 37.671
+          }
+        },
+        "zoom-keybox": {
+          "file": "assets/zoom-keybox.webp",
+          "crop_px": [
+            2244,
+            950,
+            3444,
+            2550
+          ],
+          "crop_pct": {
+            "left": 64.041,
+            "top": 20.334,
+            "width": 34.247,
+            "height": 34.247
+          }
+        }
+      },
+      "zoom_layer_overlays": {
+        "zoom-register": {
+          "layer-c-register-open": {
+            "left": -3.492,
+            "top": -0.952,
+            "width": 103.81,
+            "height": 106.19,
+            "style": "left:-3.492%;top:-0.952%;width:103.810%;height:106.190%;"
+          }
+        },
+        "zoom-cupboard": {
+          "layer-c-cupboard-open": {
+            "left": -12.151,
+            "top": 29.677,
+            "width": 121.29,
+            "height": 50.806,
+            "style": "left:-12.151%;top:29.677%;width:121.290%;height:50.806%;"
+          }
+        },
+        "zoom-keybox": {
+          "layer-c-keybox-open": {
+            "left": 18.0,
+            "top": 67.875,
+            "width": 84.0,
+            "height": 29.0,
+            "style": "left:18.000%;top:67.875%;width:84.000%;height:29.000%;"
+          }
+        }
+      },
+      "register_windows": {
+        "scene_c": {
+          "windows": [
+            {
+              "index": 0,
+              "px": [
+                614,
+                2682,
+                806,
+                2764
+              ],
+              "left": 17.523,
+              "top": 57.406,
+              "width": 5.479,
+              "height": 1.755,
+              "cx": 20.263,
+              "cy": 58.283
+            },
+            {
+              "index": 1,
+              "px": [
+                842,
+                2682,
+                1034,
+                2764
+              ],
+              "left": 24.03,
+              "top": 57.406,
+              "width": 5.479,
+              "height": 1.755,
+              "cx": 26.769,
+              "cy": 58.283
+            },
+            {
+              "index": 2,
+              "px": [
+                1068,
+                2682,
+                1260,
+                2764
+              ],
+              "left": 30.479,
+              "top": 57.406,
+              "width": 5.479,
+              "height": 1.755,
+              "cx": 33.219,
+              "cy": 58.283
+            },
+            {
+              "index": 3,
+              "px": [
+                1296,
+                2682,
+                1488,
+                2764
+              ],
+              "left": 36.986,
+              "top": 57.406,
+              "width": 5.479,
+              "height": 1.755,
+              "cx": 39.726,
+              "cy": 58.283
+            }
+          ],
+          "center_pitches_pct": [
+            6.506,
+            6.45,
+            6.507
+          ],
+          "mean_pitch_pct": 6.488
+        },
+        "zoom_register": {
+          "windows": [
+            {
+              "left": 24.921,
+              "top": 15.595,
+              "width": 15.238,
+              "height": 4.881,
+              "style": "left:24.921%;top:15.595%;width:15.238%;height:4.881%;",
+              "index": 0,
+              "cx": 32.54,
+              "cy": 18.036
+            },
+            {
+              "left": 43.016,
+              "top": 15.595,
+              "width": 15.238,
+              "height": 4.881,
+              "style": "left:43.016%;top:15.595%;width:15.238%;height:4.881%;",
+              "index": 1,
+              "cx": 50.635,
+              "cy": 18.036
+            },
+            {
+              "left": 60.952,
+              "top": 15.595,
+              "width": 15.238,
+              "height": 4.881,
+              "style": "left:60.952%;top:15.595%;width:15.238%;height:4.881%;",
+              "index": 2,
+              "cx": 68.571,
+              "cy": 18.036
+            },
+            {
+              "left": 79.048,
+              "top": 15.595,
+              "width": 15.238,
+              "height": 4.881,
+              "style": "left:79.048%;top:15.595%;width:15.238%;height:4.881%;",
+              "index": 3,
+              "cx": 86.667,
+              "cy": 18.036
+            }
+          ],
+          "center_pitches_pct": [
+            18.095,
+            17.936,
+            18.096
+          ],
+          "mean_pitch_pct": 18.042,
+          "min_pitch_pct": 17.936
+        }
+      },
+      "keybox_meters": {
+        "scene_c": [
+          {
+            "index": 0,
+            "id": "TL_green",
+            "color": "green",
+            "answer_idx": 5,
+            "cx": 72.868,
+            "cy": 28.508,
+            "outer_diameter_w_pct": 10.959,
+            "outer_diameter_h_pct": 8.219,
+            "dial_diameter_w_pct": 6.735,
+            "dial_diameter_h_pct": 5.051
+          },
+          {
+            "index": 1,
+            "id": "TR_amber",
+            "color": "amber",
+            "answer_idx": 1,
+            "cx": 84.86,
+            "cy": 28.459,
+            "outer_diameter_w_pct": 10.959,
+            "outer_diameter_h_pct": 8.219,
+            "dial_diameter_w_pct": 6.735,
+            "dial_diameter_h_pct": 5.051
+          },
+          {
+            "index": 2,
+            "id": "BL_blue",
+            "color": "blue",
+            "answer_idx": 4,
+            "cx": 72.9,
+            "cy": 38.02,
+            "outer_diameter_w_pct": 10.959,
+            "outer_diameter_h_pct": 8.219,
+            "dial_diameter_w_pct": 6.735,
+            "dial_diameter_h_pct": 5.051
+          },
+          {
+            "index": 3,
+            "id": "BR_red",
+            "color": "red",
+            "answer_idx": 3,
+            "cx": 84.86,
+            "cy": 38.024,
+            "outer_diameter_w_pct": 10.959,
+            "outer_diameter_h_pct": 8.219,
+            "dial_diameter_w_pct": 6.735,
+            "dial_diameter_h_pct": 5.051
+          }
+        ],
+        "zoom_keybox": [
+          {
+            "index": 0,
+            "id": "TL_green",
+            "color": "green",
+            "answer_idx": 5,
+            "cx": 25.775,
+            "cy": 23.869,
+            "outer_diameter_w_pct": 32.0,
+            "outer_diameter_h_pct": 24.0,
+            "dial_diameter_w_pct": 19.667,
+            "dial_diameter_h_pct": 14.75
+          },
+          {
+            "index": 1,
+            "id": "TR_amber",
+            "color": "amber",
+            "answer_idx": 1,
+            "cx": 60.792,
+            "cy": 23.725,
+            "outer_diameter_w_pct": 32.0,
+            "outer_diameter_h_pct": 24.0,
+            "dial_diameter_w_pct": 19.667,
+            "dial_diameter_h_pct": 14.75
+          },
+          {
+            "index": 2,
+            "id": "BL_blue",
+            "color": "blue",
+            "answer_idx": 4,
+            "cx": 25.867,
+            "cy": 51.644,
+            "outer_diameter_w_pct": 32.0,
+            "outer_diameter_h_pct": 24.0,
+            "dial_diameter_w_pct": 19.667,
+            "dial_diameter_h_pct": 14.75
+          },
+          {
+            "index": 3,
+            "id": "BR_red",
+            "color": "red",
+            "answer_idx": 3,
+            "cx": 60.792,
+            "cy": 51.656,
+            "outer_diameter_w_pct": 32.0,
+            "outer_diameter_h_pct": 24.0,
+            "dial_diameter_w_pct": 19.667,
+            "dial_diameter_h_pct": 14.75
+          }
+        ]
+      }
+    },
+    "d": {
+      "part": "M3a-Part-D",
+      "api_calls_used": {
+        "1k_count": 3,
+        "masters": [
+          "/Users/anan/project/weekly-games/1215/_masters/1k/items-sheet-a.webp",
+          "/Users/anan/project/weekly-games/1215/_masters/1k/items-sheet-b.webp",
+          "/Users/anan/project/weekly-games/1215/_masters/1k/dial-digits-raw.webp"
+        ]
+      },
+      "assets": {
+        "item-stencil": {
+          "path": "/Users/anan/project/weekly-games/1215/assets/item-stencil.webp",
+          "size": [
+            320,
+            320
+          ],
+          "src_bbox": [
+            66,
+            113,
+            445,
+            427
+          ],
+          "content_size": [
+            256,
+            212
+          ],
+          "offset": [
+            32,
+            54
+          ]
+        },
+        "item-cocoa": {
+          "path": "/Users/anan/project/weekly-games/1215/assets/item-cocoa.webp",
+          "size": [
+            320,
+            320
+          ],
+          "src_bbox": [
+            134,
+            72,
+            380,
+            454
+          ],
+          "content_size": [
+            165,
+            256
+          ],
+          "offset": [
+            77,
+            32
+          ]
+        },
+        "item-cabinet-key": {
+          "path": "/Users/anan/project/weekly-games/1215/assets/item-cabinet-key.webp",
+          "size": [
+            320,
+            320
+          ],
+          "src_bbox": [
+            123,
+            137,
+            389,
+            392
+          ],
+          "content_size": [
+            256,
+            245
+          ],
+          "offset": [
+            32,
+            37
+          ]
+        },
+        "item-entrance-key": {
+          "path": "/Users/anan/project/weekly-games/1215/assets/item-entrance-key.webp",
+          "size": [
+            320,
+            320
+          ],
+          "src_bbox": [
+            73,
+            80,
+            437,
+            441
+          ],
+          "content_size": [
+            256,
+            254
+          ],
+          "offset": [
+            32,
+            33
+          ]
+        },
+        "item-cup-empty": {
+          "path": "/Users/anan/project/weekly-games/1215/assets/item-cup-empty.webp",
+          "size": [
+            320,
+            320
+          ],
+          "src_bbox": [
+            77,
+            103,
+            478,
+            419
+          ],
+          "content_size": [
+            256,
+            202
+          ],
+          "offset": [
+            32,
+            59
+          ]
+        },
+        "needle-brass": {
+          "path": "/Users/anan/project/weekly-games/1215/assets/layers/needle-brass.webp",
+          "size": [
+            256,
+            256
+          ],
+          "tip_xy": [
+            128.0,
+            24
+          ],
+          "tail_y": 180,
+          "pivot_xy": [
+            127.71,
+            127.5
+          ],
+          "pivot_offset_from_128": [
+            -0.29,
+            -0.5
+          ],
+          "cap_diameter_px": 27,
+          "tilt_corrected_deg": 0.011,
+          "preview_path": "/Users/anan/project/weekly-games/1215/_masters/decomp/preview-needle.webp",
+          "pivot_note": "CSS transform-origin: 50% 50% corresponds to pixel center (127.5, 127.5) in 0-indexed 256x256; verified <0.3px offset."
+        },
+        "dial-digits": {
+          "path": "/Users/anan/project/weekly-games/1215/assets/layers/dial-digits.webp",
+          "size": [
+            360,
+            900
+          ],
+          "grid": {
+            "cols": 2,
+            "rows": 5,
+            "cell_size": [
+              180,
+              180
+            ]
+          },
+          "bg_color_rgb": [
+            27,
+            24,
+            21
+          ],
+          "order": "0..9 left-to-right, top-to-bottom (col=v%2, row=floor(v/2))",
+          "cells": [
+            {
+              "digit": 0,
+              "col": 0,
+              "row": 0,
+              "cell_rect": [
+                0,
+                0,
+                180,
+                180
+              ],
+              "glyph_size_px": [
+                77.2,
+                128.0
+              ],
+              "glyph_center_in_cell": [
+                89.74,
+                90.15
+              ]
+            },
+            {
+              "digit": 1,
+              "col": 1,
+              "row": 0,
+              "cell_rect": [
+                180,
+                0,
+                360,
+                180
+              ],
+              "glyph_size_px": [
+                47.5,
+                128.0
+              ],
+              "glyph_center_in_cell": [
+                90.03,
+                90.28
+              ]
+            },
+            {
+              "digit": 2,
+              "col": 0,
+              "row": 1,
+              "cell_rect": [
+                0,
+                180,
+                180,
+                360
+              ],
+              "glyph_size_px": [
+                73.1,
+                128.0
+              ],
+              "glyph_center_in_cell": [
+                89.7,
+                90.17
+              ]
+            },
+            {
+              "digit": 3,
+              "col": 1,
+              "row": 1,
+              "cell_rect": [
+                180,
+                180,
+                360,
+                360
+              ],
+              "glyph_size_px": [
+                73.7,
+                128.0
+              ],
+              "glyph_center_in_cell": [
+                90.02,
+                90.17
+              ]
+            },
+            {
+              "digit": 4,
+              "col": 0,
+              "row": 2,
+              "cell_rect": [
+                0,
+                360,
+                180,
+                540
+              ],
+              "glyph_size_px": [
+                83.1,
+                128.0
+              ],
+              "glyph_center_in_cell": [
+                89.85,
+                90.28
+              ]
+            },
+            {
+              "digit": 5,
+              "col": 1,
+              "row": 2,
+              "cell_rect": [
+                180,
+                360,
+                360,
+                540
+              ],
+              "glyph_size_px": [
+                72.8,
+                128.0
+              ],
+              "glyph_center_in_cell": [
+                89.58,
+                90.2
+              ]
+            },
+            {
+              "digit": 6,
+              "col": 0,
+              "row": 3,
+              "cell_rect": [
+                0,
+                540,
+                180,
+                720
+              ],
+              "glyph_size_px": [
+                73.7,
+                128.0
+              ],
+              "glyph_center_in_cell": [
+                90.02,
+                90.17
+              ]
+            },
+            {
+              "digit": 7,
+              "col": 1,
+              "row": 3,
+              "cell_rect": [
+                180,
+                540,
+                360,
+                720
+              ],
+              "glyph_size_px": [
+                73.4,
+                128.0
+              ],
+              "glyph_center_in_cell": [
+                89.91,
+                90.2
+              ]
+            },
+            {
+              "digit": 8,
+              "col": 0,
+              "row": 4,
+              "cell_rect": [
+                0,
+                720,
+                180,
+                900
+              ],
+              "glyph_size_px": [
+                74.3,
+                128.0
+              ],
+              "glyph_center_in_cell": [
+                90.34,
+                90.17
+              ]
+            },
+            {
+              "digit": 9,
+              "col": 1,
+              "row": 4,
+              "cell_rect": [
+                180,
+                720,
+                360,
+                900
+              ],
+              "glyph_size_px": [
+                73.7,
+                128.0
+              ],
+              "glyph_center_in_cell": [
+                90.02,
+                90.17
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "b_jukebox_v2": {
+      "version": "jukebox-v2",
+      "base_image": "assets/zoom-jukebox.webp",
+      "resolution": [
+        720,
+        960
+      ],
+      "cols_x": [
+        8.056,
+        37.778,
+        67.292
+      ],
+      "btn_w": 24.444,
+      "rows_y": [
+        36.875,
+        48.125,
+        59.375,
+        70.625
+      ],
+      "btn_h": 9.375,
+      "row_gap": 1.875,
+      "zoom_layers": {
+        "layer-b-juke-lamp-0": {
+          "x": 16.528,
+          "y": 21.562,
+          "w": 11.111,
+          "h": 8.333
+        },
+        "layer-b-juke-lamp-1": {
+          "x": 43.472,
+          "y": 21.562,
+          "w": 11.111,
+          "h": 8.333
+        },
+        "layer-b-juke-lamp-2": {
+          "x": 72.361,
+          "y": 21.562,
+          "w": 11.111,
+          "h": 8.333
+        },
+        "layer-b-juke-zoom-open": {
+          "x": 35.0,
+          "y": 83.125,
+          "w": 30.972,
+          "h": 13.646
+        }
+      },
+      "claim_box": {
+        "x": 32.5,
+        "y": 81.25,
+        "w": 35.972,
+        "h": 17.396
+      }
+    },
+    "a_v3": {
+      "scene": "scene-a",
+      "version": "v3",
+      "baseSize": [
+        720,
+        960
+      ],
+      "masterSize": [
+        3504,
+        4672
+      ],
+      "transomStainedGlass": {
+        "orderLeftToRight": [
+          {
+            "pos": 1,
+            "shape": "circle",
+            "color": "blue",
+            "label": "丸型・サファイアブルー"
+          },
+          {
+            "pos": 2,
+            "shape": "arch",
+            "color": "green",
+            "label": "尖頭アーチ型・エメラルドグリーン"
+          },
+          {
+            "pos": 3,
+            "shape": "square",
+            "color": "red",
+            "label": "正方形・ルビーレッド"
+          },
+          {
+            "pos": 4,
+            "shape": "diamond",
+            "color": "amber",
+            "label": "ひし形・アンバー"
+          }
+        ],
+        "masterPixelBox": [
+          312,
+          394,
+          1452,
+          822
+        ]
+      },
+      "layers": {
+        "layer-a-door-open": {
+          "file": "assets/layers/layer-a-door-open.png",
+          "pixelSize": [
+            371,
+            960
+          ],
+          "left": 4.5,
+          "top": 18.5,
+          "width": 42.0,
+          "height": 81.5,
+          "style": "left:4.500%;top:18.500%;width:42.000%;height:81.500%;"
+        }
+      },
+      "zooms": {
+        "zoom-door": {
+          "file": "assets/zoom-door.png",
+          "crop": {
+            "x0": 0.0,
+            "y0": 0.065,
+            "x1": 0.492,
+            "y1": 0.557
+          }
+        }
+      },
+      "zoomLayerOverlays": {
+        "zoom-door": {
+          "layer-a-door-open": {
+            "file": "assets/layers/layer-a-door-open.png",
+            "left": 9.146,
+            "top": 24.39,
+            "width": 85.366,
+            "height": 165.65,
+            "style": "left:9.146%;top:24.390%;width:85.366%;height:165.650%;"
+          }
+        }
+      },
+      "recommendedHotspots": {
+        "zoom-door": {
+          "ZD1": {
+            "left": 75.61,
+            "top": 87.4,
+            "width": 12.6,
+            "height": 12.2,
+            "style": "left:75.61%;top:87.40%;width:12.60%;height:12.20%;"
+          }
+        }
+      }
+    },
+    "c_v3": {
+      "scene": "scene-c",
+      "version": "v3-plan-a",
+      "master_size": [
+        3504,
+        4672
+      ],
+      "stage_size": [
+        720,
+        960
+      ],
+      "coords_changed": {
+        "layer-c-cupboard-open": false,
+        "layer-c-siphon-cup": false,
+        "layer-c-keybox-open": false,
+        "layer-c-cocoa": false,
+        "layer-c-register-open": false,
+        "keybox_meters": false
+      },
+      "layers": {
+        "layer-c-cocoa": {
+          "file": "assets/layers/layer-c-cocoa.png",
+          "px_box": [
+            2556,
+            3268,
+            3212,
+            3868
+          ],
+          "out_size": [
+            640,
+            585
+          ],
+          "left": 72.945,
+          "top": 69.949,
+          "width": 18.721,
+          "height": 12.842,
+          "style": "left:72.945%;top:69.949%;width:18.721%;height:12.842%;"
+        },
+        "layer-c-register-open": {
+          "file": "assets/layers/layer-c-register-open.png",
+          "px_box": [
+            256,
+            2404,
+            1564,
+            4188
+          ],
+          "out_size": [
+            704,
+            960
+          ],
+          "left": 7.306,
+          "top": 51.455,
+          "width": 37.329,
+          "height": 38.185,
+          "style": "left:7.306%;top:51.455%;width:37.329%;height:38.185%;"
+        },
+        "layer-c-cupboard-open": {
+          "file": "assets/layers/layer-c-cupboard-open.png",
+          "px_box": [
+            24,
+            916,
+            2280,
+            2176
+          ],
+          "out_size": [
+            960,
+            536
+          ],
+          "left": 0.685,
+          "top": 19.606,
+          "width": 64.384,
+          "height": 26.969,
+          "style": "left:0.685%;top:19.606%;width:64.384%;height:26.969%;"
+        },
+        "layer-c-siphon-cup": {
+          "file": "assets/layers/layer-c-siphon-cup.png",
+          "px_box": [
+            2180,
+            3608,
+            2904,
+            4136
+          ],
+          "out_size": [
+            640,
+            467
+          ],
+          "left": 62.215,
+          "top": 77.226,
+          "width": 20.662,
+          "height": 11.301,
+          "style": "left:62.215%;top:77.226%;width:20.662%;height:11.301%;"
+        },
+        "layer-c-keybox-open": {
+          "file": "assets/layers/layer-c-keybox-open.png",
+          "px_box": [
+            2460,
+            2036,
+            3468,
+            2500
+          ],
+          "out_size": [
+            960,
+            442
+          ],
+          "left": 70.205,
+          "top": 43.579,
+          "width": 28.767,
+          "height": 9.932,
+          "style": "left:70.205%;top:43.579%;width:28.767%;height:9.932%;"
+        }
+      },
+      "zooms": {
+        "zoom-register": {
+          "file": "assets/zoom-register.png",
+          "crop_px": [
+            300,
+            2420,
+            1560,
+            4100
+          ],
+          "crop_pct": {
+            "left": 8.562,
+            "top": 51.798,
+            "width": 35.959,
+            "height": 35.959
+          }
+        },
+        "zoom-cupboard": {
+          "file": "assets/zoom-cupboard.png",
+          "crop_px": [
+            250,
+            180,
+            2110,
+            2660
+          ],
+          "crop_pct": {
+            "left": 7.135,
+            "top": 3.853,
+            "width": 53.082,
+            "height": 53.082
+          }
+        },
+        "zoom-siphon": {
+          "file": "assets/zoom-siphon.png",
+          "crop_px": [
+            1710,
+            2400,
+            3030,
+            4160
+          ],
+          "crop_pct": {
+            "left": 48.801,
+            "top": 51.37,
+            "width": 37.671,
+            "height": 37.671
+          }
+        },
+        "zoom-keybox": {
+          "file": "assets/zoom-keybox.png",
+          "crop_px": [
+            2244,
+            950,
+            3444,
+            2550
+          ],
+          "crop_pct": {
+            "left": 64.041,
+            "top": 20.334,
+            "width": 34.247,
+            "height": 34.247
+          }
+        }
+      },
+      "zoom_layer_overlays": {
+        "zoom-register": {
+          "layer-c-register-open": {
+            "left": -3.492,
+            "top": -0.952,
+            "width": 103.81,
+            "height": 106.19,
+            "style": "left:-3.492%;top:-0.952%;width:103.810%;height:106.190%;"
+          }
+        },
+        "zoom-cupboard": {
+          "layer-c-cupboard-open": {
+            "left": -12.151,
+            "top": 29.677,
+            "width": 121.29,
+            "height": 50.806,
+            "style": "left:-12.151%;top:29.677%;width:121.290%;height:50.806%;"
+          }
+        },
+        "zoom-keybox": {
+          "layer-c-keybox-open": {
+            "left": 18.0,
+            "top": 67.875,
+            "width": 84.0,
+            "height": 29.0,
+            "style": "left:18.000%;top:67.875%;width:84.000%;height:29.000%;"
+          }
+        }
+      },
+      "register_windows": {
+        "scene_c": {
+          "windows": [
+            {
+              "index": 0,
+              "px": [
+                614,
+                2682,
+                806,
+                2764
+              ],
+              "left": 17.523,
+              "top": 57.406,
+              "width": 5.479,
+              "height": 1.755,
+              "cx": 20.263,
+              "cy": 58.283
+            },
+            {
+              "index": 1,
+              "px": [
+                842,
+                2682,
+                1034,
+                2764
+              ],
+              "left": 24.03,
+              "top": 57.406,
+              "width": 5.479,
+              "height": 1.755,
+              "cx": 26.769,
+              "cy": 58.283
+            },
+            {
+              "index": 2,
+              "px": [
+                1068,
+                2682,
+                1260,
+                2764
+              ],
+              "left": 30.479,
+              "top": 57.406,
+              "width": 5.479,
+              "height": 1.755,
+              "cx": 33.219,
+              "cy": 58.283
+            },
+            {
+              "index": 3,
+              "px": [
+                1296,
+                2682,
+                1488,
+                2764
+              ],
+              "left": 36.986,
+              "top": 57.406,
+              "width": 5.479,
+              "height": 1.755,
+              "cx": 39.726,
+              "cy": 58.283
+            }
+          ],
+          "center_pitches_pct": [
+            6.506,
+            6.45,
+            6.507
+          ],
+          "mean_pitch_pct": 6.488
+        },
+        "zoom_register": {
+          "windows": [
+            {
+              "left": 24.921,
+              "top": 15.595,
+              "width": 15.238,
+              "height": 4.881,
+              "style": "left:24.921%;top:15.595%;width:15.238%;height:4.881%;",
+              "index": 0,
+              "cx": 32.54,
+              "cy": 18.036
+            },
+            {
+              "left": 43.016,
+              "top": 15.595,
+              "width": 15.238,
+              "height": 4.881,
+              "style": "left:43.016%;top:15.595%;width:15.238%;height:4.881%;",
+              "index": 1,
+              "cx": 50.635,
+              "cy": 18.036
+            },
+            {
+              "left": 60.952,
+              "top": 15.595,
+              "width": 15.238,
+              "height": 4.881,
+              "style": "left:60.952%;top:15.595%;width:15.238%;height:4.881%;",
+              "index": 2,
+              "cx": 68.571,
+              "cy": 18.036
+            },
+            {
+              "left": 79.048,
+              "top": 15.595,
+              "width": 15.238,
+              "height": 4.881,
+              "style": "left:79.048%;top:15.595%;width:15.238%;height:4.881%;",
+              "index": 3,
+              "cx": 86.667,
+              "cy": 18.036
+            }
+          ],
+          "center_pitches_pct": [
+            18.095,
+            17.936,
+            18.096
+          ],
+          "mean_pitch_pct": 18.042,
+          "min_pitch_pct": 17.936
+        }
+      },
+      "keybox_meters": {
+        "scene_c": [
+          {
+            "index": 0,
+            "id": "TL_arch",
+            "shape": "arch",
+            "linked_color": "green",
+            "answer_idx": 5,
+            "cx": 72.855,
+            "cy": 28.493,
+            "outer_diameter_w_pct": 10.959,
+            "outer_diameter_h_pct": 8.219,
+            "dial_diameter_w_pct": 6.735,
+            "dial_diameter_h_pct": 5.051
+          },
+          {
+            "index": 1,
+            "id": "TR_diamond",
+            "shape": "diamond",
+            "linked_color": "amber",
+            "answer_idx": 1,
+            "cx": 84.879,
+            "cy": 28.477,
+            "outer_diameter_w_pct": 10.959,
+            "outer_diameter_h_pct": 8.219,
+            "dial_diameter_w_pct": 6.735,
+            "dial_diameter_h_pct": 5.051
+          },
+          {
+            "index": 2,
+            "id": "BL_round",
+            "shape": "round",
+            "linked_color": "blue",
+            "answer_idx": 4,
+            "cx": 72.921,
+            "cy": 38.047,
+            "outer_diameter_w_pct": 10.959,
+            "outer_diameter_h_pct": 8.219,
+            "dial_diameter_w_pct": 6.735,
+            "dial_diameter_h_pct": 5.051
+          },
+          {
+            "index": 3,
+            "id": "BR_square",
+            "shape": "square",
+            "linked_color": "red",
+            "answer_idx": 3,
+            "cx": 84.907,
+            "cy": 38.058,
+            "outer_diameter_w_pct": 10.959,
+            "outer_diameter_h_pct": 8.219,
+            "dial_diameter_w_pct": 6.735,
+            "dial_diameter_h_pct": 5.051
+          }
+        ],
+        "zoom_keybox": [
+          {
+            "index": 0,
+            "id": "TL_arch",
+            "shape": "arch",
+            "linked_color": "green",
+            "answer_idx": 5,
+            "cx": 25.738,
+            "cy": 23.826,
+            "delta_from_v1_pct": [
+              -0.037,
+              -0.043
+            ],
+            "outer_diameter_w_pct": 32.0,
+            "outer_diameter_h_pct": 24.0,
+            "dial_diameter_w_pct": 19.667,
+            "dial_diameter_h_pct": 14.75
+          },
+          {
+            "index": 1,
+            "id": "TR_diamond",
+            "shape": "diamond",
+            "linked_color": "amber",
+            "answer_idx": 1,
+            "cx": 60.847,
+            "cy": 23.778,
+            "delta_from_v1_pct": [
+              0.055,
+              0.053
+            ],
+            "outer_diameter_w_pct": 32.0,
+            "outer_diameter_h_pct": 24.0,
+            "dial_diameter_w_pct": 19.667,
+            "dial_diameter_h_pct": 14.75
+          },
+          {
+            "index": 2,
+            "id": "BL_round",
+            "shape": "round",
+            "linked_color": "blue",
+            "answer_idx": 4,
+            "cx": 25.928,
+            "cy": 51.723,
+            "delta_from_v1_pct": [
+              0.061,
+              0.079
+            ],
+            "outer_diameter_w_pct": 32.0,
+            "outer_diameter_h_pct": 24.0,
+            "dial_diameter_w_pct": 19.667,
+            "dial_diameter_h_pct": 14.75
+          },
+          {
+            "index": 3,
+            "id": "BR_square",
+            "shape": "square",
+            "linked_color": "red",
+            "answer_idx": 3,
+            "cx": 60.927,
+            "cy": 51.753,
+            "delta_from_v1_pct": [
+              0.135,
+              0.097
+            ],
+            "outer_diameter_w_pct": 32.0,
+            "outer_diameter_h_pct": 24.0,
+            "dial_diameter_w_pct": 19.667,
+            "dial_diameter_h_pct": 14.75
+          }
+        ]
+      }
+    }
+  }
+}
