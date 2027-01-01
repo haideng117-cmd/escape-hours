@@ -11,7 +11,7 @@
   // 正解定数（M1-R v7 確定仕様・総当たり耐性 15,392 通り）
   // G2 小槌箱 8方向×4連：結び紙順 [眉→口→目→鼻] ＝ [↗(1), ↑(0), ←(6), ↘(3)]
   const FUKU_SOLUTION = [1, 0, 6, 3];
-  // G3 四桁桐箱 10進×4連：連絵馬 [4,2,7,9] × 印順 [一,三,二,四] → 4729
+  // G3 四桁桐箱 10進×4連：連絵馬 [4,2,7,9] × 下部赤丸数 [●,●●●,●●,●●●●] → 4729
   const KIRI_SOLUTION = [4, 7, 2, 9];
   // G5 飾り水引 6縁起物×4連：厨子木札 [翠■→紅●→白▲→金◆] → [亀(1), 鯛(2), 扇(3), 鶴(0)]
   const ENGIMONO_RING = ["tsuru", "kame", "tai", "ogi", "matsu", "ume"];
@@ -25,20 +25,55 @@
   const SCENE_ORDER = ["A", "B", "C"];
 
   const ITEM_META = {
-    kyo:      { name: "凶おみくじ",   img: "assets/item-kyo.webp" },
-    nose:     { name: "福笑いの鼻",   img: "assets/item-nose.webp" },
-    ema:      { name: "透かし絵馬",   img: "assets/item-ema.webp" },
-    kuroFude: { name: "黒墨の筆",     img: "assets/item-kuro-fude.webp" },
-    daidai:   { name: "葉付き橙",     img: "assets/item-daidai.webp" },
-    kinFude:  { name: "金墨の筆",     img: "assets/item-kin-fude.webp" },
-    daikichi: { name: "特大《大吉》", img: "assets/item-daikichi.webp" }
+    kyo: {
+      name: "凶おみくじ",
+      fullName: "凶のおみくじ紙",
+      img: "assets/item-kyo.webp",
+      desc: "『大凶』と書かれたおみくじ紙。境内の結び掛けに結んで悪運を納めよう。"
+    },
+    nose: {
+      name: "福笑いの鼻",
+      fullName: "福笑いの鼻パーツ",
+      img: "assets/item-nose.webp?v=2",
+      desc: "朱塗りの三角つまみ『▲』が付いた木製の鼻コマ。欠けた福笑い額の中央に収まりそうだ。"
+    },
+    ema: {
+      name: "透かし絵馬",
+      fullName: "透かし絵馬",
+      img: "assets/item-ema.webp",
+      desc: "赤い筆線の一部が透かし彫りになった横長の絵馬。別の絵馬に重ねられそうだ。"
+    },
+    kuroFude: {
+      name: "黒墨の筆",
+      fullName: "黒墨の筆",
+      img: "assets/item-kuro-fude.webp",
+      desc: "つややかな黒墨を含んだ小筆。だるまの目入れに使えそうだ。"
+    },
+    daidai: {
+      name: "葉付き橙",
+      fullName: "葉付き橙",
+      img: "assets/item-daidai.webp",
+      desc: "青々とした葉が付いた小ぶりの橙（だいだい）。床の間の鏡餅に供えられそうだ。"
+    },
+    kinFude: {
+      name: "金墨の筆",
+      fullName: "金墨の筆",
+      img: "assets/item-kin-fude.webp",
+      desc: "まばゆい金泥を含んだ小筆。だるまの目入れに使えそうだ。"
+    },
+    daikichi: {
+      name: "特大《大吉》",
+      fullName: "特大《大吉》木札",
+      img: "assets/item-daikichi.webp",
+      desc: "金文字で『大吉』と彫られた特大の木札。格子戸の『大凶』札と掛け替えられそうだ。"
+    }
   };
 
   // assets/layers/manifest.json の厳密 % 座標（拡大図用）
   const ZOOM_LAYERS = {
     "layer-a-ema-stand":         { src: "assets/layers/layer-a-ema-stand.webp",         rect: { x: 8.106,  y: 47.374, w: 41.569, h: 14.591 } },
     "layer-a-kagami-open":       { src: "assets/layers/layer-a-kagami-open.webp",       rect: { x: 51.881, y: 28.696, w: 39.559, h: 45.720 } },
-    "layer-a-nose":              { src: "assets/layers/layer-a-nose.webp",              rect: { x: 41.311, y: 49.679, w: 19.373, h: 17.094 } },
+    "layer-a-nose":              { src: "assets/layers/layer-a-nose.webp?v=2",              rect: { x: 41.880, y: 52.618, w: 24.858, h: 14.850 } },
     "layer-b-daruma-eye-gold":   { src: "assets/layers/layer-b-daruma-eye-gold.webp",   rect: { x: 43.218, y: 42.328, w: 10.345, h: 7.759  } },
     "layer-b-daruma-eye-black":  { src: "assets/layers/layer-b-daruma-eye-black.webp",  rect: { x: 56.322, y: 42.241, w: 10.115, h: 7.586  } },
     "layer-b-daruma-zushi-open": { src: "assets/layers/layer-b-daruma-zushi-open.webp", rect: { x: 28.161, y: 16.810, w: 52.874, h: 12.328 } },
@@ -77,9 +112,9 @@
   // 各拡大図のホットスポット定義（375×667・390×844 両方で >=44×44px・間隔 >=8px を数学保証）
   const ZOOM_CONFIGS = {
     fukuwarai: {
-      base: "assets/zoom-fukuwarai.webp",
+      base: "assets/zoom-fukuwarai.webp?v=2",
       layers: ["layer-a-nose"],
-      warm: ["assets/zoom-fukuwarai.webp", "assets/layers/layer-a-nose.webp"]
+      warm: ["assets/zoom-fukuwarai.webp?v=2", "assets/layers/layer-a-nose.webp?v=2"]
     },
     kagamimochi: {
       base: "assets/zoom-kagamimochi.webp",
@@ -87,19 +122,19 @@
       warm: ["assets/zoom-kagamimochi.webp", "assets/layers/layer-a-ema-stand.webp", "assets/layers/layer-a-kagami-open.webp"]
     },
     daruma: {
-      base: "assets/zoom-daruma.webp",
+      base: "assets/zoom-daruma.webp?v=2",
       layers: ["layer-b-daruma-eye-gold", "layer-b-daruma-eye-black", "layer-b-daruma-zushi-open"],
       warm: [
-        "assets/zoom-daruma.webp",
+        "assets/zoom-daruma.webp?v=2",
         "assets/layers/layer-b-daruma-eye-gold.webp",
         "assets/layers/layer-b-daruma-eye-black.webp",
         "assets/layers/layer-b-daruma-zushi-open.webp"
       ]
     },
     ema: {
-      base: "assets/zoom-ema.webp",
+      base: "assets/zoom-ema.webp?v=2",
       layers: ["layer-ema-front"],
-      warm: ["assets/zoom-ema.webp", "assets/layers/layer-ema-front.webp"]
+      warm: ["assets/zoom-ema.webp?v=2", "assets/layers/layer-ema-front.webp"]
     },
     kozuchi: {
       base: "assets/zoom-kozuchi.webp",
@@ -129,7 +164,11 @@
     door: {
       base: "assets/zoom-door.webp",
       layers: ["layer-c-door-daikichi"],
-      warm: ["assets/zoom-door.webp", "assets/layers/layer-c-door-daikichi.webp"]
+      warm: [
+        "assets/zoom-door.webp",
+        "assets/layers/layer-c-door-daikichi.webp",
+        "assets/layers/layer-c-door-opened.webp?v=2"
+      ]
     }
   };
 
@@ -163,11 +202,12 @@
       // G4 大だるま両目開眼
       darumaRightEyeBlack: false,
       darumaLeftEyeGold: false,
-      // G5 飾り水引 ＆ 6縁起物4連輪 ＆ 奉納箱 → 引き戸貼替
+      // G5 飾り水引 ＆ 6縁起物4連輪 ＆ 奉納箱 → 引き戸貼替 → 開門 → 脱出
       mizuRings: [0, 0, 0, 0],
       daikichiUnlocked: false,
       daikichiTaken: false,
-      daikichiPlaced: false
+      daikichiPlaced: false,
+      doorOpened: false
     };
   }
 
@@ -242,8 +282,10 @@
     cMusubiTied:      $("wide-layer-c-musubi-tied"),
     cYakuOpen:        $("wide-layer-c-yaku-open"),
     cHounoOpen:       $("wide-layer-c-houno-open"),
-    cDoorDaikichi:    $("wide-layer-c-door-daikichi")
+    cDoorDaikichi:    $("wide-layer-c-door-daikichi"),
+    cDoorOpened:      $("wide-layer-c-door-opened")
   };
+  const hsCDoor = $("hs-c-door");
 
   const wideKozuchiEls = [0, 1, 2, 3].map((i) => $(`wide-kozuchi-${i}`));
   const wideKiribakoEls = [0, 1, 2, 3].map((i) => $(`wide-kiribako-${i}`));
@@ -263,9 +305,9 @@
 
   function preloadTier1() {
     warmImages([
-      "assets/scene-a.webp",
-      "assets/scene-b.webp",
-      "assets/scene-c.webp",
+      "assets/scene-a.webp?v=2",
+      "assets/scene-b.webp?v=2",
+      "assets/scene-c.webp?v=2",
       "assets/layers/layer-a-ema-stand.webp",
       "assets/layers/dial-arrow.webp",
       "assets/layers/dial-digits.webp",
@@ -278,17 +320,17 @@
     bgPreloadStarted = true;
     const queue = [
       "assets/zoom-kagamimochi.webp",
-      "assets/zoom-fukuwarai.webp",
+      "assets/zoom-fukuwarai.webp?v=2",
       "assets/zoom-omikuji.webp",
       "assets/zoom-musubi.webp",
-      "assets/zoom-daruma.webp",
-      "assets/zoom-ema.webp",
+      "assets/zoom-daruma.webp?v=2",
+      "assets/zoom-ema.webp?v=2",
       "assets/zoom-kozuchi.webp",
       "assets/zoom-kiribako.webp",
       "assets/zoom-mizuhiki.webp",
       "assets/zoom-door.webp",
       "assets/layers/layer-a-kagami-open.webp",
-      "assets/layers/layer-a-nose.webp",
+      "assets/layers/layer-a-nose.webp?v=2",
       "assets/layers/layer-b-daruma-eye-gold.webp",
       "assets/layers/layer-b-daruma-eye-black.webp",
       "assets/layers/layer-b-daruma-zushi-open.webp",
@@ -300,8 +342,9 @@
       "assets/layers/layer-c-yaku-open.webp",
       "assets/layers/layer-c-houno-open.webp",
       "assets/layers/layer-c-door-daikichi.webp",
+      "assets/layers/layer-c-door-opened.webp?v=2",
       "assets/item-kyo.webp",
-      "assets/item-nose.webp",
+      "assets/item-nose.webp?v=2",
       "assets/item-ema.webp",
       "assets/item-kuro-fude.webp",
       "assets/item-daidai.webp",
@@ -331,7 +374,8 @@
       if (!Array.isArray(merged.kiriDials) || merged.kiriDials.length !== 4) merged.kiriDials = [0, 0, 0, 0];
       if (!Array.isArray(merged.mizuRings) || merged.mizuRings.length !== 4) merged.mizuRings = [0, 0, 0, 0];
       if (!SCENES[merged.scene]) merged.scene = "A";
-      if (merged.daikichiPlaced && !merged.cleared) merged.cleared = true;
+      merged.doorOpened = Boolean(merged.doorOpened);
+      if (merged.doorOpened && !merged.daikichiPlaced) merged.daikichiPlaced = true;
       return merged;
     } catch (_) {
       return null;
@@ -567,7 +611,19 @@
     wideLayers.cMusubiTied.classList.toggle("hidden", !state.omikujiTied);
     wideLayers.cYakuOpen.classList.toggle("hidden", !state.omikujiTied);
     wideLayers.cHounoOpen.classList.toggle("hidden", !state.daikichiUnlocked);
-    wideLayers.cDoorDaikichi.classList.toggle("hidden", !state.daikichiPlaced);
+    wideLayers.cDoorDaikichi.classList.toggle("hidden", !(state.daikichiPlaced && !state.doorOpened));
+    if (wideLayers.cDoorOpened) {
+      wideLayers.cDoorOpened.classList.toggle("hidden", !state.doorOpened);
+    }
+    if (hsCDoor) {
+      if (state.doorOpened) {
+        hsCDoor.setAttribute("aria-label", "開いた格子引き戸から外の境内へ出る");
+      } else if (state.daikichiPlaced) {
+        hsCDoor.setAttribute("aria-label", "鍵が外れた格子引き戸を開ける");
+      } else {
+        hsCDoor.setAttribute("aria-label", "格子引き戸の掛け札を見る");
+      }
+    }
 
     for (let i = 0; i < 4; i += 1) {
       syncKozuchiDialInPlace(i);
@@ -886,7 +942,11 @@
       h.rings.forEach((b) => b.classList.toggle("hidden", state.daikichiUnlocked));
       for (let i = 0; i < 4; i += 1) syncMizuhikiRingInPlace(i);
     } else if (activeZoom === "door" && h.offerDaikichi) {
-      h.offerDaikichi.classList.toggle("hidden", state.daikichiPlaced);
+      h.offerDaikichi.classList.toggle("hidden", state.doorOpened);
+      h.offerDaikichi.setAttribute(
+        "aria-label",
+        state.daikichiPlaced ? "鍵が外れた格子引き戸を開ける" : "大凶の掛け札を貼り替える"
+      );
     }
   }
 
@@ -1171,7 +1231,13 @@
       }
 
       case "offer-daikichi": {
-        if (state.daikichiPlaced) return;
+        if (state.doorOpened) return;
+        // Step 2: 大吉を飾ったあとの引き戸タップ → 戸を開く
+        if (state.daikichiPlaced) {
+          openShrineDoor();
+          return;
+        }
+        // Step 1: 特大《大吉》を飾る（自動クリア遷移しない）
         if (sel !== "daikichi") {
           Sound.doorLocked();
           showToast("大凶の札は固く掛かっている", "error");
@@ -1179,23 +1245,11 @@
         }
         consumeSelected();
         state.daikichiPlaced = true;
-        Sound.sealClack();
+        Sound.unlock();
         syncWideScenes();
         syncZoomState();
-        showToast("『特大《大吉》』に貼り替えた！", "success", 700);
-        flushSave();
-
-        if (doorSoundTimer) clearTimeout(doorSoundTimer);
-        doorSoundTimer = setTimeout(() => {
-          doorSoundTimer = null;
-          Sound.doorOpen();
-        }, 180);
-
-        if (clearTimer) clearTimeout(clearTimer);
-        clearTimer = setTimeout(() => {
-          clearTimer = null;
-          triggerClear();
-        }, 650);
+        showToast("『特大《大吉》』を飾った！カタンと格子戸の鍵が外れた。", "success", 2400);
+        scheduleSave();
         return;
       }
 
@@ -1204,7 +1258,18 @@
     }
   }
 
-  // ========== クリア処理 ==========
+  // ========== 3段階脱出：Step 2 開門 ＆ Step 3 クリア ==========
+  function openShrineDoor() {
+    if (!state.daikichiPlaced || state.doorOpened) return;
+    state.doorOpened = true;
+    Sound.doorOpen();
+    if (activeZoom) closeZoom(false);
+    if (state.scene !== "C") setScene("C", false);
+    syncWideScenes();
+    setMessage("格子引き戸が開いた！外の境内へ出よう。", true);
+    scheduleSave();
+  }
+
   function triggerClear() {
     state.cleared = true;
     stopTimer();
@@ -1258,9 +1323,9 @@
     }
     if (!state.kiriOpen) {
       return [
-        "連絵馬が重なって4つの赤い数字が浮かび上がりました。枠の上下にある『一・二・三・四』の印をよく見てみましょう。",
-        "連絵馬は左から『一(4)・三(2)・二(7)・四(9)』の順です。四桁桐箱の『一・二・三・四』の順に並べ替えましょう。",
-        "四桁桐箱の4つの数字を左から『4・7・2・9』に合わせましょう。"
+        "連絵馬が重なって4つの赤い数字が浮かび上がりました。それぞれの枠の下にある赤い丸（●）の数に注目してみましょう。",
+        "連絵馬の赤い丸の数は左から『●(4)・●●●(2)・●●(7)・●●●●(9)』です。四桁桐箱の丸の数（●→●●→●●●→●●●●）の順に並べ替えましょう。",
+        "丸の数1〜4の順に並べ替えて、四桁桐箱の4つの数字を左から『4・7・2・9』に合わせましょう。"
       ];
     }
     if (!state.daidaiPlaced) {
@@ -1282,14 +1347,78 @@
         "翠■→亀、紅●→鯛、白▲→扇、金◆→鶴です。4つの回転輪を左から『亀・鯛・扇・鶴』に合わせましょう。"
       ];
     }
+    if (!state.daikichiPlaced) {
+      return [
+        "『特大《大吉》』を手に入れました！『引き戸・水引』の右上にある格子引き戸の掛け札を見てみましょう。",
+        "『特大《大吉》』を選んだ状態で、『大凶』の掛け札をタップして掛け替えましょう！"
+      ];
+    }
+    if (!state.doorOpened) {
+      return [
+        "『特大《大吉》』を飾って格子引き戸の鍵が外れました。引き戸をタップして開けましょう。"
+      ];
+    }
     return [
-      "『特大《大吉》』を手に入れました！『引き戸・水引』の右上にある格子引き戸の掛け札を見てみましょう。",
-      "『特大《大吉》』を選んだ状態で、『大凶』の掛け札をタップして貼り替えましょう！"
+      "格子引き戸が開きました！開いた引き戸をタップして外の境内へ出ましょう！"
     ];
   }
 
   function closeModal() {
     modalBackdrop.classList.add("hidden");
+    notifyDev();
+  }
+
+  function inspectItem(itemId) {
+    const meta = ITEM_META[itemId];
+    if (!meta) return;
+
+    modalTitle.textContent = meta.fullName || meta.name;
+    modalBody.innerHTML = "";
+
+    const art = document.createElement("div");
+    art.className = "inspect-art";
+    const im = document.createElement("img");
+    im.src = meta.img;
+    im.alt = meta.fullName || meta.name;
+    im.draggable = false;
+    art.appendChild(im);
+    modalBody.appendChild(art);
+
+    const p = document.createElement("p");
+    p.style.margin = "0";
+    p.textContent = meta.desc || "";
+    modalBody.appendChild(p);
+
+    const actions = document.createElement("div");
+    actions.className = "modal-actions";
+
+    const keepBtn = document.createElement("button");
+    keepBtn.type = "button";
+    keepBtn.className = "minimal-btn primary";
+    keepBtn.textContent = "選択したまま閉じる";
+    keepBtn.addEventListener("click", () => {
+      Sound.tap();
+      closeModal();
+    });
+
+    const deselBtn = document.createElement("button");
+    deselBtn.type = "button";
+    deselBtn.className = "minimal-btn";
+    deselBtn.textContent = "選択解除";
+    deselBtn.addEventListener("click", () => {
+      Sound.tap();
+      state.selectedSlot = -1;
+      renderInventory();
+      setMessage("選択を解除した。", false);
+      scheduleSave();
+      closeModal();
+    });
+
+    actions.appendChild(keepBtn);
+    actions.appendChild(deselBtn);
+    modalBody.appendChild(actions);
+
+    modalBackdrop.classList.remove("hidden");
     notifyDev();
   }
 
@@ -1516,11 +1645,23 @@
     if (ev.target === stageWrapper && activeZoom) closeZoom(true);
   });
 
-  // 引き図ホットスポット → 拡大ビュー
+  // 引き図ホットスポット → 拡大ビュー（引き戸は開門/脱出の3段階対応）
   document.querySelectorAll(".hotspot[data-open]").forEach((btn) => {
     btn.addEventListener("click", () => {
+      const target = btn.dataset.open;
+      if (target === "door") {
+        if (state.doorOpened) {
+          Sound.doorOpen();
+          triggerClear();
+          return;
+        }
+        if (state.daikichiPlaced) {
+          openShrineDoor();
+          return;
+        }
+      }
       Sound.tap();
-      openZoom(btn.dataset.open);
+      openZoom(target);
     });
   });
 
@@ -1531,23 +1672,21 @@
     handleZoomAction(btn);
   });
 
-  // インベントリ選択切替
+  // インベントリ選択＆再タップで詳細確認モーダル
   invSlotsEl.addEventListener("click", (ev) => {
     const btn = ev.target.closest(".inv-slot");
     if (!btn || btn.disabled) return;
     const idx = Number(btn.dataset.slot);
+    const itemId = state.items[idx];
+    if (!itemId || !ITEM_META[itemId]) return;
+    Sound.tap();
     if (state.selectedSlot === idx) {
-      state.selectedSlot = -1;
-      setMessage("選択を解除した。", false);
+      inspectItem(itemId);
     } else {
       state.selectedSlot = idx;
-      const itemId = state.items[idx];
-      if (itemId && ITEM_META[itemId]) {
-        setMessage(`選択中：${ITEM_META[itemId].name}`, false);
-      }
+      renderInventory();
+      setMessage(`『${ITEM_META[itemId].fullName}』を選択中。もう一度タップで詳細確認。`, false);
     }
-    Sound.tap();
-    renderInventory();
     scheduleSave();
   });
 
@@ -1677,9 +1816,32 @@
         }
       },
       {
+        label: "大吉飾済(開門前)",
+        run() {
+          state.daikichiUnlocked = true;
+          state.daikichiTaken = true;
+          state.daikichiPlaced = true;
+          state.doorOpened = false;
+          closeZoom(false);
+          setScene("C", false);
+          syncWideScenes();
+        }
+      },
+      {
+        label: "開門済(脱出前)",
+        run() {
+          state.daikichiPlaced = true;
+          state.doorOpened = true;
+          closeZoom(false);
+          setScene("C", false);
+          syncWideScenes();
+        }
+      },
+      {
         label: "クリア画面",
         run() {
           state.daikichiPlaced = true;
+          state.doorOpened = true;
           syncWideScenes();
           triggerClear();
         }

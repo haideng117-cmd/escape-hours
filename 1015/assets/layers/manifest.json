@@ -197,20 +197,20 @@
     "layer-a-nose": {
       "file": "assets/layers/layer-a-nose.webp",
       "size": [
-        272,
-        320
+        349,
+        278
       ],
       "scene_a": {
-        "x": 70.548,
-        "y": 48.93,
-        "w": 7.763,
-        "h": 6.849
+        "x": 70.776,
+        "y": 50.107,
+        "w": 9.96,
+        "h": 5.95
       },
       "zoom_fukuwarai": {
-        "x": 41.311,
-        "y": 49.679,
-        "w": 19.373,
-        "h": 17.094
+        "x": 41.88,
+        "y": 52.618,
+        "w": 24.858,
+        "h": 14.85
       }
     },
     "layer-b-daruma-eye-gold": {
@@ -420,6 +420,26 @@
         "y": 24.392,
         "w": 76.62,
         "h": 17.361
+      }
+    },
+    "layer-c-door-opened": {
+      "file": "assets/layers/layer-c-door-opened.webp",
+      "source_png": "1015/assets/layers/layer-c-door-opened.webp",
+      "master_4k_size": [
+        1664,
+        3696
+      ],
+      "px_4k": [
+        1840,
+        668,
+        1664,
+        3696
+      ],
+      "scene_c": {
+        "x": 52.511,
+        "y": 14.298,
+        "w": 47.489,
+        "h": 79.11
       }
     }
   },

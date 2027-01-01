@@ -9,6 +9,9 @@
   const pinListEl = document.getElementById("dev-pin-list");
   const btnClearPins = document.getElementById("dev-clear-pins");
   const btnCopyNotes = document.getElementById("dev-copy-notes");
+  const btnToggleTools = document.getElementById("dev-toggle-tools");
+  const btnToggleDock = document.getElementById("dev-toggle-dock");
+  const toolsDrawer = document.getElementById("dev-tools-drawer");
   const feedbackEl = document.getElementById("dev-copy-feedback");
 
   if (!api || !api.available) {
@@ -137,7 +140,6 @@
   function renderPinList() {
     pinListEl.innerHTML = "";
     if (!pins.length) {
-      pinListEl.innerHTML = '<p class="dev-empty">画面の気になる場所をクリックしてコメントを残せます。</p>';
       return;
     }
     pins.forEach((p) => {
@@ -207,6 +209,21 @@
 
   floatBtn.addEventListener("click", toggleDev);
   if (btnDevHeader) btnDevHeader.addEventListener("click", toggleDev);
+
+  if (btnToggleTools && toolsDrawer) {
+    btnToggleTools.addEventListener("click", () => {
+      const open = toolsDrawer.classList.toggle("hidden") === false;
+      btnToggleTools.textContent = open ? "ツール ▴" : "ツール ▾";
+      btnToggleTools.setAttribute("aria-expanded", String(open));
+    });
+  }
+
+  if (btnToggleDock) {
+    btnToggleDock.addEventListener("click", () => {
+      const top = panel.classList.toggle("dock-top");
+      btnToggleDock.textContent = top ? "▼ 下へ" : "▲ 上へ";
+    });
+  }
 
   btnClearPins.addEventListener("click", () => {
     pins = [];

@@ -21,14 +21,14 @@
   <meta name="twitter:title" content="AM 10:15 の開運おみくじ堂" />
   <meta name="twitter:description" content="元旦の午前10時15分、うっかり引いた『大凶』で閉まった無人の授与処から『特大《大吉》』に貼り替えて脱出する短編ブラウザ脱出ゲーム（4〜5分）。" />
   <meta name="twitter:image" content="https://escape-hours.ellan-hub.workers.dev/1015/assets/ogp.jpg" />
-  <link rel="stylesheet" href="style.css?v=2" />
+  <link rel="stylesheet" href="style.css?v=4" />
 </head>
 <body>
   <div id="app" class="app-shell">
     <!-- ========== タイトル画面（スマホ縦 3:4 フルアート） ========== -->
     <section id="title-screen" class="overlay-screen active" aria-label="タイトル画面">
       <div class="cover-frame">
-        <img class="cover-image title-bg-img" src="assets/title-bg.webp" alt="AM 10:15 の開運おみくじ堂" draggable="false" />
+        <img class="cover-image title-bg-img" src="assets/title-bg.webp?v=2" alt="AM 10:15 の開運おみくじ堂" draggable="false" />
         <div class="cover-vignette" aria-hidden="true"></div>
         <button id="btn-title-mute" class="cover-mute-btn" type="button" aria-label="音声切替">音 ON</button>
 
@@ -74,13 +74,13 @@
         <div id="stage-frame" class="stage-frame">
           <!-- 場面A：壁掛け福笑い額と床の間（操作箇所2つ → 完全透明ボタン） -->
           <div id="scene-a" class="scene-layer active" role="region" aria-label="畳と床の間">
-            <img class="scene-img" src="assets/scene-a.webp" alt="壁掛け福笑い額と床の間" draggable="false" />
+            <img class="scene-img" src="assets/scene-a.webp?v=2" alt="壁掛け福笑い額と床の間" draggable="false" />
             <img id="wide-layer-a-ema-stand" class="layer-img" src="assets/layers/layer-a-ema-stand.webp"
               style="left:7.563%; top:67.937%; width:18.293%; height:6.421%;" alt="" draggable="false" />
             <img id="wide-layer-a-kagami-open" class="layer-img hidden" src="assets/layers/layer-a-kagami-open.webp"
               style="left:26.826%; top:59.717%; width:17.409%; height:20.120%;" alt="" draggable="false" />
-            <img id="wide-layer-a-nose" class="layer-img hidden" src="assets/layers/layer-a-nose.webp"
-              style="left:70.548%; top:48.930%; width:7.763%; height:6.849%;" alt="" draggable="false" />
+            <img id="wide-layer-a-nose" class="layer-img hidden" src="assets/layers/layer-a-nose.webp?v=2"
+              style="left:70.776%; top:50.107%; width:9.960%; height:5.950%;" alt="" draggable="false" />
             <button class="hotspot" type="button" data-open="kagamimochi" data-dev-id="A1" data-dev-label="鏡餅と床の間"
               style="left:6%; top:55%; width:40%; height:28%;" aria-label="鏡餅と床の間を見る"></button>
             <button class="hotspot" type="button" data-open="fukuwarai" data-dev-id="A2" data-dev-label="壁掛け福笑い額"
@@ -89,7 +89,7 @@
 
           <!-- 場面B：縁起物棚と開運大だるま（操作箇所4つ → 極細アンバーガイド） -->
           <div id="scene-b" class="scene-layer" role="region" aria-label="だるま・絵馬">
-            <img class="scene-img" src="assets/scene-b.webp" alt="縁起物棚と開運大だるま" draggable="false" />
+            <img class="scene-img" src="assets/scene-b.webp?v=2" alt="縁起物棚と開運大だるま" draggable="false" />
             <img id="wide-layer-b-daruma-eye-gold" class="layer-img hidden" src="assets/layers/layer-b-daruma-eye-gold.webp"
               style="left:25.457%; top:37.714%; width:5.137%; height:3.853%;" alt="" draggable="false" />
             <img id="wide-layer-b-daruma-eye-black" class="layer-img hidden" src="assets/layers/layer-b-daruma-eye-black.webp"
@@ -135,13 +135,15 @@
 
           <!-- 場面C：格子引き戸・おみくじ処・飾り水引（操作箇所4つ → 極細アンバーガイド） -->
           <div id="scene-c" class="scene-layer" role="region" aria-label="引き戸・水引">
-            <img class="scene-img" src="assets/scene-c.webp" alt="格子引き戸・おみくじ処・飾り水引" draggable="false" />
+            <img class="scene-img" src="assets/scene-c.webp?v=2" alt="格子引き戸・おみくじ処・飾り水引" draggable="false" />
             <img id="wide-layer-c-omikuji-empty" class="layer-img hidden" src="assets/layers/layer-c-omikuji-empty.webp"
               style="left:15.554%; top:57.363%; width:23.402%; height:10.595%;" alt="" draggable="false" />
             <img id="wide-layer-c-musubi-tied" class="layer-img hidden" src="assets/layers/layer-c-musubi-tied.webp"
               style="left:26.113%; top:20.312%; width:6.221%; height:20.741%;" alt="" draggable="false" />
             <img id="wide-layer-c-yaku-open" class="layer-img hidden" src="assets/layers/layer-c-yaku-open.webp"
               style="left:18.836%; top:42.273%; width:23.116%; height:10.167%;" alt="" draggable="false" />
+            <img id="wide-layer-c-door-opened" class="layer-img hidden" src="assets/layers/layer-c-door-opened.webp?v=2"
+              style="left:52.511%; top:14.298%; width:47.489%; height:79.110%;" alt="" draggable="false" />
             <img id="wide-layer-c-houno-open" class="layer-img hidden" src="assets/layers/layer-c-houno-open.webp"
               style="left:57.220%; top:78.660%; width:35.388%; height:21.340%;" alt="" draggable="false" />
             <img id="wide-layer-c-door-daikichi" class="layer-img hidden" src="assets/layers/layer-c-door-daikichi.webp"
@@ -159,7 +161,7 @@
 
             <button class="hotspot guided" type="button" data-open="musubi" data-dev-id="C1" data-dev-label="おみくじ結び掛け"
               style="left:11%; top:19%; width:35%; height:34%;" aria-label="おみくじ結び掛けを見る"></button>
-            <button class="hotspot guided" type="button" data-open="door" data-dev-id="C2" data-dev-label="格子引き戸の掛け札"
+            <button id="hs-c-door" class="hotspot guided" type="button" data-open="door" data-dev-id="C2" data-dev-label="格子引き戸の掛け札"
               style="left:56%; top:20%; width:35%; height:24%;" aria-label="格子引き戸の掛け札を見る"></button>
             <button class="hotspot guided" type="button" data-open="omikuji" data-dev-id="C3" data-dev-label="六角おみくじ筒"
               style="left:13%; top:58%; width:29%; height:34%;" aria-label="六角おみくじ筒を見る"></button>
@@ -205,20 +207,22 @@
         <div id="inventory-slots" class="inventory-slots"></div>
       </section>
 
-      <!-- 開発モードパネル -->
+      <!-- 開発モードパネル（初期折りたたみ・上下移動対応でステージ全面にピン設置可） -->
       <aside id="dev-panel" class="dev-panel hidden" aria-label="開発モードパネル">
         <div class="dev-panel-head">
-          <span class="dev-title">DEV MODE — クリックでピン設置</span>
+          <span class="dev-title">DEV ピン設置</span>
           <div class="dev-head-actions">
+            <button id="dev-toggle-dock" class="dev-mini-btn" type="button" aria-label="パネル位置切替">▲ 上へ</button>
+            <button id="dev-toggle-tools" class="dev-mini-btn" type="button" aria-expanded="false">ツール ▾</button>
             <button id="dev-clear-pins" class="dev-mini-btn" type="button">消去</button>
-            <button id="dev-copy-notes" class="dev-mini-btn primary" type="button">指示文コピー</button>
+            <button id="dev-copy-notes" class="dev-mini-btn primary" type="button">コピー</button>
           </div>
         </div>
-        <div id="dev-quick-actions" class="dev-quick-actions"></div>
-        <div id="dev-se-actions" class="dev-quick-actions"></div>
-        <div id="dev-pin-list" class="dev-pin-list">
-          <p class="dev-empty">画面の気になる場所をクリックしてコメントを残せます。</p>
+        <div id="dev-tools-drawer" class="dev-tools-drawer hidden">
+          <div id="dev-quick-actions" class="dev-quick-actions"></div>
+          <div id="dev-se-actions" class="dev-quick-actions"></div>
         </div>
+        <div id="dev-pin-list" class="dev-pin-list"></div>
         <p id="dev-copy-feedback" class="dev-copy-feedback"></p>
       </aside>
     </main>
@@ -281,9 +285,9 @@
     </div>
   </div>
 
-  <script src="sound.js?v=2"></script>
-  <script src="game.js?v=2"></script>
-  <script src="devmode.js?v=2"></script>
+  <script src="sound.js?v=3"></script>
+  <script src="game.js?v=3"></script>
+  <script src="devmode.js?v=4"></script>
   <script src="../telemetry.js?v=2"></script>
 </body>
 </html>
