@@ -81,7 +81,7 @@
     "layer-b-kozuchi-open":      { src: "assets/layers/layer-b-kozuchi-open.webp",      rect: { x: 2.281,  y: 5.592,  w: 96.930, h: 61.513 } },
     "layer-b-kiribako-open":     { src: "assets/layers/layer-b-kiribako-open.webp",     rect: { x: 0.965,  y: 5.592,  w: 96.930, h: 59.671 } },
     "layer-c-omikuji-empty":     { src: "assets/layers/layer-c-omikuji-empty.webp",     rect: { x: 20.486, y: 8.333,  w: 56.944, h: 25.781 } },
-    "layer-c-musubi-tied":       { src: "assets/layers/layer-c-musubi-tied.webp",       rect: { x: 42.333, y: 11.450, w: 14.533, h: 48.450 } },
+    "layer-c-musubi-tied":       { src: "assets/layers/layer-c-musubi-tied.webp?v=3",       rect: { x: 42.333, y: 11.450, w: 14.533, h: 48.450 } },
     "layer-c-yaku-open":         { src: "assets/layers/layer-c-yaku-open.webp",         rect: { x: 25.333, y: 62.750, w: 54.000, h: 23.750 } },
     "layer-c-houno-open":        { src: "assets/layers/layer-c-houno-open.webp",        rect: { x: 16.379, y: 57.026, w: 71.264, h: 42.974 } },
     "layer-c-door-daikichi":     { src: "assets/layers/layer-c-door-daikichi.webp",     rect: { x: 17.361, y: 27.604, w: 66.667, h: 40.885 } }
@@ -112,9 +112,9 @@
   // 各拡大図のホットスポット定義（375×667・390×844 両方で >=44×44px・間隔 >=8px を数学保証）
   const ZOOM_CONFIGS = {
     fukuwarai: {
-      base: "assets/zoom-fukuwarai.webp?v=2",
+      base: "assets/zoom-fukuwarai.webp?v=3",
       layers: ["layer-a-nose"],
-      warm: ["assets/zoom-fukuwarai.webp?v=2", "assets/layers/layer-a-nose.webp?v=2"]
+      warm: ["assets/zoom-fukuwarai.webp?v=3", "assets/layers/layer-a-nose.webp?v=2"]
     },
     kagamimochi: {
       base: "assets/zoom-kagamimochi.webp",
@@ -152,9 +152,9 @@
       warm: ["assets/zoom-omikuji.webp", "assets/layers/layer-c-omikuji-empty.webp"]
     },
     musubi: {
-      base: "assets/zoom-musubi.webp",
+      base: "assets/zoom-musubi.webp?v=3",
       layers: ["layer-c-musubi-tied", "layer-c-yaku-open"],
-      warm: ["assets/zoom-musubi.webp", "assets/layers/layer-c-musubi-tied.webp", "assets/layers/layer-c-yaku-open.webp"]
+      warm: ["assets/zoom-musubi.webp?v=3", "assets/layers/layer-c-musubi-tied.webp?v=3", "assets/layers/layer-c-yaku-open.webp"]
     },
     mizuhiki: {
       base: "assets/zoom-mizuhiki.webp",
@@ -167,7 +167,7 @@
       warm: [
         "assets/zoom-door.webp",
         "assets/layers/layer-c-door-daikichi.webp",
-        "assets/layers/layer-c-door-opened.webp?v=2"
+        "assets/layers/layer-c-door-opened.webp?v=3"
       ]
     }
   };
@@ -305,9 +305,9 @@
 
   function preloadTier1() {
     warmImages([
-      "assets/scene-a.webp?v=2",
+      "assets/scene-a.webp?v=3",
       "assets/scene-b.webp?v=2",
-      "assets/scene-c.webp?v=2",
+      "assets/scene-c.webp?v=3",
       "assets/layers/layer-a-ema-stand.webp",
       "assets/layers/dial-arrow.webp",
       "assets/layers/dial-digits.webp",
@@ -320,9 +320,9 @@
     bgPreloadStarted = true;
     const queue = [
       "assets/zoom-kagamimochi.webp",
-      "assets/zoom-fukuwarai.webp?v=2",
+      "assets/zoom-fukuwarai.webp?v=3",
       "assets/zoom-omikuji.webp",
-      "assets/zoom-musubi.webp",
+      "assets/zoom-musubi.webp?v=3",
       "assets/zoom-daruma.webp?v=2",
       "assets/zoom-ema.webp?v=2",
       "assets/zoom-kozuchi.webp",
@@ -338,11 +338,11 @@
       "assets/layers/layer-b-kozuchi-open.webp",
       "assets/layers/layer-b-kiribako-open.webp",
       "assets/layers/layer-c-omikuji-empty.webp",
-      "assets/layers/layer-c-musubi-tied.webp",
+      "assets/layers/layer-c-musubi-tied.webp?v=3",
       "assets/layers/layer-c-yaku-open.webp",
       "assets/layers/layer-c-houno-open.webp",
       "assets/layers/layer-c-door-daikichi.webp",
-      "assets/layers/layer-c-door-opened.webp?v=2",
+      "assets/layers/layer-c-door-opened.webp?v=3",
       "assets/item-kyo.webp",
       "assets/item-nose.webp?v=2",
       "assets/item-ema.webp",
