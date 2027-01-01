@@ -1773,7 +1773,6 @@
       <div class="modal-actions" style="flex-direction:column;">
         <button id="btn-menu-title" class="minimal-btn" type="button" style="width:100%;">タイトルへ戻る</button>
         <button id="btn-menu-reset" class="minimal-btn" type="button" style="width:100%; color:#fca5a5; border-color:rgba(220,91,82,0.45);">最初からやり直す</button>
-        <a href="/" class="minimal-btn" style="width:100%; text-align:center; text-decoration:none; display:inline-block;">ESCAPE HOURS 一覧へ</a>
       </div>
     `;
     document.getElementById("btn-menu-title").addEventListener("click", () => {

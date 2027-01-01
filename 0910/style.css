@@ -1078,6 +1078,10 @@ html, body {
   touch-action: manipulation;
 }
 
+#clear-screen .cover-actions.clear-actions .clear-full-btn {
+  grid-column: 1 / -1;
+}
+
 #clear-screen .cover-actions.clear-actions .portal-link {
   font-size: 0.74rem;
   letter-spacing: 0.02em;

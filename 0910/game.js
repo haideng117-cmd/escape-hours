@@ -1678,15 +1678,8 @@
       startGame(false);
     });
 
-    const linkPortal = document.createElement("a");
-    linkPortal.href = "/";
-    linkPortal.className = "minimal-btn";
-    linkPortal.style.width = "100%";
-    linkPortal.textContent = "ESCAPE HOURS 一覧へ";
-
     actions.appendChild(btnTitle);
     actions.appendChild(btnReset);
-    actions.appendChild(linkPortal);
     modalBody.appendChild(info);
     modalBody.appendChild(actions);
 
