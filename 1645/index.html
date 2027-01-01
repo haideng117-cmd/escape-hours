@@ -21,7 +21,7 @@
   <meta name="twitter:title" content="PM 4:45 の理科準備室" />
   <meta name="twitter:description" content="午後4時45分、西日の差し込む理科準備室からの短編脱出ゲーム（3〜5分）。" />
   <meta name="twitter:image" content="https://escape-hours.ellan-hub.workers.dev/1645/assets/ogp.jpg?v=1" />
-  <link rel="stylesheet" href="style.css?v=5" />
+  <link rel="stylesheet" href="style.css?v=6" />
 </head>
 <body>
   <div id="app">
@@ -168,9 +168,10 @@
               <strong id="clear-hints">0</strong>
             </div>
           </div>
-          <div class="cover-actions">
-            <button id="btn-share" class="minimal-btn primary" type="button">結果をコピー</button>
-            <button id="btn-replay" class="minimal-btn" type="button">もう一度遊ぶ</button>
+          <div class="cover-actions clear-actions">
+            <a id="btn-post-x" class="minimal-btn primary" href="https://x.com/intent/post" target="_blank" rel="noopener noreferrer">Xでポスト</a>
+            <button id="btn-share" class="minimal-btn" type="button">結果をコピー</button>
+            <button id="btn-replay" class="minimal-btn clear-full-btn" type="button">もう一度遊ぶ</button>
           </div>
           <p id="share-feedback" class="share-feedback"></p>
         </div>
@@ -190,7 +191,7 @@
   </div>
 
   <script src="sound.js?v=3"></script>
-  <script src="game.js?v=7"></script>
+  <script src="game.js?v=8"></script>
   <script src="devmode.js?v=2"></script>
   <script src="../telemetry.js?v=2"></script>
 </body>

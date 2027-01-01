@@ -83,7 +83,7 @@
   - デプロイコマンド: `npx wrangler deploy`
   - `.assetsignore` で `.git`, `.gitignore`, `wrangler.jsonc`, `README.md`, `PLAYBOOK.md` 等の非公開・ドキュメントファイルを除外する。
 - **SNSシェア・OGP**:
-  - クリア画面の「結果をコピー」に公開URLを自動挿入。
+  - クリア画面に「Xでポスト」（`https://x.com/intent/post?text=...`）と「結果をコピー」の2ボタンを横並び配置し、公開URL（`https://escape-hours.ellan-hub.workers.dev/<HHMM>/`）と公式ハッシュタグ（`#5分脱出 #5minescape #5md #ESCAPE_HOURS`）を自動付与する。
   - `og:image` / `og:url` は相対パスではなく絶対HTTPS URLで記載する。
 - **操作レスポンス・Webパフォーマンス規約**:
   - **アセット事前圧縮**: シーン/ズーム `960×720`（縦構図 `720×960`）Progressive JPG q80、アイテム `320×320` q82、ポータル用 `thumb.jpg` `480×360` q80、BGM `112k`、環境音ループ 20 秒クロスフェード `96k`（`ogp.jpg` の `1200×630` は非変更）。

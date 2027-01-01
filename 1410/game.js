@@ -1368,17 +1368,56 @@
   btnContinue.addEventListener("click", () => startGame(true));
   btnReplay.addEventListener("click", () => startGame(false));
 
-  btnShare.addEventListener("click", () => {
-    Sound.tap();
-    const url = "https://escape-hours.ellan-hub.workers.dev/1410/";
-    const text = `『PM 2:10 の地下閉架書庫』を脱出しました！\nTIME ${formatTime(state.elapsedSec)} / HINT ${state.hintsUsed}\n${url}`;
-    const fb = document.getElementById("share-feedback");
-    navigator.clipboard.writeText(text).then(() => {
-      fb.textContent = "結果をコピーしました";
-      setTimeout(() => { fb.textContent = ""; }, 2200);
-    }).catch(() => {
-      fb.textContent = "コピーできませんでした";
+  const btnPostX = document.getElementById("btn-post-x");
+  function buildShareText() {
+    return `『PM 2:10 の地下閉架書庫』を脱出しました！\nTIME ${formatTime(state.elapsedSec)} / HINT ${state.hintsUsed}\nhttps://escape-hours.ellan-hub.workers.dev/1410/\n#5分脱出 #5minescape #5md #ESCAPE_HOURS`;
+  }
+  function syncPostXLink() {
+    if (btnPostX) {
+      btnPostX.href = "https://x.com/intent/post?text=" + encodeURIComponent(buildShareText());
+    }
+  }
+  if (btnPostX) {
+    ["pointerdown", "touchstart", "mouseenter", "focus"].forEach((evName) =>
+      btnPostX.addEventListener(evName, syncPostXLink, { passive: true })
+    );
+    btnPostX.addEventListener("click", () => {
+      Sound.tap();
+      syncPostXLink();
     });
+    const clearNode = document.getElementById("clear-screen");
+    if (clearNode && typeof MutationObserver !== "undefined") {
+      new MutationObserver(() => {
+        if (clearNode.classList.contains("active")) setTimeout(syncPostXLink, 20);
+      }).observe(clearNode, { attributes: true, attributeFilter: ["class"] });
+    }
+  }
+  async function copyShareText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0;";
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+    if (!ok) throw new Error("copy failed");
+  }
+  btnShare.addEventListener("click", async () => {
+    Sound.tap();
+    const text = buildShareText();
+    syncPostXLink();
+    const fb = document.getElementById("share-feedback");
+    try {
+      await copyShareText(text);
+      if (fb) fb.textContent = "結果をクリップボードにコピーしました";
+    } catch (_) {
+      if (fb) fb.textContent = "https://escape-hours.ellan-hub.workers.dev/1410/";
+    }
   });
 
   // ========== 開発モード連携 ==========

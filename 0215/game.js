@@ -1195,15 +1195,55 @@
     clearScreen.classList.add("active");
   }
 
+  const btnPostX = document.getElementById("btn-post-x");
+  function buildShareText() {
+    return `『AM 2:15 のコインランドリー』脱出成功\nTIME ${statTimeEl.textContent} / HINT ${statHintsEl.textContent}\nhttps://escape-hours.ellan-hub.workers.dev/0215/\n#5分脱出 #5minescape #5md #ESCAPE_HOURS`;
+  }
+  function syncPostXLink() {
+    if (btnPostX) {
+      btnPostX.href = "https://x.com/intent/post?text=" + encodeURIComponent(buildShareText());
+    }
+  }
+  if (btnPostX) {
+    ["pointerdown", "touchstart", "mouseenter", "focus"].forEach((evName) =>
+      btnPostX.addEventListener(evName, syncPostXLink, { passive: true })
+    );
+    btnPostX.addEventListener("click", () => {
+      Sound.tap();
+      syncPostXLink();
+    });
+    const clearNode = document.getElementById("clear-screen");
+    if (clearNode && typeof MutationObserver !== "undefined") {
+      new MutationObserver(() => {
+        if (clearNode.classList.contains("active")) setTimeout(syncPostXLink, 20);
+      }).observe(clearNode, { attributes: true, attributeFilter: ["class"] });
+    }
+  }
+  async function copyShareText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0;";
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+    if (!ok) throw new Error("copy failed");
+  }
   btnShare.addEventListener("click", async () => {
     Sound.tap();
-    const pageUrl = location.protocol.startsWith("http") ? `\n${location.origin}${location.pathname}` : "";
-    const text = `『AM 2:15 のコインランドリー』脱出成功\nTIME ${statTimeEl.textContent} / HINT ${statHintsEl.textContent}${pageUrl}\n#ミニ脱出ゲーム`;
+    const text = buildShareText();
+    syncPostXLink();
+    const fb = document.getElementById("share-feedback");
     try {
-      await navigator.clipboard.writeText(text);
-      shareFeedbackEl.textContent = "クリップボードにコピーしました。";
+      await copyShareText(text);
+      if (fb) fb.textContent = "結果をクリップボードにコピーしました";
     } catch (_) {
-      shareFeedbackEl.textContent = text;
+      if (fb) fb.textContent = "https://escape-hours.ellan-hub.workers.dev/0215/";
     }
   });
 

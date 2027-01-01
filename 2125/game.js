@@ -1902,14 +1902,55 @@
     if (ev.key === "ArrowRight") setRoom(state.room + 1, true);
   });
 
+  const btnPostX = document.getElementById("btn-post-x");
+  function buildShareText() {
+    return `『PM 9:25 のイルミイベント』を脱出した！（TIME ${formatTime(state.elapsedSec)} / HINT ${state.hintsUsed}）\n${PUBLIC_URL}\n#5分脱出 #5minescape #5md #ESCAPE_HOURS`;
+  }
+  function syncPostXLink() {
+    if (btnPostX) {
+      btnPostX.href = "https://x.com/intent/post?text=" + encodeURIComponent(buildShareText());
+    }
+  }
+  if (btnPostX) {
+    ["pointerdown", "touchstart", "mouseenter", "focus"].forEach((evName) =>
+      btnPostX.addEventListener(evName, syncPostXLink, { passive: true })
+    );
+    btnPostX.addEventListener("click", () => {
+      Sound.tap();
+      syncPostXLink();
+    });
+    const clearNode = document.getElementById("clear-screen");
+    if (clearNode && typeof MutationObserver !== "undefined") {
+      new MutationObserver(() => {
+        if (clearNode.classList.contains("active")) setTimeout(syncPostXLink, 20);
+      }).observe(clearNode, { attributes: true, attributeFilter: ["class"] });
+    }
+  }
+  async function copyShareText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0;";
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+    if (!ok) throw new Error("copy failed");
+  }
   btnShare.addEventListener("click", async () => {
     Sound.tap();
-    const text = `『PM 9:25 のイルミイベント』を脱出した！（TIME ${formatTime(state.elapsedSec)} / HINT ${state.hintsUsed}）\n${PUBLIC_URL}`;
+    const text = buildShareText();
+    syncPostXLink();
+    const fb = document.getElementById("share-feedback");
     try {
-      await navigator.clipboard.writeText(text);
-      shareFeedback.textContent = "結果をクリップボードにコピーしました";
+      await copyShareText(text);
+      if (fb) fb.textContent = "結果をクリップボードにコピーしました";
     } catch (_) {
-      shareFeedback.textContent = PUBLIC_URL;
+      if (fb) fb.textContent = "https://escape-hours.ellan-hub.workers.dev/2125/";
     }
   });
 
