@@ -21,6 +21,7 @@
   <meta name="twitter:title" content="ESCAPE HOURS — 短編脱出ゲーム集" />
   <meta name="twitter:description" content="数分で遊び切れる、短編の脱出ゲーム集。" />
   <meta name="twitter:image" content="https://escape-hours.ellan-hub.workers.dev/ogp.jpg?v=1" />
+  <script src="./i18n.js?v=1"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; }
     :root {
@@ -50,6 +51,43 @@
       margin-bottom: 40px;
       border-bottom: 1px solid var(--border);
       padding-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .header-main {
+      min-width: 0;
+    }
+    .lang-toggle {
+      appearance: none;
+      -webkit-appearance: none;
+      flex-shrink: 0;
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    .lang-toggle:hover {
+      border-color: var(--border-hover);
+      color: var(--text);
+    }
+    .lang-toggle .is-active {
+      color: var(--text);
+      font-weight: 600;
+    }
+    .lang-toggle .sep {
+      opacity: 0.35;
     }
     .kicker {
       margin: 0 0 10px;
@@ -156,13 +194,38 @@
 <body>
   <div class="wrap">
     <header>
-      <p class="kicker">ARCHIVE</p>
-      <h1>ESCAPE HOURS</h1>
-      <p class="sub">数分で遊び切れる、時刻と密室の短編脱出ゲーム集。</p>
+      <div class="header-main">
+        <p class="kicker">ARCHIVE</p>
+        <h1>ESCAPE HOURS</h1>
+        <p class="sub" id="portal-sub">数分で遊び切れる、時刻と密室の短編脱出ゲーム集。</p>
+      </div>
+      <button type="button" id="btn-lang-toggle" class="lang-toggle" aria-label="Switch language">
+        <span data-lang-opt="en">EN</span>
+        <span class="sep">/</span>
+        <span data-lang-opt="ja">JP</span>
+      </button>
     </header>
 
     <main class="grid">
-      <a class="card" href="./0910/">
+      <a class="card" href="./0350/" data-game="0350">
+        <div class="thumb">
+          <img src="./0350/assets/thumb.jpg?v=1" alt="AM 3:50 の石窯パン工房" width="480" height="360" />
+        </div>
+        <div class="body">
+          <div>
+            <div class="meta">
+              <span>03:50</span>
+              <span>·</span>
+              <span>ESCAPE / 4–5 MIN</span>
+            </div>
+            <h2 class="title">AM 3:50 の石窯パン工房</h2>
+            <p class="desc">夜明け前の静かな石窯パン工房。赤煉瓦の熾火と木の作業台が暖かく照らす店内で、飾りパン塔と蒸気の曇りガラスを手がかりに、栓付き300ml漏斗カップを自作して800mlのミルクを等分し、朝の通りへ出よう。</p>
+          </div>
+          <span class="play-link">PLAY →</span>
+        </div>
+      </a>
+
+      <a class="card" href="./0910/" data-game="0910">
         <div class="thumb">
           <img src="./0910/assets/thumb.jpg?v=3" alt="AM 9:10 の植物園グラスハウス" width="480" height="360" />
         </div>
@@ -180,7 +243,7 @@
         </div>
       </a>
 
-      <a class="card" href="./1215/">
+      <a class="card" href="./1215/" data-game="1215">
         <div class="thumb">
           <img src="./1215/assets/thumb.jpg?v=3" alt="PM 12:15 の純喫茶" width="480" height="360" />
         </div>
@@ -198,7 +261,7 @@
         </div>
       </a>
 
-      <a class="card" href="./1015/">
+      <a class="card" href="./1015/" data-game="1015">
         <div class="thumb">
           <img src="./1015/assets/thumb.jpg?v=2" alt="AM 10:15 の開運おみくじ堂" width="480" height="360" />
         </div>
@@ -216,7 +279,7 @@
         </div>
       </a>
 
-      <a class="card" href="./1940/">
+      <a class="card" href="./1940/" data-game="1940">
         <div class="thumb">
           <img src="./1940/assets/thumb.jpg?v=1" alt="PM 7:40 の寝台個室" width="480" height="360" />
         </div>
@@ -234,7 +297,7 @@
         </div>
       </a>
 
-      <a class="card" href="./2125/">
+      <a class="card" href="./2125/" data-game="2125">
         <div class="thumb">
           <img src="./2125/assets/thumb.jpg?v=2" alt="PM 9:25 のイルミイベント" width="480" height="360" />
         </div>
@@ -252,7 +315,7 @@
         </div>
       </a>
 
-      <a class="card" href="./1802/">
+      <a class="card" href="./1802/" data-game="1802">
         <div class="thumb">
           <img src="./1802/assets/thumb.jpg?v=5" alt="PM 6:02 の駅員室" width="480" height="360" />
         </div>
@@ -270,7 +333,7 @@
         </div>
       </a>
 
-      <a class="card" href="./0635/">
+      <a class="card" href="./0635/" data-game="0635">
         <div class="thumb">
           <img src="./0635/assets/thumb.jpg?v=2" alt="AM 6:35 のからくり茶室" width="480" height="360" />
         </div>
@@ -288,7 +351,7 @@
         </div>
       </a>
 
-      <a class="card" href="./1520/">
+      <a class="card" href="./1520/" data-game="1520">
         <div class="thumb">
           <img src="./1520/assets/thumb.jpg?v=7" alt="PM 3:20 の天文台ドーム" width="480" height="360" />
         </div>
@@ -306,7 +369,7 @@
         </div>
       </a>
 
-      <a class="card" href="./0805/">
+      <a class="card" href="./0805/" data-game="0805">
         <div class="thumb">
           <img src="./0805/assets/thumb.jpg" alt="AM 8:05 の放送室" width="480" height="360" />
         </div>
@@ -324,7 +387,7 @@
         </div>
       </a>
 
-      <a class="card" href="./1410/">
+      <a class="card" href="./1410/" data-game="1410">
         <div class="thumb">
           <img src="./1410/assets/thumb.jpg" alt="PM 2:10 の地下閉架書庫" width="480" height="360" />
         </div>
@@ -342,7 +405,7 @@
         </div>
       </a>
 
-      <a class="card" href="./1645/">
+      <a class="card" href="./1645/" data-game="1645">
         <div class="thumb">
           <img src="./1645/assets/thumb.jpg" alt="PM 4:45 の理科準備室" width="480" height="360" />
         </div>
@@ -360,7 +423,7 @@
         </div>
       </a>
 
-      <a class="card" href="./0532/">
+      <a class="card" href="./0532/" data-game="0532">
         <div class="thumb">
           <img src="./0532/assets/thumb.jpg" alt="AM 5:32 の映写室" width="480" height="360" />
         </div>
@@ -378,7 +441,7 @@
         </div>
       </a>
 
-      <a class="card" href="./2348/">
+      <a class="card" href="./2348/" data-game="2348">
         <div class="thumb">
           <img src="./2348/assets/thumb.jpg?v=3" alt="PM 11:48 の暗室" width="480" height="360" />
         </div>
@@ -396,7 +459,7 @@
         </div>
       </a>
 
-      <a class="card" href="./0215/">
+      <a class="card" href="./0215/" data-game="0215">
         <div class="thumb">
           <img src="./0215/assets/thumb.jpg?v=10" alt="AM 2:15 のコインランドリー" width="480" height="360" />
         </div>
@@ -417,5 +480,165 @@
 
     <footer>ESCAPE HOURS</footer>
   </div>
+  <script>
+    (() => {
+      "use strict";
+      const i18n = window.EH_I18N;
+      if (!i18n) return;
+
+      const META = {
+        title: ["ESCAPE HOURS — 短編脱出ゲーム集", "ESCAPE HOURS — Bite-Sized Escape Games"],
+        desc: [
+          "数分で遊び切れる、時刻と密室の短編脱出ゲーム集。",
+          "A collection of bite-sized escape games themed around times of day and locked rooms."
+        ],
+        imageAlt: ["ESCAPE HOURS — 短編脱出ゲーム集", "ESCAPE HOURS — Bite-Sized Escape Games"]
+      };
+
+      const GAMES = {
+        "0350": {
+          title: ["AM 3:50 の石窯パン工房", "03:50 Brick Oven Bakery"],
+          desc: [
+            "夜明け前の静かな石窯パン工房。赤煉瓦の熾火と木の作業台が暖かく照らす店内で、飾りパン塔と蒸気の曇りガラスを手がかりに、栓付き300ml漏斗カップを自作して800mlのミルクを等分し、朝の通りへ出よう。",
+            "A quiet pre-dawn brick-oven bakery warmed by glowing embers and timber counters. Read the bread tower and fogged steam window, plug a 300ml funnel with a cork to improvise a measuring cup, divide 800ml of milk equally, and step out onto the cobblestone street."
+          ]
+        },
+        "0910": {
+          title: ["AM 9:10 の植物園グラスハウス", "09:10 Botanical Glasshouse"],
+          desc: [
+            "開園前の澄んだ朝光が満ちる、白い鋳鉄アーチのヴィクトリアン標本温室。正面のガラス扉には真鍮錠が掛かっていた。蝶や葉脈の標本と、水やりで開く花々の手がかりを解き明かし、朝の庭園へ出よう。",
+            "A crisp Victorian specimen conservatory bathed in morning light before opening. A brass lock seals the glass entrance. Uncover clues among butterfly mounts, backlit leaf veins, and flowers that bloom when watered to step out into the morning garden."
+          ]
+        },
+        "1215": {
+          title: ["PM 12:15 の純喫茶", "12:15 Retro Kissaten Cafe"],
+          desc: [
+            "正午過ぎの柔らかな陽光がステンドグラスから差し込む老舗純喫茶『琥珀』。静まり返った店内の木製扉には重厚な真鍮錠が掛かっていた。珈琲の香り漂う昼下がり、閉ざされた扉の本鍵を探し出そう。",
+            "Soft midday sun pours through stained glass into Kohaku, a classic Japanese coffeehouse. A heavy brass lock seals the timber door. Amid the lingering scent of siphon coffee, track down the master key and step back onto the tree-lined street."
+          ]
+        },
+        "1015": {
+          title: ["AM 10:15 の開運おみくじ堂", "10:15 Fortune Slip Shrine"],
+          desc: [
+            "初詣の朝に立ち寄った無人のおみくじ堂。六角筒から『大凶』を引いた瞬間、格子引き戸が閉ざされた。堂内の縁起物を紐解き、《特大・大吉》を納めて開運解錠しよう。",
+            "An unmanned New Year fortune hall visited on a crisp morning. The moment you draw 'Great Curse' from the hexagonal box, the lattice door slides shut. Decipher the lucky charms inside and offer a 'Grand Great Blessing' to break the seal."
+          ]
+        },
+        "1940": {
+          title: ["PM 7:40 の寝台個室", "19:40 Sleeper Train Compartment"],
+          desc: [
+            "夜を走る豪華寝台特急『STELLA EXPRESS』の木目と真鍮の個室。封蝋された招待カードの案内に従い、部屋に隠された《金の食堂車チケット》を見つけ出そう。",
+            "A walnut-and-brass private cabin aboard the overnight luxury express 'STELLA EXPRESS'. Following a wax-sealed dinner invitation, uncover the hidden Golden Dining Car Ticket inside this transforming puzzle box of a room."
+          ]
+        },
+        "2125": {
+          title: ["PM 9:25 のイルミイベント", "21:25 Christmas Illumination"],
+          desc: [
+            "雪の降るクリスマスのイルミイベント会場。唯一の出口アーチでは特別点灯を待つ二人が手をつないだまま動かない。遅れているイルミネーションを起動しよう。",
+            "A snowy Christmas light display. Under the only exit arch, a couple stands holding hands, waiting for the delayed special lighting finale. Bring the illuminations to life so you can head home."
+          ]
+        },
+        "1802": {
+          title: ["PM 6:02 の駅員室", "18:02 Stationmaster's Office"],
+          desc: [
+            "夕暮れの茜色と蛍光灯が混ざる、小さな駅の信号扱所。最終回送の通過直後、保安規程の通票鎖錠を終えてホーム扉の電気鎖錠を外そう。",
+            "A small railway signal box lit by twilight and fluorescent tubes. Just after the last deadhead train passes through, complete the token interlock sequence and release the platform door's electric lock."
+          ]
+        },
+        "0635": {
+          title: ["AM 6:35 のからくり茶室", "06:35 Karakuri Tearoom"],
+          desc: [
+            "放射冷却の白い朝光が雪見障子に落ちる、冬の体験茶室。開館前の点検に入った瞬間、からくり桟戸の鉄桟が降りていた。",
+            "Pale winter dawn settles across snow-viewing shoji screens in a quiet tea house. Stepping in for a pre-opening check, you hear the iron latch of the trick lattice door drop behind you."
+          ]
+        },
+        "1520": {
+          title: ["PM 3:20 の天文台ドーム", "15:20 Observatory Dome"],
+          desc: [
+            "太陽黒点観測を終えたばかりの古い天文台ドーム。傾いた午後の光条が床に落ち、主扉の安全ロックが閉じたままだった。",
+            "An old observatory dome right after a sunspot observation. Slanted afternoon sunbeams sweep across the floor while the main door's safety lock remains sealed shut."
+          ]
+        },
+        "0805": {
+          title: ["AM 8:05 の放送室", "08:05 Broadcast Studio"],
+          desc: [
+            "朝の光がブラインド越しに入る静かな防音ブース。AM 8:05 の自動フィラー送出へ切り替え、電磁ロックを外そう。",
+            "A quiet soundproof booth streaked with morning light through the blinds. Switch the feed to the automated 8:05 AM filler track and disengage the electromagnetic door lock."
+          ]
+        },
+        "1410": {
+          title: ["PM 2:10 の地下閉架書庫", "14:10 Underground Archive"],
+          desc: [
+            "古い資料を探していた大学図書館の地下閉架書庫。午後2時10分、閉架時間帯の自動施錠が下りていた。",
+            "Down in a university library's closed basement stacks while hunting for old records. At 2:10 PM, the restricted-hours automatic lock engages."
+          ]
+        },
+        "1645": {
+          title: ["PM 4:45 の理科準備室", "16:45 Science Prep Room"],
+          desc: [
+            "放課後の実験器具を片付けていた旧校舎の理科準備室。西日の差す4時45分、引き戸に鍵が掛かっていた。",
+            "An old schoolhouse lab prep room after school. At 4:45 PM in the low western sun, you realize the sliding door is locked from the outside."
+          ]
+        },
+        "0532": {
+          title: ["AM 5:32 の映写室", "05:32 Projection Booth"],
+          desc: [
+            "深夜の試写確認を終えた小さな映画館の映写室。夜明け前の5時32分、自動施錠が下りていた。",
+            "A tiny cinema's projection booth after a late-night test screening. Just before dawn at 5:32 AM, the automatic closing lock engages."
+          ]
+        },
+        "2348": {
+          title: ["PM 11:48 の暗室", "23:48 Rental Darkroom"],
+          desc: [
+            "作業に没頭していた貸し暗室。気づけば午後11時48分、閉館ロックが下りていた。",
+            "Deep in developing prints inside a rented darkroom. By the time you check the clock, it's 11:48 PM and the closing lock has dropped."
+          ]
+        },
+        "0215": {
+          title: ["AM 2:15 のコインランドリー", "02:15 Laundromat"],
+          desc: [
+            "雨宿りに入った深夜の無人コインランドリー。気づけば自動ドアが閉ざされていた。",
+            "A quiet, unmanned late-night laundromat you ducked into to escape the rain. Before you notice, the automatic door has locked shut."
+          ]
+        }
+      };
+
+      const subEl = document.getElementById("portal-sub");
+      const toggleBtn = document.getElementById("btn-lang-toggle");
+
+      function apply() {
+        const lang = i18n.getLang();
+        i18n.applyMeta(META);
+        if (subEl) subEl.textContent = i18n.pick(META.desc);
+        if (toggleBtn) {
+          toggleBtn.setAttribute("aria-label", i18n.formatToggleAria());
+          toggleBtn.querySelectorAll("[data-lang-opt]").forEach((el) => {
+            el.classList.toggle("is-active", el.dataset.langOpt === lang);
+          });
+        }
+        document.querySelectorAll(".card[data-game]").forEach((card) => {
+          const id = card.dataset.game;
+          const entry = GAMES[id];
+          if (!entry) return;
+          const title = i18n.pick(entry.title);
+          const desc = i18n.pick(entry.desc);
+          const h2 = card.querySelector(".title");
+          const p = card.querySelector(".desc");
+          const img = card.querySelector(".thumb img");
+          if (h2) h2.textContent = title;
+          if (p) p.textContent = desc;
+          if (img) img.setAttribute("alt", title);
+        });
+      }
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener("click", () => {
+          i18n.toggleLang();
+        });
+      }
+      i18n.onChange(apply);
+      apply();
+    })();
+  </script>
 </body>
 </html>

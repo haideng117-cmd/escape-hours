@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>AM 3:50 の石窯パン工房 | ESCAPE HOURS</title>
+  <meta name="description" content="午前3時50分、夜明け前の仕込み時間。赤煉瓦の石窯が暖かく照らすパン工房で、飾りパン塔と漏斗の工夫、ミルク二等分計量の手がかりを解き、石畳の通りへ脱出する短編ブラウザ脱出ゲーム（4〜5分）。" />
+  <meta name="theme-color" content="#14100d" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ESCAPE HOURS" />
+  <meta property="og:title" content="AM 3:50 の石窯パン工房 | ESCAPE HOURS" />
+  <meta property="og:description" content="午前3時50分、夜明け前の仕込み時間。赤煉瓦の石窯が暖かく照らすパン工房で、飾りパン塔と漏斗の工夫、ミルク二等分計量の手がかりを解き、石畳の通りへ脱出する短編ブラウザ脱出ゲーム（4〜5分）。" />
+  <meta property="og:url" content="https://escape-hours.ellan-hub.workers.dev/0350/" />
+  <meta property="og:image" content="https://escape-hours.ellan-hub.workers.dev/0350/assets/ogp.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:alt" content="AM 3:50 の石窯パン工房 — 短編脱出ゲーム" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AM 3:50 の石窯パン工房 | ESCAPE HOURS" />
+  <meta name="twitter:description" content="午前3時50分、夜明け前の仕込み時間。赤煉瓦の石窯が暖かく照らすパン工房で、飾りパン塔と漏斗の工夫、ミルク二等分計量の手がかりを解き、石畳の通りへ脱出する短編ブラウザ脱出ゲーム（4〜5分）。" />
+  <meta name="twitter:image" content="https://escape-hours.ellan-hub.workers.dev/0350/assets/ogp.jpg" />
+  <link rel="stylesheet" href="style.css?v=1" />
+  <script src="../i18n.js?v=1"></script>
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- ========== タイトル画面（スマホ縦 3:4 フルアート） ========== -->
+    <section id="title-screen" class="overlay-screen active" aria-label="タイトル画面">
+      <div class="cover-frame">
+        <img class="cover-image title-bg-img" src="assets/title-bg.webp" alt="AM 3:50 の石窯パン工房" draggable="false" />
+        <div class="cover-vignette" aria-hidden="true"></div>
+        <div class="cover-top-actions">
+          <button id="btn-title-lang" class="cover-lang-btn" type="button" aria-label="Switch language">EN</button>
+          <button id="btn-title-mute" class="cover-mute-btn" type="button" aria-label="音声切替">♪ ON</button>
+        </div>
+
+        <div class="cover-top">
+          <p class="cover-time">AM 3:50 &nbsp;·&nbsp; BRICK OVEN BAKERY</p>
+          <h1 id="title-heading" class="cover-title">AM 3:50 の<br />石窯パン工房</h1>
+        </div>
+
+        <div class="cover-bottom">
+          <p id="title-lead" class="cover-lead">
+            夜明け前の紺色が窓の外に広がる、静かな仕込み時間。<br />
+            赤煉瓦の石窯が灯る工房の扉は、真鍮錠で閉ざされている。<br />
+            道具を工夫し、工房の仕掛けを解いて通りへ出よう。
+          </p>
+          <div class="cover-actions">
+            <button id="btn-start" class="minimal-btn primary" type="button">はじめる</button>
+            <button id="btn-continue" class="minimal-btn hidden" type="button">つづきから</button>
+          </div>
+          <p class="cover-footnote">4–5 MIN &nbsp;·&nbsp; AUTO SAVE</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== ゲーム本編（スマホ縦 3:4 最適化・100dvh 0px スクロール） ========== -->
+    <main id="game-screen" class="game-container" aria-label="ゲーム画面">
+      <header class="top-bar">
+        <div class="top-left">
+          <span id="room-index" class="room-index">01</span>
+          <div class="room-meta">
+            <span id="room-label" class="room-name">扉・パン塔</span>
+            <span id="timer-display" class="timer-display">00:00</span>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button id="btn-dev" class="hud-btn dev-toggle-btn hidden" type="button" aria-label="開発モード">DEV</button>
+          <button id="btn-lang" class="hud-btn lang-btn" type="button" aria-label="Switch language">EN</button>
+          <button id="btn-hint" class="hud-btn" type="button" aria-label="ヒントを見る">？</button>
+          <button id="btn-mute" class="hud-btn" type="button" aria-label="音声切替">♪ ON</button>
+          <button id="btn-menu" class="hud-btn" type="button" aria-label="メニューを開く">メニュー</button>
+        </div>
+      </header>
+
+      <section class="stage-wrapper" id="stage-wrapper">
+        <div id="stage-frame" class="stage-frame">
+          <!-- 場面A：店頭ガラス扉・4段飾りパン塔・パントリー小扉（操作3箇所 → 極細アンバーガイド） -->
+          <div id="scene-a" class="scene-layer active" role="region" aria-label="扉・パン塔">
+            <img class="scene-img" src="assets/scene-a.webp" alt="木枠の店頭ガラス扉、4段飾りパン塔、パントリー小扉" draggable="false" />
+            <img id="wide-layer-a-door-open" class="layer-img hidden" src="assets/layers/layer-a-door-open.webp" alt="" draggable="false" />
+            <img id="wide-layer-a-pantry-open" class="layer-img hidden" src="assets/layers/layer-a-pantry-open.webp" alt="" draggable="false" />
+
+            <!-- 引き図同期：パントリー3桁真鍮ダイヤル窓 -->
+            <div id="wide-pantry-0" class="widget-digit" aria-hidden="true"></div>
+            <div id="wide-pantry-1" class="widget-digit" aria-hidden="true"></div>
+            <div id="wide-pantry-2" class="widget-digit" aria-hidden="true"></div>
+
+            <button class="hotspot guided" type="button" data-open="door" data-dev-id="A1" data-dev-label="店頭ガラス扉"
+              style="left:1%; top:13%; width:27%; height:76%;" aria-label="木枠の店頭ガラス扉を見る"></button>
+            <button class="hotspot guided" type="button" data-open="tower" data-dev-id="A2" data-dev-label="4段飾りパン塔"
+              style="left:31%; top:22%; width:35%; height:64%;" aria-label="4段アイアン飾りパン塔を見る"></button>
+            <button class="hotspot guided" type="button" data-open="pantry" data-dev-id="A3" data-dev-label="パントリー小扉"
+              style="left:69.5%; top:25%; width:28.5%; height:31%;" aria-label="パントリー木製小扉を見る"></button>
+          </div>
+
+          <!-- 場面B：作業台（仕込み水ボトル・保冷ミルク庫・二連バランス計量台：操作3箇所 → 極細アンバーガイド） -->
+          <div id="scene-b" class="scene-layer" role="region" aria-label="作業台">
+            <img class="scene-img" src="assets/scene-b.webp" alt="仕込み水ボトル、保冷ミルク庫、二連バランス計量台" draggable="false" />
+            <img id="wide-layer-b-bottle-gone" class="layer-img hidden" src="assets/layers/layer-b-bottle-gone.webp" alt="" draggable="false" />
+            <img id="wide-layer-b-lamp-1" class="layer-img hidden" src="assets/layers/layer-b-lamp-1.webp" alt="" draggable="false" />
+            <img id="wide-layer-b-lamp-2" class="layer-img hidden" src="assets/layers/layer-b-lamp-2.webp" alt="" draggable="false" />
+            <img id="wide-layer-b-lamp-3" class="layer-img hidden" src="assets/layers/layer-b-lamp-3.webp" alt="" draggable="false" />
+            <img id="wide-layer-b-lamp-4" class="layer-img hidden" src="assets/layers/layer-b-lamp-4.webp" alt="" draggable="false" />
+            <img id="wide-layer-b-lamp-5" class="layer-img hidden" src="assets/layers/layer-b-lamp-5.webp" alt="" draggable="false" />
+            <img id="wide-layer-b-cooler-open" class="layer-img hidden" src="assets/layers/layer-b-cooler-open.webp" alt="" draggable="false" />
+            <img id="wide-layer-b-scale-bottle" class="layer-img hidden" src="assets/layers/layer-b-scale-bottle.webp" alt="" draggable="false" />
+            <img id="wide-layer-b-scale-funnel" class="layer-img hidden" src="assets/layers/layer-b-scale-funnel.webp" alt="" draggable="false" />
+            <img id="wide-layer-b-scale-unlocked" class="layer-img hidden" src="assets/layers/layer-b-scale-unlocked.webp" alt="" draggable="false" />
+
+            <button class="hotspot guided" type="button" data-open="bottle" data-dev-id="B1" data-dev-label="仕込み水ボトル"
+              style="left:14%; top:17%; width:23%; height:27%;" aria-label="コルク栓付きの仕込み水ボトルを見る"></button>
+            <button class="hotspot guided" type="button" data-open="cooler" data-dev-id="B2" data-dev-label="保冷ミルク庫"
+              style="left:55%; top:12%; width:38%; height:37.5%;" aria-label="保冷ミルク庫を見る"></button>
+            <button class="hotspot guided" type="button" data-open="scale" data-dev-id="B3" data-dev-label="二連バランス計量台"
+              style="left:14%; top:52.5%; width:72%; height:37.5%;" aria-label="二連バランス計量台を見る"></button>
+          </div>
+
+          <!-- 場面C：赤煉瓦の石窯（蒸気点検窓・細口蒸気注水管：操作2箇所 → ブラケットなし透明判定） -->
+          <div id="scene-c" class="scene-layer" role="region" aria-label="石窯">
+            <img class="scene-img" src="assets/scene-c.webp" alt="赤煉瓦の石窯、上部ガラス点検窓、細口蒸気注水管" draggable="false" />
+            <img id="wide-layer-c-steam-bars" class="layer-img hidden" src="assets/layers/layer-c-steam-bars.webp" alt="" draggable="false" />
+            <img id="wide-layer-pipe-funnel" class="layer-img hidden" src="assets/layers/layer-pipe-funnel.webp" alt="" draggable="false" />
+
+            <button class="hotspot" type="button" data-open="steam-window" data-dev-id="C1" data-dev-label="蒸気点検窓"
+              style="left:14%; top:15%; width:72%; height:29%;" aria-label="石窯上部のガラス点検窓を見る"></button>
+            <button class="hotspot" type="button" data-open="pipe" data-dev-id="C2" data-dev-label="細口蒸気注水管"
+              style="left:69%; top:49%; width:24%; height:39%;" aria-label="石窯の細口蒸気注水管を見る"></button>
+          </div>
+
+          <!-- ステージ内シームレス拡大ビュー（3:4 フル表示・可視テキスト0件） -->
+          <div id="stage-zoom" class="stage-zoom hidden" aria-hidden="true" role="region" aria-label="拡大表示">
+            <div id="zoom-top-toast" class="zoom-top-toast hidden" role="status" aria-live="polite"></div>
+            <div id="stage-zoom-content" class="stage-zoom-content"></div>
+            <div id="zoom-lang-note" class="zoom-lang-note hidden" aria-hidden="true"></div>
+            <div id="zoom-flash" class="zoom-flash hidden" aria-hidden="true"></div>
+          </div>
+
+          <!-- 開発モード用オーバーレイ -->
+          <div id="dev-overlay" class="dev-overlay hidden" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <!-- ステージ外ナビゲーション（片手親指操作バー：左右視点切替 / 拡大時は [↩ 戻る] バー） -->
+      <nav class="stage-nav" id="stage-nav" aria-label="視点切替">
+        <div id="nav-rooms" class="nav-rooms">
+          <button id="nav-left" class="nav-arrow left" type="button" aria-label="左の場面を見る">‹</button>
+          <div class="room-dots" id="room-dots" aria-hidden="true">
+            <span class="dot active" data-scene="A"></span>
+            <span class="dot" data-scene="B"></span>
+            <span class="dot" data-scene="C"></span>
+          </div>
+          <button id="nav-right" class="nav-arrow right" type="button" aria-label="右の場面を見る">›</button>
+        </div>
+        <div id="zoom-back-wrap" class="zoom-back-wrap">
+          <button id="stage-zoom-close-bar" class="zoom-back-bar" type="button" aria-label="引きの視点に戻る">↩ 戻る</button>
+        </div>
+      </nav>
+
+      <!-- メッセージ／選択アイテム表示バー -->
+      <section class="message-box" aria-live="polite">
+        <p id="message-text">午前3時50分。未明の石窯パン工房。店頭のガラス扉は閉ざされている。</p>
+      </section>
+
+      <!-- インベントリ（4枠・背景透過アイコン） -->
+      <section class="inventory-bar" aria-label="持ち物">
+        <div id="inventory-slots" class="inventory-slots"></div>
+      </section>
+
+      <!-- 開発モードパネル（localhost + ?dev=1 専用） -->
+      <aside id="dev-panel" class="dev-panel hidden" aria-label="開発モードパネル">
+        <div class="dev-panel-head">
+          <span class="dev-title">DEV ピン設置</span>
+          <div class="dev-head-actions">
+            <button id="dev-toggle-dock" class="dev-mini-btn" type="button" aria-label="パネル位置切替">▲ 上へ</button>
+            <button id="dev-toggle-tools" class="dev-mini-btn" type="button" aria-expanded="false">ツール ▾</button>
+            <button id="dev-clear-pins" class="dev-mini-btn" type="button">消去</button>
+            <button id="dev-copy-notes" class="dev-mini-btn primary" type="button">コピー</button>
+          </div>
+        </div>
+        <div id="dev-tools-drawer" class="dev-tools-drawer hidden">
+          <div id="dev-quick-actions" class="dev-quick-actions"></div>
+          <div id="dev-se-actions" class="dev-quick-actions"></div>
+        </div>
+        <div id="dev-pin-list" class="dev-pin-list"></div>
+        <p id="dev-copy-feedback" class="dev-copy-feedback"></p>
+      </aside>
+    </main>
+
+    <!-- ========== クリア画面 ========== -->
+    <section id="clear-screen" class="overlay-screen" aria-label="脱出成功画面">
+      <div class="cover-frame clear-cover">
+        <div class="clear-bg-clip" aria-hidden="true">
+          <div class="clear-bg-stage">
+            <img class="clear-bg-img" src="assets/scene-a.webp" alt="" draggable="false" />
+            <img id="clear-door-overlay" class="clear-layer-overlay" src="assets/layers/layer-a-door-open.webp" alt="" draggable="false" />
+            <img id="clear-pantry-overlay" class="clear-layer-overlay" src="assets/layers/layer-a-pantry-open.webp" alt="" draggable="false" />
+          </div>
+        </div>
+        <div class="cover-vignette clear-vignette" aria-hidden="true"></div>
+        <div class="cover-top-actions">
+          <button id="btn-clear-lang" class="cover-lang-btn" type="button" aria-label="Switch language">EN</button>
+        </div>
+        <div class="clear-content">
+          <p class="cover-time">ESCAPED &nbsp;·&nbsp; AM 3:50</p>
+          <h2 id="clear-heading" class="clear-title">夜明け前の通りへ脱出！</h2>
+          <p id="clear-story-text" class="clear-story">
+            真鍮の本鍵を回すと、木枠の扉が軽やかに開いた。<br />
+            石窯の熾火と香ばしい麦の香りを背に、<br />
+            まだ静かな未明の石畳通りへ踏み出した——。
+          </p>
+          <div class="clear-stats">
+            <div class="stat-item">
+              <span class="stat-label">TIME</span>
+              <strong id="clear-time">00:00</strong>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-label">HINT</span>
+              <strong id="clear-hints">0</strong>
+            </div>
+          </div>
+          <div class="cover-actions clear-actions">
+            <a id="btn-post-x" class="minimal-btn primary" href="https://x.com/intent/post" target="_blank" rel="noopener noreferrer">Xでポスト</a>
+            <button id="btn-share" class="minimal-btn" type="button">結果をコピー</button>
+            <button id="btn-replay" class="minimal-btn clear-full-btn" type="button">もう一度遊ぶ</button>
+          </div>
+          <p id="share-feedback" class="share-feedback"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 汎用モーダル（ヒント・メニュー・アイテム詳細） -->
+    <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 id="modal-title"></h3>
+          <button id="modal-close" class="modal-close-btn" type="button" aria-label="閉じる">✕</button>
+        </div>
+        <div id="modal-body" class="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- スマホ横向きガード -->
+    <div id="landscape-guard" class="landscape-guard" aria-hidden="true">
+      <p id="landscape-guard-text">縦画面でプレイしてください</p>
+    </div>
+  </div>
+
+  <script src="sound.js?v=1"></script>
+  <script src="game.js?v=1"></script>
+  <script src="devmode.js?v=1"></script>
+  <script src="../telemetry.js?v=4"></script>
+</body>
+</html>

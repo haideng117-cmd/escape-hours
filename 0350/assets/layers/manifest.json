@@ -1,0 +1,897 @@
+{
+  "crops": {
+    "zoom-door": {
+      "file": "assets/zoom-door.webp",
+      "scene": "scene-a",
+      "x": 0.0,
+      "y": 16.9949,
+      "w": 50.0,
+      "h": 50.0,
+      "srcPx": [
+        0,
+        794,
+        1752,
+        3130
+      ]
+    },
+    "zoom-tower": {
+      "file": "assets/zoom-tower.webp",
+      "scene": "scene-a",
+      "x": 17.0091,
+      "y": 22.0034,
+      "w": 65.9817,
+      "h": 65.9889,
+      "srcPx": [
+        596,
+        1028,
+        2908,
+        4111
+      ]
+    },
+    "zoom-pantry": {
+      "file": "assets/zoom-pantry.webp",
+      "scene": "scene-a",
+      "x": 68.4932,
+      "y": 25.0,
+      "w": 30.9932,
+      "h": 30.9932,
+      "srcPx": [
+        2400,
+        1168,
+        3486,
+        2616
+      ]
+    },
+    "zoom-bottle": {
+      "file": "assets/zoom-bottle.webp",
+      "scene": "scene-b",
+      "x": 9.9886,
+      "y": 13.9983,
+      "w": 34.0183,
+      "h": 34.0111,
+      "srcPx": [
+        350,
+        654,
+        1542,
+        2243
+      ]
+    },
+    "zoom-cooler": {
+      "scene": "scene-b",
+      "x": 54.0,
+      "y": 11.0,
+      "w": 42.0,
+      "h": 42.0,
+      "file": "zoom-cooler.webp"
+    },
+    "zoom-pipe": {
+      "scene": "scene-c",
+      "x": 47.9737,
+      "y": 37.9923,
+      "w": 51.9977,
+      "h": 51.9906
+    },
+    "zoom-steam-window": {
+      "scene": "scene-c",
+      "x": 7.0776,
+      "y": 0.0,
+      "w": 87.3288,
+      "h": 87.3288
+    }
+  },
+  "layers": {
+    "layer-a-door-open": {
+      "file": "assets/layers/layer-a-door-open.webp",
+      "scene": "scene-a",
+      "x": 0.0,
+      "y": 13.2705,
+      "w": 27.3402,
+      "h": 76.4769,
+      "trimmedPx": [
+        241,
+        900
+      ],
+      "srcPx": [
+        0,
+        620,
+        958,
+        4193
+      ]
+    },
+    "layer-a-pantry-open": {
+      "file": "assets/layers/layer-a-pantry-open.webp",
+      "scene": "scene-a",
+      "x": 65.04,
+      "y": 23.9726,
+      "w": 33.3619,
+      "h": 32.0848,
+      "trimmedPx": [
+        702,
+        900
+      ],
+      "srcPx": [
+        2279,
+        1120,
+        3448,
+        2619
+      ]
+    },
+    "layer-b-bottle-gone": {
+      "file": "assets/layers/layer-b-bottle-gone.webp",
+      "scene": "scene-b",
+      "x": 11.5011,
+      "y": 18.0009,
+      "w": 23.516,
+      "h": 24.5291,
+      "trimmedPx": [
+        647,
+        900
+      ],
+      "srcPx": [
+        403,
+        841,
+        1227,
+        1987
+      ]
+    },
+    "layer-b-cooler-open": {
+      "file": "assets/layers/layer-b-cooler-open.webp",
+      "scene": "scene-b",
+      "x": 39.6404,
+      "y": 23.5873,
+      "w": 52.968,
+      "h": 29.6661,
+      "trimmedPx": [
+        900,
+        672
+      ],
+      "srcPx": [
+        1389,
+        1102,
+        3245,
+        2488
+      ]
+    },
+    "layer-b-lamp-1": {
+      "file": "assets/layers/layer-b-lamp-1.webp",
+      "scene": "scene-b",
+      "x": 60.6164,
+      "y": 14.5976,
+      "w": 6.8779,
+      "h": 5.1156,
+      "trimmedPx": [
+        241,
+        239
+      ],
+      "srcPx": [
+        2124,
+        682,
+        2365,
+        921
+      ]
+    },
+    "layer-b-lamp-2": {
+      "file": "assets/layers/layer-b-lamp-2.webp",
+      "scene": "scene-b",
+      "x": 66.0674,
+      "y": 14.5976,
+      "w": 6.8779,
+      "h": 5.1156,
+      "trimmedPx": [
+        241,
+        239
+      ],
+      "srcPx": [
+        2315,
+        682,
+        2556,
+        921
+      ]
+    },
+    "layer-b-lamp-3": {
+      "file": "assets/layers/layer-b-lamp-3.webp",
+      "scene": "scene-b",
+      "x": 71.5183,
+      "y": 14.5976,
+      "w": 6.8779,
+      "h": 5.1156,
+      "trimmedPx": [
+        241,
+        239
+      ],
+      "srcPx": [
+        2506,
+        682,
+        2747,
+        921
+      ]
+    },
+    "layer-b-lamp-4": {
+      "file": "assets/layers/layer-b-lamp-4.webp",
+      "scene": "scene-b",
+      "x": 76.9121,
+      "y": 14.5976,
+      "w": 6.8779,
+      "h": 5.1156,
+      "trimmedPx": [
+        241,
+        239
+      ],
+      "srcPx": [
+        2695,
+        682,
+        2936,
+        921
+      ]
+    },
+    "layer-b-lamp-5": {
+      "file": "assets/layers/layer-b-lamp-5.webp",
+      "scene": "scene-b",
+      "x": 82.3345,
+      "y": 14.5976,
+      "w": 6.8779,
+      "h": 5.1156,
+      "trimmedPx": [
+        241,
+        239
+      ],
+      "srcPx": [
+        2885,
+        682,
+        3126,
+        921
+      ]
+    },
+    "layer-b-scale-bottle": {
+      "file": "assets/layers/layer-b-scale-bottle.webp",
+      "scene": "scene-b",
+      "x": 18.4932,
+      "y": 48.5017,
+      "w": 19.5491,
+      "h": 24.0154,
+      "trimmedPx": [
+        549,
+        900
+      ],
+      "srcPx": [
+        648,
+        2266,
+        1333,
+        3388
+      ]
+    },
+    "layer-b-scale-funnel": {
+      "file": "assets/layers/layer-b-scale-funnel.webp",
+      "scene": "scene-b",
+      "x": 65.4966,
+      "y": 55.5009,
+      "w": 17.0377,
+      "h": 20.0128,
+      "trimmedPx": [
+        575,
+        900
+      ],
+      "srcPx": [
+        2295,
+        2593,
+        2892,
+        3528
+      ]
+    },
+    "layer-b-scale-unlocked": {
+      "file": "assets/layers/layer-b-scale-unlocked.webp",
+      "scene": "scene-b",
+      "x": 35.2169,
+      "y": 80.6721,
+      "w": 30.5936,
+      "h": 8.9683,
+      "trimmedPx": [
+        900,
+        352
+      ],
+      "srcPx": [
+        1234,
+        3769,
+        2306,
+        4188
+      ]
+    },
+    "layer-c-steam-bars": {
+      "file": "assets/layers/layer-c-steam-bars.webp",
+      "size": [
+        864,
+        410
+      ],
+      "parent": "scene-c",
+      "x": 16.5525,
+      "y": 18.5788,
+      "w": 68.4932,
+      "h": 24.3579
+    },
+    "layer-pipe-funnel": {
+      "file": "assets/layers/layer-pipe-funnel.webp",
+      "size": [
+        158,
+        242
+      ],
+      "parent": "scene-c",
+      "x": 76.0188,
+      "y": 44.1301,
+      "w": 9.5088,
+      "h": 10.9216,
+      "inZoomPipe": {
+        "x": 53.9352,
+        "y": 11.8056,
+        "w": 18.287,
+        "h": 21.0069
+      }
+    },
+    "layer-scale-bottle-800": {
+      "file": "assets/layers/layer-scale-bottle-800.webp",
+      "size": [
+        138,
+        285
+      ],
+      "parent": "zoom-scale",
+      "x": 12.5,
+      "y": 30.4167,
+      "w": 19.1667,
+      "h": 29.6875
+    },
+    "layer-scale-funnel-300": {
+      "file": "assets/layers/layer-scale-funnel-300.webp",
+      "size": [
+        130,
+        244
+      ],
+      "parent": "zoom-scale",
+      "x": 70.5556,
+      "y": 39.7917,
+      "w": 18.0556,
+      "h": 25.4167
+    },
+    "layer-scale-unlocked": {
+      "file": "assets/layers/layer-scale-unlocked.webp",
+      "size": [
+        247,
+        148
+      ],
+      "parent": "zoom-scale",
+      "x": 32.9167,
+      "y": 75.0,
+      "w": 34.3056,
+      "h": 15.4167
+    },
+    "layer-milk-800": {
+      "file": "assets/layers/layer-milk-800.webp",
+      "size": [
+        120,
+        192
+      ],
+      "parent": "zoom-scale",
+      "x": 13.0556,
+      "y": 39.5833,
+      "w": 16.6667,
+      "h": 20.0
+    },
+    "layer-milk-500": {
+      "file": "assets/layers/layer-milk-500.webp",
+      "size": [
+        147,
+        162
+      ],
+      "parent": "zoom-scale",
+      "x": 39.7222,
+      "y": 48.125,
+      "w": 20.4167,
+      "h": 16.875
+    },
+    "layer-milk-300": {
+      "file": "assets/layers/layer-milk-300.webp",
+      "size": [
+        114,
+        114
+      ],
+      "parent": "zoom-scale",
+      "x": 71.6667,
+      "y": 44.6875,
+      "w": 15.8333,
+      "h": 11.875
+    }
+  },
+  "pantry": {
+    "scene": "scene-a",
+    "wideRect": {
+      "x": 70.5,
+      "y": 25.5,
+      "w": 27.5,
+      "h": 30.0
+    },
+    "medallions": [
+      {
+        "holes": 0,
+        "x": 77.9,
+        "y": 34.7,
+        "w": 3.8,
+        "h": 3.0
+      },
+      {
+        "holes": 1,
+        "x": 82.7,
+        "y": 34.7,
+        "w": 3.8,
+        "h": 3.0
+      },
+      {
+        "holes": 3,
+        "x": 87.5,
+        "y": 34.7,
+        "w": 3.8,
+        "h": 3.0
+      }
+    ],
+    "windows": [
+      {
+        "x": 78.3,
+        "y": 39.45,
+        "w": 2.95,
+        "h": 2.85
+      },
+      {
+        "x": 83.1,
+        "y": 39.45,
+        "w": 2.95,
+        "h": 2.85
+      },
+      {
+        "x": 87.9,
+        "y": 39.45,
+        "w": 2.95,
+        "h": 2.85
+      }
+    ]
+  },
+  "cooler": {
+    "scene": "scene-b",
+    "wideRect": {
+      "x": 55.5,
+      "y": 12.0,
+      "w": 37.0,
+      "h": 41.0
+    },
+    "lamps": [
+      {
+        "index": 1,
+        "cx": 64.05,
+        "cy": 17.15,
+        "x": 62.2,
+        "y": 15.8,
+        "w": 3.7,
+        "h": 2.7
+      },
+      {
+        "index": 2,
+        "cx": 69.5,
+        "cy": 17.15,
+        "x": 67.65,
+        "y": 15.8,
+        "w": 3.7,
+        "h": 2.7
+      },
+      {
+        "index": 3,
+        "cx": 74.95,
+        "cy": 17.15,
+        "x": 73.1,
+        "y": 15.8,
+        "w": 3.7,
+        "h": 2.7
+      },
+      {
+        "index": 4,
+        "cx": 80.35,
+        "cy": 17.15,
+        "x": 78.5,
+        "y": 15.8,
+        "w": 3.7,
+        "h": 2.7
+      },
+      {
+        "index": 5,
+        "cx": 85.75,
+        "cy": 17.15,
+        "x": 83.9,
+        "y": 15.8,
+        "w": 3.7,
+        "h": 2.7
+      }
+    ],
+    "buttons": [
+      {
+        "color": "red",
+        "shape": "circle",
+        "x": 61.6,
+        "y": 19.7,
+        "w": 4.9,
+        "h": 3.8
+      },
+      {
+        "color": "yellow",
+        "shape": "triangle",
+        "x": 68.7,
+        "y": 19.7,
+        "w": 4.9,
+        "h": 3.8
+      },
+      {
+        "color": "green",
+        "shape": "square",
+        "x": 76.0,
+        "y": 19.7,
+        "w": 4.7,
+        "h": 3.8
+      },
+      {
+        "color": "blue",
+        "shape": "diamond",
+        "x": 83.1,
+        "y": 19.7,
+        "w": 4.9,
+        "h": 3.8
+      }
+    ]
+  },
+  "door": {
+    "scene": "scene-a",
+    "wideRect": {
+      "x": 0.0,
+      "y": 12.0,
+      "w": 28.5,
+      "h": 78.0
+    },
+    "lockRect": {
+      "x": 19.5,
+      "y": 50.5,
+      "w": 7.5,
+      "h": 10.5
+    }
+  },
+  "bottle": {
+    "scene": "scene-b",
+    "wideRect": {
+      "x": 17.0,
+      "y": 18.5,
+      "w": 17.5,
+      "h": 24.0
+    }
+  },
+  "scaleWide": {
+    "scene": "scene-b",
+    "wideRect": {
+      "x": 14.0,
+      "y": 53.0,
+      "w": 72.0,
+      "h": 37.0
+    },
+    "leftPan": {
+      "x": 18.0,
+      "y": 50.0,
+      "w": 20.0,
+      "h": 24.0
+    },
+    "centerPot": {
+      "x": 40.0,
+      "y": 56.0,
+      "w": 24.0,
+      "h": 18.0
+    },
+    "rightRing": {
+      "x": 65.0,
+      "y": 56.0,
+      "w": 17.0,
+      "h": 19.0
+    },
+    "drawer": {
+      "x": 36.0,
+      "y": 81.0,
+      "w": 29.0,
+      "h": 8.0
+    },
+    "resetButton": {
+      "x": 74.0,
+      "y": 81.0,
+      "w": 6.5,
+      "h": 5.5
+    }
+  },
+  "steamWindow": {
+    "zoomCrop": {
+      "scene": "scene-c",
+      "x": 7.0776,
+      "y": 0.0,
+      "w": 87.3288,
+      "h": 87.3288
+    },
+    "layer": {
+      "file": "assets/layers/layer-c-steam-bars.webp",
+      "size": [
+        864,
+        410
+      ],
+      "parent": "scene-c",
+      "x": 16.5525,
+      "y": 18.5788,
+      "w": 68.4932,
+      "h": 24.3579
+    },
+    "projectedInZoom": {
+      "x": 10.8497,
+      "y": 21.2745,
+      "w": 78.4314,
+      "h": 27.8922
+    },
+    "bars": [
+      2,
+      4,
+      1,
+      3,
+      2
+    ]
+  },
+  "pipe": {
+    "zoomCrop": {
+      "scene": "scene-c",
+      "x": 47.9737,
+      "y": 37.9923,
+      "w": 51.9977,
+      "h": 51.9906
+    },
+    "layer": {
+      "file": "assets/layers/layer-pipe-funnel.webp",
+      "size": [
+        158,
+        242
+      ],
+      "parent": "scene-c",
+      "x": 76.0188,
+      "y": 44.1301,
+      "w": 9.5088,
+      "h": 10.9216,
+      "inZoomPipe": {
+        "x": 53.9352,
+        "y": 11.8056,
+        "w": 18.287,
+        "h": 21.0069
+      }
+    },
+    "projectedInZoom": {
+      "x": 53.9353,
+      "y": 11.8056,
+      "w": 18.287,
+      "h": 21.0069
+    },
+    "hitboxInSceneC": {
+      "x": 74.0,
+      "y": 51.0,
+      "w": 15.0,
+      "h": 36.0
+    },
+    "hitboxInZoomPipe": {
+      "x": 52.0,
+      "y": 12.0,
+      "w": 24.0,
+      "h": 80.0
+    }
+  },
+  "scaleZoom": {
+    "baseSize": [
+      720,
+      960
+    ],
+    "vessels": {
+      "vessel800": {
+        "x": 8.5,
+        "y": 30.5,
+        "w": 26.0,
+        "h": 34.0
+      },
+      "vessel500": {
+        "x": 37.5,
+        "y": 41.0,
+        "w": 29.5,
+        "h": 24.5
+      },
+      "vessel300": {
+        "x": 70.0,
+        "y": 40.0,
+        "w": 20.5,
+        "h": 25.5
+      }
+    },
+    "resetLever": {
+      "x": 76.5,
+      "y": 72.5,
+      "w": 14.5,
+      "h": 11.0
+    },
+    "milkTicks": {
+      "800": [
+        100.0,
+        88.98,
+        77.69,
+        66.84,
+        55.99,
+        44.7,
+        33.42,
+        22.14,
+        0.0
+      ],
+      "500": [
+        100.0,
+        78.5,
+        61.01,
+        43.0,
+        25.51,
+        0.0
+      ],
+      "300": [
+        100.0,
+        65.2,
+        38.16,
+        0.0
+      ]
+    },
+    "milkTicksExactLine": {
+      "800": [
+        100.0,
+        88.98,
+        77.69,
+        66.84,
+        55.99,
+        44.7,
+        33.42,
+        22.14,
+        10.42
+      ],
+      "500": [
+        100.0,
+        78.5,
+        61.01,
+        43.0,
+        25.51,
+        7.51
+      ],
+      "300": [
+        100.0,
+        65.2,
+        38.16,
+        11.11
+      ]
+    },
+    "layers": {
+      "bottle800": {
+        "file": "assets/layers/layer-scale-bottle-800.webp",
+        "size": [
+          138,
+          285
+        ],
+        "parent": "zoom-scale",
+        "x": 12.5,
+        "y": 30.4167,
+        "w": 19.1667,
+        "h": 29.6875
+      },
+      "funnel300": {
+        "file": "assets/layers/layer-scale-funnel-300.webp",
+        "size": [
+          130,
+          244
+        ],
+        "parent": "zoom-scale",
+        "x": 70.5556,
+        "y": 39.7917,
+        "w": 18.0556,
+        "h": 25.4167
+      },
+      "milk800": {
+        "file": "assets/layers/layer-milk-800.webp",
+        "size": [
+          120,
+          192
+        ],
+        "parent": "zoom-scale",
+        "x": 13.0556,
+        "y": 39.5833,
+        "w": 16.6667,
+        "h": 20.0
+      },
+      "milk500": {
+        "file": "assets/layers/layer-milk-500.webp",
+        "size": [
+          147,
+          162
+        ],
+        "parent": "zoom-scale",
+        "x": 39.7222,
+        "y": 48.125,
+        "w": 20.4167,
+        "h": 16.875
+      },
+      "milk300": {
+        "file": "assets/layers/layer-milk-300.webp",
+        "size": [
+          114,
+          114
+        ],
+        "parent": "zoom-scale",
+        "x": 71.6667,
+        "y": 44.6875,
+        "w": 15.8333,
+        "h": 11.875
+      },
+      "unlocked": {
+        "file": "assets/layers/layer-scale-unlocked.webp",
+        "size": [
+          247,
+          148
+        ],
+        "parent": "zoom-scale",
+        "x": 32.9167,
+        "y": 75.0,
+        "w": 34.3056,
+        "h": 15.4167
+      }
+    }
+  },
+  "dialSprite": {
+    "file": "layers/dial-digits.webp",
+    "cols": 2,
+    "rows": 5,
+    "size": [
+      360,
+      900
+    ],
+    "order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "items": [
+    {
+      "id": "corkscrew",
+      "file": "assets/item-corkscrew.webp"
+    },
+    {
+      "id": "funnel",
+      "file": "assets/item-funnel.webp"
+    },
+    {
+      "id": "cork",
+      "file": "assets/item-cork.webp"
+    },
+    {
+      "id": "water-bottle",
+      "file": "assets/item-water-bottle.webp"
+    },
+    {
+      "id": "funnel-plugged",
+      "file": "assets/item-funnel-plugged.webp"
+    },
+    {
+      "id": "milk-bottle",
+      "file": "assets/item-milk-bottle.webp"
+    },
+    {
+      "id": "bakery-key",
+      "file": "assets/item-bakery-key.webp"
+    }
+  ]
+}
